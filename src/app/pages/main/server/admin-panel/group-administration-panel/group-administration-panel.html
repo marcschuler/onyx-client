@@ -10,7 +10,7 @@
 
 
         <p class="settings-grid-label">Show Label</p>
-        <p class="settings-grid-desc">The label will be displaced beside the user</p>
+        <p class="settings-grid-desc">Is displaced beside the user</p>
         <app-toggle class="settings-grid-option" [(value)]="group.label"></app-toggle>
 
         <p class="settings-grid-label">Default Group</p>
@@ -24,9 +24,10 @@
 
       <div>
         <h2>Permissions</h2>
+        <p class="subtitle">These </p>
         <div class="flex flex-col gap-2 pt-2 px-4">
           @for (permission of group.permissions; track permission) {
-            <div class="bg-neutral-800 p-4 rounded-xl settings-grid">
+            <div class="container settings-grid">
 
               <p class="settings-grid-label">Permissions</p>
               <p class="settings-grid-desc">Select which kind of permission this group can perform</p>

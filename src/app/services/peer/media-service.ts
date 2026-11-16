@@ -73,7 +73,7 @@ export class MediaService {
       const stream = await getMediaTracker().openTrack(type);
 
       this.sharedStreams[type] = stream;
-      console.log("peer: activated track, adding to locals and " + this.getPeerConnectionService().peers.length + " peers")
+      console.log("peer: activated track, adding to locals and " + this.getPeerConnectionService().connectedClients.length + " peers")
       stream.getTracks().forEach(track => {
         this.onLocalTrackAdd(track, type);
         track.onended = () => {

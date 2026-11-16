@@ -1,5 +1,5 @@
 import { Component, Input, inject } from '@angular/core';
-import {Client, WebSocketServerConnection} from '../../../../services/websocket/WebSocketServerConnection';
+import {Client as C, WebSocketServerConnection} from '../../../../services/websocket/WebSocketServerConnection';
 import {StorageService} from '../../../../services/storage.service';
 import {ContextMenuService} from '../../../../services/ui/context-menu-service';
 import {ProfileImage} from '../../../client/profile-image/profile-image';
@@ -11,14 +11,14 @@ import {LucideGamepadDirectional} from '@lucide/angular';
     ProfileImage,
     LucideGamepadDirectional
   ],
-  templateUrl: './user-entry.html',
-  styleUrl: './user-entry.css',
+  templateUrl: './client.html',
+  styleUrl: './client.css',
 })
-export class UserEntry {
+export class Client {
   protected interfaceService = inject(StorageService);
 
 
-  @Input() client!: Client;
+  @Input() client!: C;
   @Input() connection!:WebSocketServerConnection;
 
   constructor(protected contextMenuService: ContextMenuService,) {

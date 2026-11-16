@@ -2,7 +2,7 @@
      [class.p-2]="!interfaceService.interface.state.compactMode"
      (contextmenu)="contextMenuService.openClientContextMenu(client.details,connection,$event)">
 
-  <app-profile-image [connection]="connection" [user]="client.details"
+  <app-profile-image class="border-onyx-600" [class.border-2]="client.peerConnection && client.peerConnection.streams.talking" [connection]="connection" [user]="client.details"
                      [size]="interfaceService.interface.state.compactMode?
                        6:10"></app-profile-image>
 

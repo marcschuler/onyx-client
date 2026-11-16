@@ -3,6 +3,7 @@ import {Overlay, OverlayRef} from '@angular/cdk/overlay';
 import {ComponentPortal} from '@angular/cdk/portal';
 import {Tooltip as TooltipComponent} from '../components/ui/tooltip/tooltip';
 
+//TODO: remove and use title instead?
 @Directive({
   selector: '[appTooltip]',
 })

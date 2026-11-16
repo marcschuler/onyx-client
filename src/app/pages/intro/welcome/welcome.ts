@@ -127,7 +127,7 @@ export class Welcome {
 
   protected finish() {
     this.selected.forEach(server => {
-      this.serverLoaderService.connections.add({
+      this.serverLoaderService.connections.put({
         id: crypto.randomUUID(),
         name: server.name,
         url: server.url

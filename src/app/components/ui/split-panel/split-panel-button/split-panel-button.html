@@ -1,18 +1,18 @@
 <button class="button-dark overflow-x-clip my-0.5" (click)="click()"
-        [class.w-56]="isChild"
+        [class.w-52]="isChild"
         [class.ml-4]="isChild"
-        [class.w-60]="!isChild"
+        [class.w-56]="!isChild"
         [class.button-dark-selected]="selected"
         [disabled]="selected">
   @if (icon) {
     <svg [lucideIcon]="icon" class="inline pr-1"></svg>
-    <span class="pl-2 border-l border-l-neutral-700"></span>
+    <span class="ml-1 pl-2 border-l border-l-neutral-700"></span>
   }
   {{ name || value }}
 
 </button>
 @if (selected || childSelected) {
-  <div class="overflow-y-auto">
+  <div>
     <ng-content></ng-content>
   </div>
 }

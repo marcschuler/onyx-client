@@ -35,7 +35,7 @@
 
 
   <h3 class="pt-8">Description</h3>
-  <div class="container-list" cdkDropList (cdkDropListDropped)="dropDescription($event)">
+  <div class="container-list container" cdkDropList (cdkDropListDropped)="dropDescription($event)">
     @for (description of server.description; track description.id) {
       <div class="w-full" cdkDrag>
         <div class="flex">

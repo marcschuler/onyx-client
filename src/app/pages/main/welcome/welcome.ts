@@ -34,11 +34,7 @@ export class Welcome {
   customUrl = "";
 
   constructor() {
-    const identityService = this.identityService;
-
-    identityService.defaultIdentity().then(value => {
-      this.identity = value;
-    })
+    this.identity = this.identityService.defaultIdentity();
   }
 
   connect(server: ServerJoinDetails) {
@@ -64,7 +60,7 @@ export class Welcome {
       id: crypto.randomUUID(),
       url: this.customUrl
     };
-    this.serverLoaderService.connections.add(server)
+    this.serverLoaderService.connections.put(server)
     this.customUrl = "";
 
   }

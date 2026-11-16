@@ -7,7 +7,6 @@ export interface PeerConnection {
 
   securityState: SecurityState;
 
-  client: Client;
   streams: PeerStreams;
   dataStream: DataStream;
 
@@ -15,6 +14,9 @@ export interface PeerConnection {
   answering: boolean; // true while we create and send an answer - no new offer may start meanwhile
   negotiationPending: boolean; // a negotiation was skipped because another one was in progress
 }
+
+/** a client we have a peer connection with */
+export type ConnectedClient = Client & { peerConnection: PeerConnection };
 
 export interface PeerStreams{
   cameraMic?: MediaStream; // camera + microphone stream

@@ -9,7 +9,7 @@
       </h3>
     </div>
   </div>
-  @let showTalkView = peerConnectionService.peers.length > 0 || (mediaService.sharedStreams[TrackType.Microphone] !== undefined || mediaService.sharedStreams[TrackType.Camera] !== undefined || mediaService.sharedStreams[TrackType.Screen] !== undefined);
+  @let showTalkView = peerConnectionService.connectedClients.length > 0 || (mediaService.sharedStreams[TrackType.Microphone] !== undefined || mediaService.sharedStreams[TrackType.Camera] !== undefined || mediaService.sharedStreams[TrackType.Screen] !== undefined);
   @if (showTalkView) {
     @let talk = talkTiles;
     @let audioTiles = talk.audioTiles;
@@ -23,7 +23,7 @@
         <div class="flex gap-2 shrink-0 overflow-x-auto justify-center-safe">
           @for (tile of audioTiles; track tile.stream.id) {
             <app-peer-view class="block shrink-0 w-[200px] h-[112px]"
-                           [stream]="tile.stream" [streamType]="tile.type" [peer]="tile.peer"
+                           [stream]="tile.stream" [streamType]="tile.type" [client]="tile.client"
                            [connection]="connection"></app-peer-view>
           }
         </div>
@@ -34,7 +34,7 @@
         @for (tile of gridTiles; track tile.stream.id) {
           <app-peer-view class="block"
                          [style.width.px]="grid.tileWidth" [style.height.px]="grid.tileHeight"
-                         [stream]="tile.stream" [streamType]="tile.type" [peer]="tile.peer"
+                         [stream]="tile.stream" [streamType]="tile.type" [client]="tile.client"
                          [connection]="connection"></app-peer-view>
         }
       </div>

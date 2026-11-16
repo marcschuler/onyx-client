@@ -19,7 +19,7 @@
   }
 
   @let reactions = connection.server.info.settings.reactionEmojis!;
-  @if (reactions.length){
+  @if (reactions.length && !message.temporary){
     <div class="grid grid-cols-6">
       @for (emoji of reactions; track emoji){
         @let active = isEmojiActive(emoji);

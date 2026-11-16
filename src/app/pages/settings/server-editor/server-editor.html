@@ -1,18 +1,23 @@
 <h3>Server Details</h3>
-<div class="container">
-  <div>
-    <label>Name</label>
-    <input [(ngModel)]="name" placeholder="A custom server name" class="w-32">
-  </div>
-  <div>
-    <label>Server password</label>
-    <input [(ngModel)]="password" placeholder="Server password. Empty if none exists">
-  </div>
+<div class="container w-128">
   <div>
     <label>URL</label>
     <input [(ngModel)]="url" class="min-w-64">
   </div>
 
+  <div>
+    <label>Name</label>
+    <input [(ngModel)]="name" placeholder="A custom server name" class="w-32">
+  </div>
+</div>
+
+<h3>Security</h3>
+<div class="p-2">
+  <label>Server password</label>
+  <input [(ngModel)]="password" placeholder="Server password. Empty if none exists" class="max-w-64">
+</div>
+
+<div class="p-4">
   <button (click)="save()" class="button-main">
     Save
   </button>

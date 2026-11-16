@@ -1,44 +1,73 @@
 import {Injectable} from '@angular/core';
+import {IDBPDatabase, openDB} from 'idb';
+import type {ServerDetails} from './server-loader-service';
+import type {Identity} from './identity-service';
 
-export class Store<T> {
+const DB_NAME = 'onyx';
+const DB_VERSION = 1; // bump when adding a store
+
+interface PersistentStore {
+  readonly name: string;
+
+  createObjectStore(db: IDBPDatabase): void;
+
+  load(db: IDBPDatabase): Promise<void>;
+}
+
+export class Store<T> implements PersistentStore {
+  private static readonly KEY = 'state';
+  private db!: IDBPDatabase;
   state: T;
 
-  constructor(private readonly key: string, private readonly defaultState: T) {
-    this.state = this.load();
+  constructor(readonly name: string, private readonly defaultState: T) {
+    this.state = defaultState;
   }
 
-  save(): void {
-    localStorage.setItem(this.key, JSON.stringify(this.state));
+  createObjectStore(db: IDBPDatabase): void {
+    db.createObjectStore(this.name);
   }
 
-  load(): T {
-    const stored = localStorage.getItem(this.key);
-    try {
-      this.state = stored ? JSON.parse(stored) as T : this.defaultState;
-    } catch {
-      this.state = this.defaultState;
-    }
-    return this.state;
+  async load(db: IDBPDatabase): Promise<void> {
+    this.db = db;
+    this.state = (await db.get(this.name, Store.KEY)) ?? this.defaultState;
+  }
+
+  async save(): Promise<void> {
+    await this.db.put(this.name, this.state, Store.KEY);
   }
 }
 
-export class ListStore<T> extends Store<T[]> {
-  constructor(key: string, defaultState: T[] = []) {
-    super(key, defaultState);
+export class ListStore<T, K extends keyof T & string> implements PersistentStore {
+  private db!: IDBPDatabase;
+  state: T[] = [];
+
+  constructor(readonly name: string, private readonly keyPath: K) {
   }
 
-  add(item: T): void {
-    this.state.push(item);
-    this.save();
+  createObjectStore(db: IDBPDatabase): void {
+    db.createObjectStore(this.name, {keyPath: this.keyPath});
   }
 
-  remove(item: T): void {
-    const index = this.state.indexOf(item);
+  async load(db: IDBPDatabase): Promise<void> {
+    this.db = db;
+    this.state = await db.getAll(this.name);
+  }
+
+  /** Insert or update a single item. */
+  async put(item: T): Promise<void> {
+    await this.db.put(this.name, item);
+    const index = this.state.findIndex(i => i[this.keyPath] === item[this.keyPath]);
     if (index === -1)
-      return;
+      this.state.push(item);
+    else
+      this.state[index] = item;
+  }
 
-    this.state.splice(index, 1);
-    this.save();
+  async remove(item: T): Promise<void> {
+    await this.db.delete(this.name, item[this.keyPath] as IDBValidKey);
+    const index = this.state.findIndex(i => i[this.keyPath] === item[this.keyPath]);
+    if (index !== -1)
+      this.state.splice(index, 1);
   }
 }
 
@@ -59,7 +88,24 @@ export class StorageService {
 
   readonly gameIntegration = new Store<GameIntegrationSettings>('gameIntegration', {
     steamId64: undefined
-  })
+  });
+
+  readonly serverConnections = new ListStore<ServerDetails, 'id'>('serverConnections', 'id');
+
+  readonly identities = new ListStore<Identity, 'id'>('identities', 'id');
+
+  private readonly stores: PersistentStore[] = [this.interface, this.gameIntegration, this.serverConnections, this.identities];
+
+  async init(): Promise<void> {
+    const db = await openDB(DB_NAME, DB_VERSION, {
+      upgrade: db => {
+        for (const store of this.stores)
+          if (!db.objectStoreNames.contains(store.name))
+            store.createObjectStore(db);
+      }
+    });
+    await Promise.all(this.stores.map(store => store.load(db)));
+  }
 
 }
 

@@ -1,5 +1,5 @@
 import {Component, ElementRef, HostListener, inject, Input} from '@angular/core';
-import {PeerConnection, PeerConnectionState} from '../../../services/peer/PeerConnection';
+import {ConnectedClient, PeerConnectionState} from '../../../services/peer/PeerConnection';
 import {
   LucideCircleX,
   LucideLoader,
@@ -33,7 +33,7 @@ import {UserSimpleDTO} from '../../../../api/onyx-server';
 })
 export class PeerView {
 
-  @Input() peer: PeerConnection | undefined;
+  @Input() client: ConnectedClient | undefined; // undefined for our own streams
   @Input() stream!: MediaStream;
   @Input() streamType: TrackMetadataMessage.LabelEnum | undefined;
   @Input() connection!: WebSocketServerConnection;
@@ -49,7 +49,7 @@ export class PeerView {
   protected fullscreen = false;
 
   protected openClientContextMenu($event: PointerEvent) {
-    this.contextMenuService.openClientContextMenu(this.peer ? this.peer.client.details : this.connection.me.details, this.connection, $event)
+    this.contextMenuService.openClientContextMenu(this.user, this.connection, $event)
   }
 
   protected hasVideo(): boolean {
@@ -58,7 +58,7 @@ export class PeerView {
 
   /** the user this stream belongs to - the peer, or ourselves for our own streams */
   protected get user(): UserSimpleDTO {
-    return this.peer ? this.peer.client.details : this.connection.me.details;
+    return this.client ? this.client.details : this.connection.me.details;
   }
 
   protected hasAudio(): boolean {

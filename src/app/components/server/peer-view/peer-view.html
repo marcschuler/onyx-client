@@ -1,6 +1,6 @@
 <div #container class="group border-2 relative items-center border-neutral-800 hover:border-neutral-200
-bg-neutral-800 rounded w-full h-full"
-     [class.border-sky-400]="peer && peer.streams.talking"
+bg-neutral-800 rounded w-full h-full" [class.border-onyx-400]="client && client.peerConnection.streams.talking"
+     [class.border-sky-400]="client && client.peerConnection.streams.talking"
      (contextmenu)="openClientContextMenu($event)">
 
   <div class="flex-1 flex h-full">
@@ -16,10 +16,10 @@ bg-neutral-800 rounded w-full h-full"
       <!-- our own stream (no peer) is always muted, otherwise we would hear our own microphone -->
       @if (hasVideo()) {
         <video autoplay playsinline class="object-contain w-full h-full" [srcObject]="stream"
-               [volume]="volume" [muted]="!peer || muted"></video>
+               [volume]="volume" [muted]="!client || muted"></video>
       } @else {
         <!-- audio only: play the audio invisibly and show the avatar instead of a black video -->
-        <audio autoplay [srcObject]="stream" [volume]="volume" [muted]="!peer || muted"></audio>
+        <audio autoplay [srcObject]="stream" [volume]="volume" [muted]="!client || muted"></audio>
         <div class="w-full h-full flex items-center justify-center">
           <!-- the size is set by the tile (half its height), size=32 only sets the image resolution -->
           <app-profile-image class="h-1/2! w-auto! max-h-32!" [user]="user" [connection]="connection" [size]="32"></app-profile-image>
@@ -30,7 +30,7 @@ bg-neutral-800 rounded w-full h-full"
       <div class="absolute bottom-2 left-2 right-2 flex items-center gap-2 p-2 rounded
                   bg-neutral-800/70 text-neutral-200
                   opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
-        @if (peer && hasAudio()) {
+        @if (client && hasAudio()) {
           <button type="button" (click)="toggleMute()" [attr.aria-label]="muted || volume === 0 ? 'Unmute' : 'Mute'">
             @if (muted || volume === 0) {
               <svg lucideVolumeX class="w-5 h-5"></svg>
@@ -61,14 +61,14 @@ bg-neutral-800 rounded w-full h-full"
     <div class="bg-neutral-800/50 w-full bg-opacity-20 text-neutral-200 text-right p-2 rounded">
 
       <span>
-        @if (peer) {
-          {{ peer.client.details.username }}
+        @if (client) {
+          {{ client.details.username }}
         } @else {
           {{ connection.identity.username }}
         }
 
-        @if (peer) {
-          @switch (peer.state) {
+        @if (client) {
+          @switch (client.peerConnection.state) {
             @case (PeerConnectionState.WaitingForOffer) {
               <svg lucideLoader class="inline"></svg>
               Waiting for connection (1/4)
@@ -79,7 +79,7 @@ bg-neutral-800 rounded w-full h-full"
             }
             @case (PeerConnectionState.Answered) {
               <svg lucideLoader class="inline"></svg>
-              Waiting for {{ peer.client.details.username }} (3/4)
+              Waiting for {{ client.details.username }} (3/4)
             }
             @case (PeerConnectionState.Connected) {
               <!--<svg lucideSignal class="inline"></svg>-->
@@ -94,7 +94,7 @@ bg-neutral-800 rounded w-full h-full"
             }
           }
           <!--
-          @switch (peer.securityState) {
+          @switch (client.peerConnection.securityState) {
             @case (SecurityState.UNTESTED) {
               <svg lucideShieldOff class="inline" appTooltip="Not verified"></svg>
             }

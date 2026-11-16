@@ -46,7 +46,7 @@ export class ServerEditor implements OnInit {
     this.serverConnection.url = this.url;
     this.serverConnection.password = this.password == "" ? undefined : this.password;
 
-    this.serverLoaderService.connections.save();
+    this.serverLoaderService.connections.put(this.serverConnection);
   }
 
   protected openDeletePopup() {

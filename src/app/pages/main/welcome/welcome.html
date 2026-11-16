@@ -18,7 +18,7 @@
     <div class="shrink-0 pb-2">
       <!-- identity -->
       @if (serverLoaderService.connections.state.length != 0) {
-        <div class="pl-2 py-2 text-text-faded">
+        <div class="pl-2 py-2 subtitle">
           Using Identity
           <select [(ngModel)]="identity">
             @for (identity of identityService.identities; track identity.id) {
@@ -29,11 +29,11 @@
       }
 
       <!-- new server -->
-      <div class="rounded-xl bg-neutral-800 p-2 m-2">
+      <div class="container">
         <h4>Connect to</h4>
         <div class="grid grid-cols-4">
-          <input [(ngModel)]="customUrl" class="col-span-3 !bg-neutral-900 !rounded-r-none"
-                 placeholder="example.com or http://localhost:8080"/>
+          <input [(ngModel)]="customUrl" class="col-span-3 !bg-neutral-900 !rounded-r-none !border-none"
+                 placeholder="server url..."/>
           <button (click)="addAndConnectToCustomUrl()" class="!rounded-l-none button-dark"
                   [disabled]="selectedServer || customUrl.length<7">connect
           </button>

@@ -32,7 +32,7 @@
 
     <br><br>
     Peers<br>
-    {{ peerConnectionService.peers | json }}
+    {{ peerConnectionService.connectedClients | json }}
   } @else {
     (no connection)
   }

@@ -7,6 +7,7 @@ import {
 } from '../../../api/onyx-server';
 import {IceServer} from '../../../api/onyx-server';
 import {ServerDetails} from '../server-loader-service';
+import {PeerConnection} from '../peer/PeerConnection';
 
 export class WebSocketServerConnection {
   state: ConnectionState = ConnectionState.CONNECTING; // the current state of connection
@@ -187,6 +188,7 @@ export interface Client {
   channel: ServerObjectId | undefined;
   details: UserSimpleDTO; // username, publicKey, avatar, groups
   game?: Game;
+  peerConnection?: PeerConnection;
 }
 
 export interface ServerConfig {

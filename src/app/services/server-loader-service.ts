@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {catchError, throwError} from 'rxjs';
 import {ServerDTO} from '../../api/onyx-server';
-import {ListStore} from './storage.service';
+import {StorageService} from './storage.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {ListStore} from './storage.service';
 export class ServerLoaderService {
   private httpClient = inject(HttpClient);
 
-  public connections = new ListStore<ServerDetails>('serverConnections');
+  public readonly connections = inject(StorageService).serverConnections;
 
   public serverDetails(connection: ServerDetails): Promise<ServerDTO[]> {
     // @ts-expect-error somehow expects "undefined"

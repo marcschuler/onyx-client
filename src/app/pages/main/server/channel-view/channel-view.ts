@@ -29,7 +29,7 @@ import {MediaService} from '../../../../services/peer/media-service';
 import {LucideHexagon} from '@lucide/angular';
 import {ChannelChangeEvent, TrackMetadataMessage} from '../../../../../api/onyx-server';
 import {bestGridLayout, MIN_TILE_WIDTH} from '../../../../services/Util';
-import {PeerConnection} from '../../../../services/peer/PeerConnection';
+import {ConnectedClient} from '../../../../services/peer/PeerConnection';
 
 /**
  * A single stream shown in the talk view
@@ -37,7 +37,7 @@ import {PeerConnection} from '../../../../services/peer/PeerConnection';
 interface Tile {
   stream: MediaStream;
   type: TrackMetadataMessage.LabelEnum;
-  peer?: PeerConnection; // undefined for our own streams
+  client?: ConnectedClient; // undefined for our own streams
   hasVideo: boolean;
 }
 
@@ -107,16 +107,16 @@ export class ChannelView implements AfterViewInit, OnChanges, OnDestroy {
    */
   protected get tiles(): Tile[] {
     const tiles: Tile[] = [];
-    const add = (stream: MediaStream | undefined, type: TrackMetadataMessage.LabelEnum, peer?: PeerConnection) => {
+    const add = (stream: MediaStream | undefined, type: TrackMetadataMessage.LabelEnum, client?: ConnectedClient) => {
       if (stream && stream.getTracks().length > 0)
-        tiles.push({stream, type, peer, hasVideo: stream.getVideoTracks().length > 0});
+        tiles.push({stream, type, client, hasVideo: stream.getVideoTracks().length > 0});
     };
     const local = this.mediaService.localStream;
     add(local.cameraMic, 'CAMERAMIC');
     add(local.screen, 'SCREEN');
-    for (const peer of this.peerConnectionService.peers) {
-      add(peer.streams.screen, 'SCREEN', peer);
-      add(peer.streams.cameraMic, 'CAMERAMIC', peer);
+    for (const client of this.peerConnectionService.connectedClients) {
+      add(client.peerConnection.streams.screen, 'SCREEN', client);
+      add(client.peerConnection.streams.cameraMic, 'CAMERAMIC', client);
     }
     return tiles;
   }
