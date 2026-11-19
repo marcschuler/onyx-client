@@ -6,7 +6,6 @@ import {ProfileImage} from "../../../../../components/client/profile-image/profi
 import {SelectItem} from "../../../../../components/ui/multi-select/select-item/select-item";
 import {GroupDTO} from '../../../../../../api/onyx-server';
 import {WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
-import {RestService} from '../../../../../services/rest/rest-service';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 import {replaceInList} from '../../../../../util';
 import {UserExtendedDTO} from '../../../../../../api/onyx-server';
@@ -34,7 +33,6 @@ export class UserEntry implements OnChanges {
   @Input() connection!: WebSocketServerConnection;
 
   private toastService = inject(ToastService);
-  protected restService = inject(RestService);
 
   userGroups!: GroupDTO[];
 
@@ -55,7 +53,7 @@ export class UserEntry implements OnChanges {
           type: ToastType.Success
         })
         replaceInList(this.users!, user, value);
-      }, error => this.restService.handleError(error))
+      })
   }
 
   protected unban(user: UserExtendedDTO) {
@@ -66,7 +64,7 @@ export class UserEntry implements OnChanges {
           type: ToastType.Success
         })
         replaceInList(this.users!, user, value);
-      }, error => this.restService.handleError(error))
+      })
   }
 
 
@@ -75,7 +73,7 @@ export class UserEntry implements OnChanges {
     this.connection.rest.userController.groupsPut(this.user.id, $event.id)
       .subscribe(value => {
 
-      },error=>this.restService.handleError(error))
+      })
 
   }
 
@@ -84,6 +82,6 @@ export class UserEntry implements OnChanges {
     this.connection.rest.userController.groupsDelete(this.user.id, $event.id)
       .subscribe(value => {
 
-      },error=>this.restService.handleError(error))
+      })
   }
 }

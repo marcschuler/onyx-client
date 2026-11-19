@@ -65,7 +65,7 @@ export class FileUploadService {
       case UploadType.DEFAULT:
         console.log("Uploading file");
         observable = connection.rest.storageController
-          .uploadFile(file, 'events', true);
+          .uploadFile(file, '','events', true); //TODO won't work
         break;
       default:
         throw new Error("Invalid upload type " + type)

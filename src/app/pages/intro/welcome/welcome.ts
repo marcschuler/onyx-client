@@ -26,13 +26,10 @@ import {APP_VERSION} from '../../../services/Util';
 @Component({
   selector: 'app-welcome',
   imports: [
-    AsyncPipe,
     FormsModule,
-    IdenticonPipe,
     LucideArrowRight,
     LucideCheck,
     LucideGlobe,
-    LucideKeyRound,
     LucideServer,
   ],
   templateUrl: './welcome.html',

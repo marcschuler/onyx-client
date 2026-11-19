@@ -1,0 +1,40 @@
+@reference "../../../../../../../styles.css";
+
+/* segmented control for scope and subject */
+.segmented {
+  @apply flex gap-0.5 p-0.5 rounded-lg bg-neutral-950 border border-neutral-800;
+}
+
+.segmented-item {
+  @apply flex-1 justify-center px-3 py-1 rounded-md bg-transparent text-neutral-400
+  hover:bg-neutral-800 hover:text-neutral-200;
+}
+
+.segmented-item[aria-pressed="true"] {
+  @apply bg-onyx-800 text-neutral-100;
+}
+
+/* allow / inherit / deny switch of a single permission */
+.tri-state {
+  @apply flex shrink-0 gap-0.5 p-0.5 rounded-md bg-neutral-950 border border-neutral-800;
+}
+
+.tri-state-item {
+  @apply w-auto p-1 rounded bg-transparent text-neutral-600 hover:bg-neutral-800 hover:text-neutral-300;
+}
+
+.tri-state-item > svg {
+  @apply w-3.5 h-3.5;
+}
+
+.tri-state-allow[aria-pressed="true"] {
+  @apply bg-emerald-700 text-white;
+}
+
+.tri-state-inherit[aria-pressed="true"] {
+  @apply bg-neutral-700 text-neutral-200;
+}
+
+.tri-state-deny[aria-pressed="true"] {
+  @apply bg-red-800 text-white;
+}

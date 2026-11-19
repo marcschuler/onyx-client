@@ -4,7 +4,6 @@ import {WebSocketServerConnection} from '../../../../../services/websocket/WebSo
 import {Spinner} from '../../../../../components/ui/spinner/spinner';
 import {FormsModule} from '@angular/forms';
 import {InvitePanel} from './invite-panel/invite-panel';
-import {RestService} from '../../../../../services/rest/rest-service';
 
 @Component({
   selector: 'app-invite-administration',
@@ -19,7 +18,6 @@ import {RestService} from '../../../../../services/rest/rest-service';
 export class InviteAdministration implements OnInit {
 
   inviteControllerService = inject(InviteControllerService);
-  restService = inject(RestService)
 
   @Input() connection!: WebSocketServerConnection;
 
@@ -32,7 +30,7 @@ export class InviteAdministration implements OnInit {
   ngOnInit(): void {
     this.inviteControllerService.all(this.connection.server.info.id).subscribe(invites => {
       this.invites = invites;
-    }, error => this.restService.handleError(error));
+    });
   }
 
 
@@ -45,7 +43,7 @@ export class InviteAdministration implements OnInit {
       this.code = "";
       this.title = "";
       this.invites!.push(invite);
-    }, error => this.restService.handleError(error));
+    });
   }
 
 }

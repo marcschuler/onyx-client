@@ -1,9 +1,9 @@
 <div class="flex gap-4 bg-neutral-900 py-4 w-full h-full">
-  <aside class="flex-none min-w-60 max-w-60 overflow-y-auto max-h-[70vh]">
+  <aside class="flex-none max-w-60 overflow-y-auto">
     <ng-content select="ui-split-panel-bar"></ng-content>
   </aside>
 
-  <main #content class="flex-1 overflow-y-auto max-h-[70vh] pr-4">
+  <main #content class="flex-1 overflow-y-auto pr-4">
     @if (header) {
       <h2 class="pb-2">
         @if (selectedOption) {

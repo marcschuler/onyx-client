@@ -36,6 +36,8 @@ export class Popup {
     this.childRef = this.vc.createComponent(component, {
       injector: injector
     });
+    // host elements are inline by default - make the content fill the popup so h-full works inside it
+    this.childRef.location.nativeElement.classList.add('block', 'h-full');
 
     if (data && this.childRef.instance) {
       Object.assign(this.childRef.instance, data);

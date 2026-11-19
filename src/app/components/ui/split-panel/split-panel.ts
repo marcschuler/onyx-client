@@ -15,6 +15,7 @@ import {SplitPanelButtonEvent} from './split-panel-button/split-panel-button';
 @Component({
   selector: 'ui-split-panel',
   imports: [],
+  host: {class: 'block h-full'},
   templateUrl: './split-panel.html',
   styleUrl: './split-panel.css'
 })

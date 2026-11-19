@@ -14,6 +14,6 @@
   <div class="container">
     <p>Create new identity</p>
     <input id="username" class="w-full" placeholder="At least three characters" [(ngModel)]="username">
-    <button class="button-main">create</button>
+    <button class="button-main" (click)="createIdentity()" [disabled]="username.trim().length < 3">create</button>
   </div>
 </div>

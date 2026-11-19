@@ -1,0 +1,125 @@
+<div class="flex flex-col gap-5 p-4 md:p-0">
+  <div>
+    <h3>{{ isNew ? 'New permission overwrite' : 'Edit permission overwrite' }}</h3>
+    <p class="subtitle">Choose where the overwrite applies, who it affects and which permissions it allows or denies.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <!-- scope -->
+    <div class="flex flex-col gap-2">
+      <p class="subtitle">Scope</p>
+      <div class="segmented">
+        @for (s of scopes; track s.value) {
+          <button class="segmented-item" [attr.aria-pressed]="scope === s.value" (click)="scope = s.value">
+            {{ s.label }}
+          </button>
+        }
+      </div>
+      @switch (scope) {
+        @case ('SECTION') {
+          <ui-multi-select [multi]="false" [(selected)]="sectionId" placeholder="Select a section">
+            @for (section of connection.sections; track section.id) {
+              <ui-select-item [label]="section.name" [value]="section.id"></ui-select-item>
+            }
+          </ui-multi-select>
+        }
+        @case ('CHANNEL') {
+          <ui-multi-select [multi]="false" [(selected)]="channelId" placeholder="Select a channel">
+            @for (section of connection.sections; track section.id) {
+              @for (channel of section.channels; track channel.id) {
+                <ui-select-item [label]="section.name + ' / ' + channel.name" [value]="channel.id"></ui-select-item>
+              }
+            }
+          </ui-multi-select>
+        }
+        @case ('TAG') {
+          <input [(ngModel)]="tags" placeholder="Tag ids, separated by comma">
+        }
+      }
+    </div>
+
+    <!-- subject -->
+    <div class="flex flex-col gap-2">
+      <p class="subtitle">Applies to</p>
+      <div class="segmented">
+        @for (s of subjects; track s.value) {
+          <button class="segmented-item" [attr.aria-pressed]="subject === s.value" (click)="subject = s.value">
+            {{ s.label }}
+          </button>
+        }
+      </div>
+      @switch (subject) {
+        @case ('GROUP') {
+          @if (groups) {
+            <ui-multi-select [multi]="false" [(selected)]="groupId" placeholder="Select a group">
+              @for (group of groups; track group.id) {
+                <ui-select-item [label]="group.name" [value]="group.id"></ui-select-item>
+              }
+            </ui-multi-select>
+          } @else {
+            <p class="subtitle">Loading groups...</p>
+          }
+        }
+        @case ('USER') {
+          @if (users) {
+            <ui-multi-select [multi]="false" [(selected)]="userId" placeholder="Select a user">
+              @for (user of users; track user.id) {
+                <ui-select-item [label]="user.username" [value]="user.id"></ui-select-item>
+              }
+            </ui-multi-select>
+          } @else {
+            <p class="subtitle">Loading users...</p>
+          }
+        }
+      }
+    </div>
+  </div>
+
+  <!-- permissions -->
+  <div class="flex flex-col gap-2">
+    <div class="flex items-baseline justify-between gap-2">
+      <p class="subtitle">Permissions</p>
+      <p class="text-xs text-neutral-500">
+        <span class="text-emerald-500">{{ allowCount }} allowed</span>
+        ·
+        <span class="text-red-500">{{ denyCount }} denied</span>
+      </p>
+    </div>
+    <div class="max-h-[45vh] overflow-y-auto rounded-lg border border-neutral-800">
+      @for (row of rows; track row.permission) {
+        <div class="flex items-center gap-2 pr-2 py-0.5 hover:bg-neutral-800/50"
+             [class.border-t]="row.depth === 0 && !$first" [class.border-neutral-800]="row.depth === 0"
+             [style.padding-left.rem]="0.75 + row.depth * 1.25">
+          <span class="flex-1 min-w-0 truncate text-sm" [title]="row.permission"
+                [class.font-semibold]="row.depth === 0" [class.text-neutral-400]="row.depth > 0">
+            {{ row.label }}
+          </span>
+          <div class="tri-state" role="group" [attr.aria-label]="row.permission">
+            <button class="tri-state-item tri-state-allow" title="Allow" aria-label="Allow"
+                    [attr.aria-pressed]="state(row.permission) === 'ALLOW'"
+                    (click)="setState(row.permission, 'ALLOW')">
+              <svg lucideCheck></svg>
+            </button>
+            <button class="tri-state-item tri-state-inherit" title="Inherit" aria-label="Inherit"
+                    [attr.aria-pressed]="state(row.permission) === 'INHERIT'"
+                    (click)="setState(row.permission, 'INHERIT')">
+              <svg lucideMinus></svg>
+            </button>
+            <button class="tri-state-item tri-state-deny" title="Deny" aria-label="Deny"
+                    [attr.aria-pressed]="state(row.permission) === 'DENY'"
+                    (click)="setState(row.permission, 'DENY')">
+              <svg lucideX></svg>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="flex justify-end gap-2">
+    <button class="button-dark w-auto!" (click)="cancel()">Cancel</button>
+    <button class="button-main w-auto! px-4!" [disabled]="!valid || saving" (click)="save()">
+      {{ isNew ? 'Create' : 'Save' }}
+    </button>
+  </div>
+</div>

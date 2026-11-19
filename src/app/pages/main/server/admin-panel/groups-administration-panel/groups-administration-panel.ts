@@ -2,7 +2,6 @@ import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
-import {RestService} from '../../../../../services/rest/rest-service';
 import {GroupDTO} from '../../../../../../api/onyx-server';
 
 @Component({
@@ -16,7 +15,6 @@ import {GroupDTO} from '../../../../../../api/onyx-server';
 export class GroupsAdministrationPanel {
 
   private toastService = inject(ToastService);
-  private restService = inject(RestService);
 
   @Input() connection!: WebSocketServerConnection;
 
@@ -28,7 +26,7 @@ export class GroupsAdministrationPanel {
   protected createGroup() {
     this.connection.rest.groupController.create({
       name: this.groupName,
-      label: false,
+      labeled: false,
       defaultForNewUsers: false,
       description: ""
     }).subscribe((group) => {
@@ -38,6 +36,6 @@ export class GroupsAdministrationPanel {
       })
       this.groupName = "";
       this.onGroupCreated.emit(group)
-    }, error => this.restService.handleError(error));
+    });
   }
 }

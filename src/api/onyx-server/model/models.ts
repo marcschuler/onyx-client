@@ -56,7 +56,7 @@ export * from './peerAnswer';
 export * from './peerAnswerForward';
 export * from './peerOffer';
 export * from './peerOfferForward';
-export * from './permissionDTO';
+export * from './permissionOverwriteDTO';
 export * from './previewFormat';
 export * from './sectionChangeEvent';
 export * from './sectionCreateDTO';

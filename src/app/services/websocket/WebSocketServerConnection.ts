@@ -1,7 +1,8 @@
 import {Identity} from '../identity-service';
 import {
   ChannelControllerService, ChannelDTO, ChannelExtendedDTO,
-  ChatControllerService, Game, GroupControllerService, InviteControllerService, SectionControllerService, SectionDTO,
+  ChatControllerService, Game, GroupControllerService, InviteControllerService,
+  PermissionControllerService, SectionControllerService, SectionDTO,
   SectionExtendedDTO, ServerControllerService, ServerDTO,
   ServerTreeChangeMessage, StorageControllerService, UserControllerService, UserSimpleDTO
 } from '../../../api/onyx-server';
@@ -166,6 +167,7 @@ export interface RestConfiguration {
   groupController: GroupControllerService;
   storageController: StorageControllerService;
   inviteController: InviteControllerService;
+  permissionController: PermissionControllerService;
 }
 
 export interface Server{

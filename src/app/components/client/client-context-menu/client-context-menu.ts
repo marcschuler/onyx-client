@@ -13,7 +13,6 @@ import {
   LucideUserX
 } from '@lucide/angular';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
-import {RestService} from '../../../services/rest/rest-service';
 import {ProfileImage} from '../profile-image/profile-image';
 import {SlicePipe} from '@angular/common';
 import {ContextMenuService, POPUP_CONTEXT} from '../../../services/ui/context-menu-service';
@@ -30,7 +29,6 @@ import {WebSocketService} from '../../../services/websocket/web-socket-service';
     SlicePipe,
     LucideHexagon,
     LucideKeyRound,
-    LucideCopy,
     LucideLogIn,
     LucideCircle,
   ],
@@ -42,7 +40,6 @@ export class ClientContextMenu {
   @Input() connection!: WebSocketServerConnection;
 
   private toastService = inject(ToastService);
-  private restService = inject(RestService);
   private contextMenuService = inject(ContextMenuService);
   private webSocketService = inject(WebSocketService);
   private popup = inject(POPUP_CONTEXT);
@@ -57,7 +54,7 @@ export class ClientContextMenu {
   }
 
   protected get labelGroups() {
-    return this.user.groups.filter(g => g.label);
+    return this.user.groups.filter(g => g.labeled);
   }
 
   protected get clientChannel(): ChannelDTO | undefined {
@@ -84,7 +81,7 @@ export class ClientContextMenu {
           type: ToastType.Success,
           title: "Client '" + this.user.username + "' kicked"
         });
-      }, error => this.restService.handleError(error));
+      });
   }
 
   protected kickClientFromServer() {
@@ -94,7 +91,7 @@ export class ClientContextMenu {
           type: ToastType.Success,
           title: "Client '" + this.user.username + "' kicked"
         });
-      }, error => this.restService.handleError(error));
+      });
   }
 
   protected openAboutPage() {

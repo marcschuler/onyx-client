@@ -35,6 +35,9 @@ export class ServerOverview {
   protected openAdminPanel() {
     this.contextMenuService.openPopup(AdminPanel, {
       connection: this.connection
+    }, {
+      fullHeight: true,
+      closeButton: true
     })
   }
 

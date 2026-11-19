@@ -23,6 +23,13 @@ export class Identity {
   private contextMenuService = inject(ContextMenuService);
   protected username: string = "";
 
+  createIdentity() {
+    this.identityService.create(this.username)
+      .then(() => {
+        this.username = "";
+      });
+  }
+
   protected openIdentityDeleteDialog(identity: Ident) {
     this.contextMenuService.openDialog({
       title: 'Delete your identity?',

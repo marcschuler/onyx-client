@@ -1,59 +1,61 @@
-<app-popup [closeButton]="true" [fullHeight]="true">
-  <ui-split-panel>
-    <ui-split-panel-bar>
-      <ui-split-panel-button [icon]="LucideServerCog" value="Server Administration">
-        <ui-split-panel-button [icon]="LucideTicketSlash" value="Invites">
-        </ui-split-panel-button>
-        <ui-split-panel-button [icon]="connection.server.info.settings.password? LucideLockKeyhole: LucideLock"
-                               value="Security">
-        </ui-split-panel-button>
+<ui-split-panel>
+  <ui-split-panel-bar>
+    <ui-split-panel-button [icon]="LucideServerCog" value="Server Administration">
+      <ui-split-panel-button [icon]="LucideTicketSlash" value="Invites">
       </ui-split-panel-button>
-      <ui-split-panel-button [icon]="LucideHexagon" value="Sections & Channel">
-        @for (section of connection.server.sections; track section.id) {
-          <ui-split-panel-button [value]="section.id" [name]="section.name">
+      <ui-split-panel-button [icon]="connection.server.info.settings.password? LucideLockKeyhole: LucideLock"
+                             value="Security">
+      </ui-split-panel-button>
+    </ui-split-panel-button>
+    <ui-split-panel-button [icon]="LucideHexagon" value="Sections & Channel">
+      @for (section of connection.server.sections; track section.id) {
+        <ui-split-panel-button [value]="section.id" [name]="section.name">
+        </ui-split-panel-button>
+        @for (channel of section.channels; track channel.id) {
+          <ui-split-panel-button [icon]="LucideHexagon" [value]="channel.id" [name]="channel.name">
           </ui-split-panel-button>
-          @for (channel of section.channels; track channel.id) {
-            <ui-split-panel-button [icon]="LucideHexagon" [value]="channel.id" [name]="channel.name">
-            </ui-split-panel-button>
-          }
         }
-      </ui-split-panel-button>
-      <ui-split-panel-button [icon]="LucideIdCardLanyard" value="Groups">
-        @for (group of groups; track group.id) {
-          <ui-split-panel-button [value]="group" [name]="group.name"></ui-split-panel-button>
-        }
-      </ui-split-panel-button>
-    </ui-split-panel-bar>
-
-    <app-server-administration-panel [connection]="connection"
-                                     splitPanel="Server Administration">
-    </app-server-administration-panel>
-    <app-invite-administration [connection]="connection" splitPanel="Invites"></app-invite-administration>
-    <app-security-panel [connection]="connection" splitPanel="Security"></app-security-panel>
-
-
-    <app-channel-administration-panel [connection]="connection"
-                                      splitPanel="Sections & Channel"></app-channel-administration-panel>
-    @for (section of connection.server.sections; track section.id) {
-      <app-section-editor [connection]="connection" [sectionId]="section.id"
-                          [splitPanel]="section.id"></app-section-editor>
-      @for (channel of section.channels; track channel.id) {
-        <app-channel-editor [connection]="connection" [channelId]="channel.id" [splitPanel]="channel.id">
-
-        </app-channel-editor>
       }
-    }
-
-    <app-groups-administration-panel [connection]="connection" (onGroupCreated)="updateGroups()"
-                                     splitPanel="Groups"></app-groups-administration-panel>
-
-    @if (groups) {
+    </ui-split-panel-button>
+    <ui-split-panel-button [icon]="LucideIdCardLanyard" value="Groups">
       @for (group of groups; track group.id) {
-        <app-group-administration-panel [connection]="connection" [splitPanel]="group" [group]="group"
-                                        [(groups)]="groups"
-        ></app-group-administration-panel>
+        <ui-split-panel-button [value]="group" [name]="group.name"></ui-split-panel-button>
       }
-    }
+    </ui-split-panel-button>
+    <ui-split-panel-button [icon]="LucideUserShield" value="Permissions">
+    </ui-split-panel-button>
+  </ui-split-panel-bar>
 
-  </ui-split-panel>
-</app-popup>
+  <app-server-administration-panel [connection]="connection"
+                                   splitPanel="Server Administration">
+  </app-server-administration-panel>
+  <app-invite-administration [connection]="connection" splitPanel="Invites"></app-invite-administration>
+  <app-security-panel [connection]="connection" splitPanel="Security"></app-security-panel>
+
+
+  <app-channel-administration-panel [connection]="connection"
+                                    splitPanel="Sections & Channel"></app-channel-administration-panel>
+  @for (section of connection.server.sections; track section.id) {
+    <app-section-editor [connection]="connection" [sectionId]="section.id"
+                        [splitPanel]="section.id"></app-section-editor>
+    @for (channel of section.channels; track channel.id) {
+      <app-channel-editor [connection]="connection" [channelId]="channel.id" [splitPanel]="channel.id">
+
+      </app-channel-editor>
+    }
+  }
+
+  <app-groups-administration-panel [connection]="connection" (onGroupCreated)="updateGroups()"
+                                   splitPanel="Groups"></app-groups-administration-panel>
+
+  @if (groups) {
+    @for (group of groups; track group.id) {
+      <app-group-administration-panel [connection]="connection" [splitPanel]="group" [group]="group"
+                                      [(groups)]="groups"
+      ></app-group-administration-panel>
+    }
+  }
+
+  <app-permission-overwrite-panel [connection]="connection" splitPanel="Permissions"></app-permission-overwrite-panel>
+
+</ui-split-panel>

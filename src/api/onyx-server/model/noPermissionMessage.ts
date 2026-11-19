@@ -10,48 +10,73 @@
 
 
 export interface NoPermissionMessage { 
-    permissionType: NoPermissionMessage.PermissionTypeEnum;
+    permission: NoPermissionMessage.PermissionEnum;
     message?: string;
     readonly type: NoPermissionMessage.TypeEnum;
 }
 export namespace NoPermissionMessage {
-    export const PermissionTypeEnum = {
+    export const PermissionEnum = {
+        Administrator: 'ADMINISTRATOR',
         Server: 'SERVER',
-        ServerJoin: 'SERVER_JOIN',
-        ServerEdit: 'SERVER_EDIT',
-        ServerEditDescription: 'SERVER_EDIT_DESCRIPTION',
+        ServerManage: 'SERVER_MANAGE',
+        ServerManageName: 'SERVER_MANAGE_NAME',
+        ServerManageDescription: 'SERVER_MANAGE_DESCRIPTION',
+        ServerManageAvatar: 'SERVER_MANAGE_AVATAR',
+        ServerManageReactions: 'SERVER_MANAGE_REACTIONS',
+        ServerManagePassword: 'SERVER_MANAGE_PASSWORD',
+        ServerPermission: 'SERVER_PERMISSION',
+        ServerGroup: 'SERVER_GROUP',
         ServerGroupCreate: 'SERVER_GROUP_CREATE',
         ServerGroupEdit: 'SERVER_GROUP_EDIT',
         ServerGroupDelete: 'SERVER_GROUP_DELETE',
+        ServerSection: 'SERVER_SECTION',
         ServerSectionCreate: 'SERVER_SECTION_CREATE',
         ServerSectionMove: 'SERVER_SECTION_MOVE',
         ServerInvite: 'SERVER_INVITE',
         Section: 'SECTION',
+        SectionView: 'SECTION_VIEW',
         SectionEdit: 'SECTION_EDIT',
         SectionDelete: 'SECTION_DELETE',
+        SectionChannel: 'SECTION_CHANNEL',
         SectionChannelCreate: 'SECTION_CHANNEL_CREATE',
         SectionChannelOrder: 'SECTION_CHANNEL_ORDER',
         SectionChannelMove: 'SECTION_CHANNEL_MOVE',
         Channel: 'CHANNEL',
-        ChannelJoin: 'CHANNEL_JOIN',
-        ChannelEdit: 'CHANNEL_EDIT',
-        ChannelDelete: 'CHANNEL_DELETE',
+        ChannelView: 'CHANNEL_VIEW',
+        ChannelInteract: 'CHANNEL_INTERACT',
+        ChannelInteractView: 'CHANNEL_INTERACT_VIEW',
+        ChannelInteractJoin: 'CHANNEL_INTERACT_JOIN',
+        ChannelManage: 'CHANNEL_MANAGE',
+        ChannelManageEdit: 'CHANNEL_MANAGE_EDIT',
+        ChannelManageDelete: 'CHANNEL_MANAGE_DELETE',
         ChannelChat: 'CHANNEL_CHAT',
-        ChannelChatCreate: 'CHANNEL_CHAT_CREATE',
+        ChannelChatWrite: 'CHANNEL_CHAT_WRITE',
         ChannelChatRead: 'CHANNEL_CHAT_READ',
         ChannelChatDelete: 'CHANNEL_CHAT_DELETE',
-        ChannelUserKick: 'CHANNEL_USER_KICK',
+        ChannelChatReact: 'CHANNEL_CHAT_REACT',
+        ChannelChatUploadfile: 'CHANNEL_CHAT_UPLOADFILE',
         User: 'USER',
         UserAvatar: 'USER_AVATAR',
         UserBan: 'USER_BAN',
+        UserBanPermanent: 'USER_BAN_PERMANENT',
+        UserBanTemporary: 'USER_BAN_TEMPORARY',
         UserUnban: 'USER_UNBAN',
+        UserUnbanPermanent: 'USER_UNBAN_PERMANENT',
+        UserUnbanTemporary: 'USER_UNBAN_TEMPORARY',
         UserActivate: 'USER_ACTIVATE',
         UserKick: 'USER_KICK',
+        UserKickServer: 'USER_KICK_SERVER',
+        UserKickChannel: 'USER_KICK_CHANNEL',
         UserGroup: 'USER_GROUP',
+        UserGroupHigher: 'USER_GROUP_HIGHER',
+        UserGroupEqual: 'USER_GROUP_EQUAL',
+        UserGroupLower: 'USER_GROUP_LOWER',
         Self: 'SELF',
-        SelfAvatar: 'SELF_AVATAR'
+        SelfAvatar: 'SELF_AVATAR',
+        SelfGameintegration: 'SELF_GAMEINTEGRATION',
+        SelfGameintegrationSteam: 'SELF_GAMEINTEGRATION_STEAM'
     } as const;
-    export type PermissionTypeEnum = typeof PermissionTypeEnum[keyof typeof PermissionTypeEnum];
+    export type PermissionEnum = typeof PermissionEnum[keyof typeof PermissionEnum];
     export const TypeEnum = {
         NoPermissionMessage: 'NoPermissionMessage'
     } as const;

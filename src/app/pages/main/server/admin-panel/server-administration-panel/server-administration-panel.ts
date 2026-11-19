@@ -1,7 +1,6 @@
 import {Component, Input, OnChanges, OnInit, inject} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {Spinner} from "../../../../../components/ui/spinner/spinner";
-import {RestService} from '../../../../../services/rest/rest-service';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 import {
   FileDTO,
@@ -37,21 +36,18 @@ import {SplitPanelDivider} from '../../../../../components/ui/split-panel/split-
     LucideGripVertical,
     LucideImageOff,
     LucideTextInitial,
-    LucideX,
     CdkDrag,
     CdkDropList,
     PreviewImage,
     LucideTrash,
     LucideChevronUp,
     LucideChevronDown,
-    EmojiPicker,
-    SplitPanelDivider
+    EmojiPicker
   ],
   templateUrl: './server-administration-panel.html',
   styleUrl: './server-administration-panel.css'
 })
 class ServerAdministrationPanel implements OnChanges, OnInit {
-  private restService = inject(RestService);
   private toastService = inject(ToastService);
   private fileUploadService = inject(FileUploadService);
 
@@ -77,8 +73,6 @@ class ServerAdministrationPanel implements OnChanges, OnInit {
       .subscribe(server => {
         this.server = server;
         console.log("got server " + JSON.stringify(server))
-      }, error => {
-        this.restService.handleError(error);
       })
   }
 
@@ -100,7 +94,7 @@ class ServerAdministrationPanel implements OnChanges, OnInit {
         message: "",
         type: ToastType.Success
       })
-    }, error => this.restService.handleError(error));
+    });
   }
 
   protected async uploadServerIcon($event?: any) {
@@ -116,7 +110,7 @@ class ServerAdministrationPanel implements OnChanges, OnInit {
           } else {
             this.serverIconUpload = state;
           }
-        }, error => this.restService.handleError(error))
+        })
       }
     )
   }
@@ -156,7 +150,7 @@ class ServerAdministrationPanel implements OnChanges, OnInit {
           message: "Server icon deleted",
           type: ToastType.Success
         })
-      }, error => this.restService.handleError(error));
+      });
 
   }
 

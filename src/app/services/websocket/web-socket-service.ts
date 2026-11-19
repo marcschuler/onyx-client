@@ -445,8 +445,8 @@ export class WebSocketService {
   private onErrorNoPermission(event: NoPermissionMessage) {
     console.log("No permission for action", event);
     this.toastService.create({
-      title: event.message ? event.message : "No Permission",
-      message: "You don't have permission for " + event.permissionType,
+      title: (this.restService.statusCodeEmojis[403]) + (event.message || "No Permission"),
+      message: "You don't have permission '" + event.permission + "'",
       type: ToastType.Warning
     });
   }

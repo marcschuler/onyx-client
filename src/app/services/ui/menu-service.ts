@@ -50,6 +50,9 @@ export class MenuService {
             if (this.webSocketService.connection) {
               this.contextMenuService.openPopup(AdminPanel, {
                 connection: this.webSocketService.connection
+              }, {
+                fullHeight: true,
+                closeButton: true
               })
             } else {
               this.toastService.create({

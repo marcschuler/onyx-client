@@ -15,7 +15,6 @@ import {LucideCornerDownRight, LucideDownload, LucideX} from '@lucide/angular';
 import {WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {FileDTO, FileMessageContentDTO, MessageDeleteEvent, MessageDTO} from '../../../../api/onyx-server';
 import {POPUP_CONTEXT} from '../../../services/ui/context-menu-service';
-import {RestService} from '../../../services/rest/rest-service';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {WebSocketService} from '../../../services/websocket/web-socket-service';
 import {SplitPanelDivider} from '../../ui/split-panel/split-panel-divider/split-panel-divider';
@@ -42,7 +41,6 @@ export class MessageContextMenu implements OnInit, OnDestroy, OnChanges {
 
 
   private popupContext = inject(POPUP_CONTEXT);
-  private restService = inject(RestService);
   private toastService = inject(ToastService);
   private webSocketService = inject(WebSocketService);
 
@@ -88,7 +86,7 @@ export class MessageContextMenu implements OnInit, OnDestroy, OnChanges {
           type: ToastType.Success,
           message: "Message deleted"
         })
-      }, error => this.restService.handleError(error))
+      })
   }
 
   protected isEmojiActive(emoji: string) {
@@ -108,13 +106,13 @@ export class MessageContextMenu implements OnInit, OnDestroy, OnChanges {
         .subscribe(value => {
           console.log("reacted with " + emoji + " to message " + this.message.id);
           this.popupContext.close();
-        }, error => this.restService.handleError(error));
+        });
     }else {
       this.connection.rest.chatController.removeReaction(this.message.chatId, this.message.id, emoji)
         .subscribe(value => {
           console.log("removed reaction " + emoji + " to message " + this.message.id);
           this.popupContext.close();
-        }, error => this.restService.handleError(error));
+        });
     }
   }
 

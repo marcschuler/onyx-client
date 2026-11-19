@@ -1,13 +1,16 @@
-import {Injectable, inject} from '@angular/core';
+import {EnvironmentProviders, Injectable, inject, provideAppInitializer} from '@angular/core';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {RestConfiguration} from '../websocket/WebSocketServerConnection';
 import {
   ChannelControllerService,
   ChatControllerService,
-  Configuration, GroupControllerService, InviteControllerService, SectionControllerService,
+  Configuration, GroupControllerService, InviteControllerService, PermissionControllerService, SectionControllerService,
   ServerControllerService, StorageControllerService, UserControllerService
 } from '../../../api/onyx-server';
 import {ToastService, ToastType} from '../ui/toast-service';
+import {config} from 'rxjs';
+import {PermissionDTO} from '../../../api/onyx-server/model/permissionDTO';
+import PermissionsEnum = PermissionDTO.PermissionsEnum;
 
 @Injectable({
   providedIn: 'root'
@@ -55,6 +58,7 @@ export class RestService {
       groupController: new GroupControllerService(this.http, basePath, config),
       storageController: new StorageControllerService(this.http, basePath, config),
       inviteController: new InviteControllerService(this.http, basePath, config),
+      permissionController: new PermissionControllerService(this.http, basePath, config)
     }
   }
 
@@ -93,4 +97,27 @@ export class RestService {
     return error.error.detail || error.error.title || JSON.stringify(error.error);
   }
 
+}
+
+/**
+ * Default handler for failed REST requests: any HttpErrorResponse that reaches a
+ * subscriber WITHOUT an error callback is shown as a toast via RestService.handleError.
+ *
+ * To handle an error yourself, just pass an error callback (or use catchError) —
+ * RxJS then considers the error handled and this default is skipped:
+ *   .subscribe(value => ...)                          // default toast on error
+ *   .subscribe({next: value => ..., error: e => ...}) // your handler only
+ */
+export function provideDefaultRestErrorHandler(): EnvironmentProviders {
+  return provideAppInitializer(() => {
+    const restService = inject(RestService);
+    config.onUnhandledError = (error: unknown) => {
+      if (error instanceof HttpErrorResponse) {
+        restService.handleError(error);
+        return;
+      }
+      // Not an HTTP error: keep RxJS' default behaviour (rethrow -> Angular ErrorHandler)
+      throw error;
+    };
+  });
 }

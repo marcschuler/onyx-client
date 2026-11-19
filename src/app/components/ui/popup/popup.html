@@ -1,10 +1,10 @@
 <div
-  class="fixed inset-0 z-50 items-center justify-center bg-black/50 p-16" (click)="onOutOfBorder($event)">
-  <button class="absolute right-2 top-2 max-w-16" (click)="closePopup()">
+  class="fixed inset-0 z-50 items-center justify-center bg-black/50 md:p-8" (click)="onOutOfBorder($event)">
+  <button class="absolute z-1000 right-2 top-2 max-w-16" (click)="closePopup()">
     <svg lucideX></svg>
   </button>
   <div
-    class="bg-neutral-900 rounded-lg shadow-xl w-full p-6 relative" [class.h-full]="fullHeight">
+    class="bg-neutral-900 rounded-lg shadow-xl w-full md:p-6 relative" [class.h-full]="fullHeight">
     <ng-content></ng-content>
     <ng-container #vc></ng-container>
   </div>

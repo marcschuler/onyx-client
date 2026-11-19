@@ -8,6 +8,7 @@ api/chatController.service.ts
 api/groupController.service.ts
 api/infoController.service.ts
 api/inviteController.service.ts
+api/permissionController.service.ts
 api/sectionController.service.ts
 api/serverController.service.ts
 api/storageController.service.ts
@@ -75,7 +76,7 @@ model/peerAnswer.ts
 model/peerAnswerForward.ts
 model/peerOffer.ts
 model/peerOfferForward.ts
-model/permissionDTO.ts
+model/permissionOverwriteDTO.ts
 model/previewFormat.ts
 model/sectionChangeEvent.ts
 model/sectionCreateDTO.ts

@@ -11,7 +11,7 @@
 
         <p class="settings-grid-label">Show Label</p>
         <p class="settings-grid-desc">Is displaced beside the user</p>
-        <app-toggle class="settings-grid-option" [(value)]="group.label"></app-toggle>
+        <app-toggle class="settings-grid-option" [(value)]="group.labeled"></app-toggle>
 
         <p class="settings-grid-label">Default Group</p>
         <p class="settings-grid-desc">New users get this group by default</p>
@@ -20,56 +20,6 @@
         <p class="settings-grid-label">Priority</p>
         <p class="settings-grid-desc">If a user has multiple groups, this is the priority permissions are checked</p>
         <input [(ngModel)]="group.priority" type="number" min="0" max="9999">
-      </div>
-
-      <div>
-        <h2>Permissions</h2>
-        <p class="subtitle">These </p>
-        <div class="flex flex-col gap-2 pt-2 px-4">
-          @for (permission of group.permissions; track permission) {
-            <div class="container settings-grid">
-
-              <p class="settings-grid-label">Permissions</p>
-              <p class="settings-grid-desc">Select which kind of permission this group can perform</p>
-              <ui-multi-select class="settings-grid-option" [(selectedList)]="permission.permissions"
-                               [multi]="true"
-                               placeholder="Select Permissions...">
-                @for (p of permissionsEnumValues; track p) {
-                  <ui-select-item [label]="p" [value]="p"></ui-select-item>
-                }
-              </ui-multi-select>
-
-              <p class="settings-grid-label">Priority</p>
-              <p class="settings-grid-desc">Set the priority within the group. Higher priorities will be checked
-                first</p>
-              <div>
-                <input type="number" class="settings-grid-option">
-
-              </div>
-
-              <p class="settings-grid-label">Limit</p>
-              <p class="settings-grid-desc">Limits the permission to only apply for specific sections and channels.</p>
-              <div class="settings-grid-option">
-                <ui-multi-select [(selectedList)]="permission.limitedToSection" [multi]="true"
-                                 placeholder="Select Sections...">
-                  @for (section of connection.server.sections; track section) {
-                    <ui-select-item [label]="section.name" [value]="section.id"></ui-select-item>
-                  }
-                </ui-multi-select>
-                <div class="h-0.5"></div>
-                <ui-multi-select placeholder="Select Channel...">
-
-                </ui-multi-select>
-              </div>
-
-              <p class="settings-grid-label">Invert</p>
-              <p class="settings-grid-desc">Set the permission to be not allowed for a user</p>
-              <app-toggle class="settings-grid-option" [(value)]="permission.inverted"></app-toggle>
-              <button class="button-red button-small max-w-16" (click)="deletePermission(permission)">Delete</button>
-            </div>
-          }
-        </div>
-        <button class="button-dark mt-2" (click)="addPermission()">+ Perm</button>
       </div>
 
       <div class="">

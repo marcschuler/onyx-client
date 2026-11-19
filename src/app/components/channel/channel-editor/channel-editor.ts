@@ -1,7 +1,6 @@
 import {Component, Input, OnInit, inject} from '@angular/core';
 import {WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {ChannelDTO} from '../../../../api/onyx-server';
-import {RestService} from '../../../services/rest/rest-service';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {FormsModule} from '@angular/forms';
 import {Spinner} from '../../ui/spinner/spinner';
@@ -20,7 +19,6 @@ import {SelectItem} from '../../ui/multi-select/select-item/select-item';
   styleUrl: './channel-editor.css',
 })
 export class ChannelEditor implements OnInit {
-  private restService = inject(RestService);
   private toastService = inject(ToastService);
 
 
@@ -31,7 +29,7 @@ export class ChannelEditor implements OnInit {
 
   ngOnInit(): void {
     this.connection.rest.channelController.channel(this.channelId)
-      .subscribe(channel => this.channel = channel, error => this.restService.handleError(error));
+      .subscribe(channel => this.channel = channel);
   }
 
 
@@ -43,8 +41,7 @@ export class ChannelEditor implements OnInit {
             title: "Channel edited",
             type: ToastType.Success
           })
-        },
-        error => this.restService.handleError(error));
+        });
   }
 
   protected delete() {
@@ -54,7 +51,7 @@ export class ChannelEditor implements OnInit {
           title: "Channel deleted",
           type: ToastType.Success
         })
-      }, error => this.restService.handleError(error));
+      });
   }
 
 

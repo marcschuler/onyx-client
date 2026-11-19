@@ -1,0 +1,112 @@
+<div class="flex gap-4">
+  <div class="max-w-96">
+    <label class="mb-0">Filter by Scope</label>
+    <ui-multi-select [selected]="scopeFilter()" (selectedChange)="scopeFilter.set($event)">
+      <ui-select-item label="" [value]="null"></ui-select-item>
+      @for (section of connection.sections;track section.id){
+        <ui-select-item [label]="section.name" [value]="section.id"></ui-select-item>
+        @for (channel of section.channels; track channel.id) {
+          <ui-select-item [label]="channel.name" [value]="channel.id"></ui-select-item>
+        }
+      }
+
+    </ui-multi-select>
+  </div>
+  <div class="max-w-96">
+    <label>Filter by Subject</label>
+    <ui-multi-select [selected]="subjectFilter()" (selectedChange)="subjectFilter.set($event)">
+      <ui-select-item label="" [value]="null"></ui-select-item>
+      @for(group of groups; track group.id){
+        <ui-select-item [label]="group.name" [value]="group.id"></ui-select-item>
+      }
+    </ui-multi-select>
+  </div>
+</div>
+
+
+<div class="max-w-full overflow-x-auto">
+  <div class="grid grid-cols-[auto_auto_1fr_1fr_auto] gap-x-4 gap-y-1 items-start">
+    <p class="subtitle">Scope</p>
+    <p class="subtitle">Subject</p>
+    <p class="subtitle">Allow</p>
+    <p class="subtitle">Deny</p>
+    <div class="subtitle"></div>
+
+    @for (permission of permissionsFiltered() ?? []; track permission.id) {
+      <p>
+        @switch (permission.scope){
+          @case ('SERVER'){
+            <svg lucideServer class="inline w-3 h-3"></svg>
+            server
+          }
+          @case('SECTION'){
+            {{connection.section(permission.sectionId!)?.name}}
+          }
+          @case('TAG'){
+            <svg lucideHash class="inline w-3 h-3"></svg>
+            {{permission.tagIds}}
+          }
+          @case ('CHANNEL'){
+            <svg lucideHexagon class="inline w-3 h-3"></svg>
+            {{connection.channel(permission.channelId!)?.name}}
+          }
+        }
+      </p>
+
+      <p>
+        @switch (permission.subject){
+          @case('EVERYONE'){
+            <app-chip>
+              &#64;everyone
+            </app-chip>
+          }
+          @case('GROUP'){
+            <app-chip>
+              <svg lucideIdCardLanyard class="inline w-3 h-3"></svg>
+              {{(permission.groupId | itemFromId: this.groups)?.name}}
+            </app-chip>
+          }
+          @case('USER'){
+            <app-chip>
+              <svg lucideUser2 class="inline w-3 h-3"></svg>
+              {{permission.userId!}}
+            </app-chip>
+          }
+        }
+      </p>
+
+      <div class="text-xs text-emerald-600 font-mono">
+        @for(allow of permission.allow; track allow){
+          {{allow}}<br>
+        }
+      </div>
+      <div class="text-xs text-red-600 font-mono">
+        @for(deny of permission.deny; track deny){
+          {{deny}}<br>
+        }
+      </div>
+      <div class="flex items-center justify-end gap-1">
+        <button class="row-action" title="Edit overwrite" aria-label="Edit overwrite" (click)="edit(permission)">
+          <svg lucidePencil></svg>
+        </button>
+        <button class="row-action row-action-danger" title="Delete overwrite" aria-label="Delete overwrite"
+                (click)="delete(permission)">
+          <svg lucideTrash2></svg>
+        </button>
+      </div>
+
+      @if(!$last){
+        <div class="col-span-full divider"></div>
+      }
+    } @empty {
+      ...
+    }
+
+  </div>
+
+  <button class="add-button" (click)="create()">
+    <svg lucidePlus></svg>
+    Add permission overwrite
+  </button>
+
+</div>

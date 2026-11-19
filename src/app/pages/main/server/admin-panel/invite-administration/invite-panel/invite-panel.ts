@@ -10,7 +10,6 @@ import {
 } from "@lucide/angular";
 import {InviteDTO} from '../../../../../../../api/onyx-server';
 import {WebSocketServerConnection} from '../../../../../../services/websocket/WebSocketServerConnection';
-import {RestService} from '../../../../../../services/rest/rest-service';
 import {ToastService, ToastType} from '../../../../../../services/ui/toast-service';
 import {removeItemFromList} from '../../../../../../util';
 import {DatePipe} from '@angular/common';
@@ -29,15 +28,13 @@ import {SelectItem} from '../../../../../../components/ui/multi-select/select-it
     LucideCalendarChevronsRight,
     DatePipe,
     LucideCalendarClock,
-    MultiSelect,
-    SelectItem
+    MultiSelect
   ],
   templateUrl: './invite-panel.html',
   styleUrl: './invite-panel.css',
 })
 export class InvitePanel {
 
-  private restService = inject(RestService);
   private toastService = inject(ToastService);
 
   @Input() invite!: InviteDTO;
@@ -55,7 +52,7 @@ export class InvitePanel {
       this.invite.code,
       this.invite
     ).subscribe(() => {
-    }, error => this.restService.handleError(error));
+    });
   }
 
   protected delete() {
@@ -68,7 +65,7 @@ export class InvitePanel {
         type: ToastType.Success
       })
       removeItemFromList(this.invites, this.invite);
-    }, error => this.restService.handleError(error));
+    });
   }
 
 

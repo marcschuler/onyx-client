@@ -17,7 +17,6 @@ import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {MessageHandler, WebSocketService} from '../../../services/websocket/web-socket-service';
 import {MessageDTO} from '../../../../api/onyx-server/model/messageDTO';
 import {NOTIFICATION_MESSAGE_NEW, NotificationService} from '../../../services/notification.service';
-import {RestService} from '../../../services/rest/rest-service';
 import {Message} from './message/message';
 import {MessageService} from '../../../services/message-service';
 import {
@@ -58,7 +57,6 @@ import {FileUploadService, UploadState, UploadType} from '../../../services/rest
 export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
   private toastService = inject(ToastService);
   private webSocketService = inject(WebSocketService);
-  private restService = inject(RestService);
   private messageService = inject(MessageService);
   private notificationService = inject(NotificationService);
   private fileUploadService = inject(FileUploadService);
@@ -130,7 +128,7 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
       this.addMessageToList(messages.content || []);
       this.currentPage = messages.pageable?.pageNumber || undefined;
       console.log("message-view: Got newest " + messages.content?.length + " messages from " + messages.totalElements + " in chat")
-    }, error => this.restService.handleError(error));
+    });
   }
 
   protected loadMessages() {
@@ -147,7 +145,7 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
       this.addMessageToList(messages.content || []);
       this.currentPage = messages.pageable?.pageNumber || undefined;
       console.log("message-view: Got newest " + messages.content?.length + " messages from " + messages.totalElements + " in chat")
-    }, error => this.restService.handleError(error));
+    });
   }
 
 
@@ -219,7 +217,7 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
       this.message = "";
       this.attachments = [];
       this.reply = undefined;
-    }, error => this.restService.handleError(error))
+    })
   }
 
   protected async openFileUploadDialog($event?: any) {
@@ -234,7 +232,7 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
           } else {
             this.attachments[existing] = state;
           }
-        }, error => this.restService.handleError(error))
+        })
       }
     )
   }

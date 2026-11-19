@@ -1,12 +1,10 @@
 import {Component, Input, inject, Output, EventEmitter} from '@angular/core';
 import {WebSocketServerConnection} from "../../../../../services/websocket/WebSocketServerConnection";
-import {GroupDTO, PermissionDTO} from '../../../../../../api/onyx-server';
-import {RestService} from '../../../../../services/rest/rest-service';
+import {GroupDTO} from '../../../../../../api/onyx-server';
 import {FormsModule} from '@angular/forms';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 import {Toggle} from '../../../../../components/ui/toggle/toggle';
 import {MultiSelect} from '../../../../../components/ui/multi-select/multi-select';
-import PermissionsEnum = PermissionDTO.PermissionsEnum;
 import {SelectItem} from '../../../../../components/ui/multi-select/select-item/select-item';
 import {ContextMenuService} from '../../../../../services/ui/context-menu-service';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '../../../../../components/ui/dialog/dialog';
@@ -15,15 +13,12 @@ import {BUTTON_CANCEL, BUTTON_DELETE} from '../../../../../components/ui/dialog/
   selector: 'app-group-administration-panel',
   imports: [
     FormsModule,
-    Toggle,
-    MultiSelect,
-    SelectItem
+    Toggle
   ],
   templateUrl: './group-administration-panel.html',
   styleUrl: './group-administration-panel.css',
 })
 export class GroupAdministrationPanel {
-  private restService = inject(RestService);
   private toastService = inject(ToastService);
   private contextMenuService = inject(ContextMenuService);
 
@@ -32,12 +27,6 @@ export class GroupAdministrationPanel {
   @Input() group!: GroupDTO;
   @Input() groups!: GroupDTO[];
   @Output() groupsChange = new EventEmitter<GroupDTO[]>();
-
-  permissionsEnumValues: string[];
-
-  constructor() {
-    this.permissionsEnumValues = Object.values(PermissionsEnum);
-  }
 
   deleteGroup() {
     this.contextMenuService.openDialog({
@@ -50,7 +39,7 @@ export class GroupAdministrationPanel {
             title: 'Group ' + this.group.name + ' deleted'
           })
           this.groups?.splice(this.groups.indexOf(this.group), 1);
-        }, error => this.restService.handleError(error));
+        });
       }), BUTTON_CANCEL]
     })
   }
@@ -61,22 +50,7 @@ export class GroupAdministrationPanel {
         type: ToastType.Success,
         title: 'Group ' + value.name + ' updated'
       });
-    }, error => this.restService.handleError(error))
+    })
 
-  }
-
-  protected addPermission() {
-    this.group!.permissions!.push({
-      inverted: false,
-      id: "",
-      permissions: [],
-      limitedToChannel: [],
-      limitedToSection: []
-    });
-  }
-
-  protected deletePermission(permission: PermissionDTO) {
-    const index = this.group!.permissions!.indexOf(permission);
-    this.group!.permissions!.splice(index, 1);
   }
 }

@@ -1,6 +1,5 @@
 import { Component, Input, OnChanges, OnInit, inject } from '@angular/core';
 import {Section, WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
-import {RestService} from '../../../../../services/rest/rest-service';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 import {CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList} from '@angular/cdk/drag-drop';
 import { LucideGripVertical} from '@lucide/angular';
@@ -17,7 +16,6 @@ import { LucideGripVertical} from '@lucide/angular';
   styleUrl: './channel-administration-panel.css'
 })
 export class ChannelAdministrationPanel implements OnInit, OnChanges {
-  private restService = inject(RestService);
   private toastService = inject(ToastService);
 
 
@@ -50,12 +48,12 @@ export class ChannelAdministrationPanel implements OnInit, OnChanges {
       }
       this.connection.rest.channelController.order(channel.id, newOrder)
         .subscribe(value => {
-        }, error => this.restService.handleError(error))
+        })
     } else {
       console.log("  -> also changed section " + event.previousContainer.data.name + "(" + event.previousContainer.data.id + ") -> " + event.container.data.name + "(" + event.container.data.id + ")")
       this.connection.rest.channelController.move(channel.id, event.container.data.id, newOrder)
         .subscribe(value => {
-        }, error => this.restService.handleError(error))
+        })
     }
   }
 
@@ -69,7 +67,7 @@ export class ChannelAdministrationPanel implements OnInit, OnChanges {
     }
     this.connection.rest.sectionController.order(section.id, newOrder)
       .subscribe(() => {
-      }, error => this.restService.handleError(error));
+      });
   }
 
   protected createChannel(section: Section) {
@@ -82,7 +80,7 @@ export class ChannelAdministrationPanel implements OnInit, OnChanges {
         title: "Channel created",
         type: ToastType.Success
       })
-    }, error => this.restService.handleError(error))
+    })
   }
 
   protected createSection() {
@@ -93,7 +91,7 @@ export class ChannelAdministrationPanel implements OnInit, OnChanges {
         title: "Section created",
         type: ToastType.Success
       })
-    }, error => this.restService.handleError(error))
+    })
   }
 
 

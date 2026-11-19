@@ -1,7 +1,6 @@
 import {Component, inject, Input} from '@angular/core';
 import {WebSocketServerConnection} from "../../../../../services/websocket/WebSocketServerConnection";
 import {FormsModule} from '@angular/forms';
-import {RestService} from '../../../../../services/rest/rest-service';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 
 @Component({
@@ -15,7 +14,6 @@ import {ToastService, ToastType} from '../../../../../services/ui/toast-service'
 export class SecurityPanel {
   @Input() connection!: WebSocketServerConnection;
 
-  protected restService = inject(RestService);
   protected toastService = inject(ToastService);
 
   protected password: string = "";
@@ -30,6 +28,6 @@ export class SecurityPanel {
         title: "Server password changed",
         message: "Server password has been " + (password ? "added" : "removed")
       })
-    }, error => this.restService.handleError(error))
+    })
   }
 }

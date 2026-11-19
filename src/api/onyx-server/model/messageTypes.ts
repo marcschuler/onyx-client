@@ -39,6 +39,7 @@ export const MessageTypes = {
     MessageReactionAddEvent: 'MessageReactionAddEvent',
     MessageReactionRemoveEvent: 'MessageReactionRemoveEvent',
     NoPermissionMessage: 'NoPermissionMessage',
+    P2PMessage: 'P2PMessage',
     PeerAnswer: 'PeerAnswer',
     PeerAnswerForward: 'PeerAnswerForward',
     PeerOffer: 'PeerOffer',

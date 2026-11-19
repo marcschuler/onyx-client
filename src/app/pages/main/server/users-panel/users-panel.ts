@@ -1,7 +1,6 @@
 import { Component, Input, OnInit, inject } from '@angular/core';
 import {WebSocketServerConnection} from '../../../../services/websocket/WebSocketServerConnection';
 import {GroupDTO, UserExtendedDTO} from '../../../../../api/onyx-server';
-import {RestService} from '../../../../services/rest/rest-service';
 import {SplitPanel} from '../../../../components/ui/split-panel/split-panel';
 import {LucideUsers} from '@lucide/angular';
 import {ToastService, ToastType} from '../../../../services/ui/toast-service';
@@ -24,7 +23,6 @@ import {Popup} from '../../../../components/ui/popup/popup';
   styleUrl: './users-panel.css',
 })
 export class UsersPanel implements OnInit {
-  private restService = inject(RestService);
   private toastService = inject(ToastService);
 
   @Input() connection!: WebSocketServerConnection;
@@ -38,10 +36,10 @@ export class UsersPanel implements OnInit {
     this.connection.rest.userController.users()
       .subscribe(users => {
         this.users = users;
-      }, error => this.restService.handleError(error));
+      });
     this.connection.rest.groupController.all().subscribe(groups => {
       this.groups = groups;
-    }, error => this.restService.handleError(error))
+    })
   }
 
 
@@ -63,8 +61,6 @@ export class UsersPanel implements OnInit {
           message: "'" + user.username + "' lost group '" + group.name + "'",
           type: ToastType.Info
         })
-      }, error => {
-        this.restService.handleError(error)
       });
   }
 
@@ -78,8 +74,6 @@ export class UsersPanel implements OnInit {
           message: "'" + user.username + "' has group '" + group.name + "'",
           type: ToastType.Success
         })
-      }, error => {
-        this.restService.handleError(error)
       });
   }
 

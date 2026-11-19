@@ -15,7 +15,6 @@ import {MessageContextMenu} from '../../../chat/message-context-menu/message-con
 import {ProfileImage} from '../../../client/profile-image/profile-image';
 import {ReactionGroup, ReactionGroupingPipe} from '../../../../pipes/reaction-grouping-pipe';
 import {ToggleButton} from '../../../ui/toggle-button/toggle-button';
-import {RestService} from '../../../../services/rest/rest-service';
 
 @Component({
   selector: 'app-message',
@@ -37,7 +36,6 @@ import {RestService} from '../../../../services/rest/rest-service';
 export class Message {
   protected interfaceService = inject(StorageService);
   protected contextMenuService = inject(ContextMenuService);
-  private restService = inject(RestService);
 
   @Input() message!: MessageDTO;
   @Input() lastMessage: MessageDTO | undefined;
@@ -84,7 +82,7 @@ export class Message {
       : this.connection.rest.chatController.addReaction(this.message.chatId, this.message.id, emoji)
 
     request.subscribe(() => {
-    }, error => this.restService.handleError(error));
+    });
   }
 }
 

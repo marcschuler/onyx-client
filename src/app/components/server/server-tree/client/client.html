@@ -19,7 +19,7 @@
 
   <span class="ml-auto text-neutral-700">
     @for (group of client.details.groups; track group.id) {
-      @if (group.label) {
+      @if (group.labeled) {
         <span class="border-neutral-700 border rounded p-0.5 text-xs">
         {{ group.name }} <!--TODO replace with icon once available -->
         </span>

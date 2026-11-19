@@ -4,7 +4,6 @@ import {LucideImageOff, LucideX} from "@lucide/angular";
 import {WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {WebSocketService} from '../../../services/websocket/web-socket-service';
-import {RestService} from '../../../services/rest/rest-service';
 import {FileDTO} from '../../../../api/onyx-server';
 import {PreviewImage} from '../../../components/ui/preview-image/preview-image';
 import {FileUploadService, UploadState, UploadType} from '../../../services/rest/file-upload-service';
@@ -23,7 +22,6 @@ import {FileUploadService, UploadState, UploadType} from '../../../services/rest
 export class ServerUser {
   private toastService = inject(ToastService);
   protected fileUploadService = inject(FileUploadService);
-  private restService = inject(RestService);
 
 
   @Input() connection!: WebSocketServerConnection;
@@ -46,7 +44,7 @@ export class ServerUser {
           message: "Avatar deleted",
           type: ToastType.Success
         })
-      }, error => this.restService.handleError(error))
+      })
   }
 
   protected sendInviteCode() {
@@ -57,7 +55,7 @@ export class ServerUser {
           title: "Invite Code used"
         })
         this.inviteCode = "";
-      }, error => this.restService.handleError(error))
+      })
   }
 
   protected async uploadAvatar($event?: any) {
@@ -73,7 +71,7 @@ export class ServerUser {
           } else {
             this.avatarUpload = state;
           }
-        }, error => this.restService.handleError(error))
+        })
       }
     )
   }
@@ -81,6 +79,6 @@ export class ServerUser {
   protected deleteIcon() {
     this.connection.rest.userController.avatarDelete(this.connection.me.id)
       .subscribe(() => {
-      }, error => this.restService.handleError(error));
+      });
   }
 }
