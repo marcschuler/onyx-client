@@ -3,9 +3,9 @@
   <div class="w-32">
     <div class="relative w-32 h-32 rounded-t-xl object-cover bg-neutral-800 hover:bg-neutral-700" (click)="uploadAvatar()"
          (drop)="uploadAvatar($event)">
-      @if (connection.me.details.avatarId) {
+      @if (connection.me.details.avatar) {
         <app-preview-image class="block min-w-32 min-h-32 w-32 h-32 rounded-t-xl overflow-hidden"
-                           [file]="connection.me.details.avatarId"
+                           [file]="connection.me.details.avatar"
                            [connection]="connection">
         </app-preview-image>
       } @else {
@@ -16,7 +16,7 @@
       }
     </div>
     <div class="flex">
-      <button class="w-full button-red" [disabled]="connection.me.details.avatarId==undefined" (click)="deleteIcon()">
+      <button class="w-full button-red" [disabled]="connection.me.details.avatar==undefined" (click)="deleteIcon()">
         <svg lucideX></svg>
       </button>
     </div>
