@@ -30,4 +30,18 @@
   .profile-big{
     @apply w-12 h-12 rounded-full shrink-0;
   }
+
+  /* segmented control: a row of mutually exclusive buttons, active one has aria-pressed="true" */
+  .segmented {
+    @apply flex gap-0.5 p-0.5 rounded-lg  border border-neutral-800;
+  }
+
+  .segmented-item {
+    @apply flex-1 justify-center px-3 py-1 rounded-md bg-transparent text-neutral-400
+    hover:bg-neutral-800 hover:text-neutral-200;
+  }
+
+  .segmented-item[aria-pressed="true"] {
+    @apply bg-onyx-800 text-neutral-100;
+  }
 }

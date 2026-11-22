@@ -129,7 +129,7 @@ export class UiProposal {
     {cls: 'rainbow-img', file: 'pages/main/welcome/welcome.html', note: 'not defined anywhere'},
     {cls: 'bg-animate-sky', file: 'components/ui/toggle/toggle.html', note: 'not defined (only .bg-animate exists)'},
     {cls: 'D', file: 'components/server/server-tree/channel/channel.html', note: 'stray character in the class list'},
-    {cls: 'h-fulll', file: 'components/server/message-view/message-view.html', note: 'typo of h-full'},
+    {cls: 'h-fulll', file: 'components/server/chat-view/chat-view.html', note: 'typo of h-full'},
     {cls: 'mx-h-screen', file: 'pages/main/server/server.html', note: 'typo of max-h-screen'},
     {cls: 'input-', file: 'pages/settings/server-user/server-user.html', note: 'unfinished class name'},
     {cls: 'hover:bg-none', file: 'styles.css (button-simpletext-onyx)', note: 'bg-none removes background-image, not the color'},

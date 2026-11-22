@@ -25,6 +25,6 @@ export class PreviewImage {
   protected fileAlt() {
     if (typeof this.file === 'string')
       return "Image preview for a file with ID " + this.file;
-    return "File with name " + this.file.filename;
+    return this.file.filename;
   }
 }

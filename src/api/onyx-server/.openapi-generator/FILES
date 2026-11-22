@@ -22,6 +22,7 @@ model/authChallengeProof.ts
 model/authChallengeRequest.ts
 model/authChallengeResponse.ts
 model/authSuccessMessage.ts
+model/banRequestDTO.ts
 model/challenge.ts
 model/channelChangeEvent.ts
 model/channelCreateDTO.ts
@@ -89,7 +90,7 @@ model/serverChangeEvent.ts
 model/serverDTO.ts
 model/serverPasswordRequest.ts
 model/serverSettingsDTO.ts
-model/serverTreeChangeMessage.ts
+model/serverStateMessage.ts
 model/signedContent.ts
 model/simpleGroupDTO.ts
 model/sortObject.ts

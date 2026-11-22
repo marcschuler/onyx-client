@@ -12,6 +12,7 @@
 export interface UserBanDTO { 
     reason?: string;
     bannedAt: string;
+    bannedUntil?: string;
     bannedBy?: string;
 }
 

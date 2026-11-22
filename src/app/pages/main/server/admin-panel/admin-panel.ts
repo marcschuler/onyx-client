@@ -11,7 +11,7 @@ import {
   LucideLock,
   LucideLockKeyhole,
   LucideServerCog,
-  LucideTicketSlash, LucideUserShield
+  LucideTicketSlash, LucideUngroup, LucideUserShield
 } from '@lucide/angular';
 import {GroupAdministrationPanel} from './group-administration-panel/group-administration-panel';
 import {SplitPanelBar} from '../../../../components/ui/split-panel/split-panel-bar/split-panel-bar';
@@ -60,4 +60,5 @@ export class AdminPanel implements OnInit {
   protected readonly LucideLock = LucideLock;
   protected readonly LucideLockKeyhole = LucideLockKeyhole;
   protected readonly LucideUserShield = LucideUserShield;
+  protected readonly LucideUngroup = LucideUngroup;
 }

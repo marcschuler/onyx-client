@@ -1,23 +1,23 @@
 <div class="flex gap-4">
-  <div class="max-w-96">
+  <div class="w-64">
     <label class="mb-0">Filter by Scope</label>
-    <ui-multi-select [selected]="scopeFilter()" (selectedChange)="scopeFilter.set($event)">
-      <ui-select-item label="" [value]="null"></ui-select-item>
+    <ui-multi-select [selected]="scopeFilter()" (selectedChange)="scopeFilter.set($event)" [disabled]="scopeLocked">
+      <ui-select-item label="---" [value]="null"></ui-select-item>
       @for (section of connection.sections;track section.id){
         <ui-select-item [label]="section.name" [value]="section.id"></ui-select-item>
         @for (channel of section.channels; track channel.id) {
-          <ui-select-item [label]="channel.name" [value]="channel.id"></ui-select-item>
+          <ui-select-item [label]="section.name + ' » ' +channel.name" [value]="channel.id"></ui-select-item>
         }
       }
 
     </ui-multi-select>
   </div>
-  <div class="max-w-96">
+  <div class="w-32">
     <label>Filter by Subject</label>
     <ui-multi-select [selected]="subjectFilter()" (selectedChange)="subjectFilter.set($event)">
-      <ui-select-item label="" [value]="null"></ui-select-item>
+      <ui-select-item label="---" [value]="null"></ui-select-item>
       @for(group of groups; track group.id){
-        <ui-select-item [label]="group.name" [value]="group.id"></ui-select-item>
+        <ui-select-item [label]="group.name + '(Group)'" [value]="group.id"></ui-select-item>
       }
     </ui-multi-select>
   </div>
@@ -99,7 +99,7 @@
         <div class="col-span-full divider"></div>
       }
     } @empty {
-      ...
+      <p class="subtitle">No permission overwrites found</p>
     }
 
   </div>

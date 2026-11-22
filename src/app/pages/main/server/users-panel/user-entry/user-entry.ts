@@ -9,6 +9,8 @@ import {WebSocketServerConnection} from '../../../../../services/websocket/WebSo
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 import {replaceInList} from '../../../../../util';
 import {UserExtendedDTO} from '../../../../../../api/onyx-server';
+import {BanDialog} from '../../../../../components/client/ban-dialog/ban-dialog';
+import {ContextMenuService} from '../../../../../services/ui/context-menu-service';
 
 @Component({
   selector: 'app-user-entry',
@@ -25,6 +27,8 @@ import {UserExtendedDTO} from '../../../../../../api/onyx-server';
   styleUrl: './user-entry.css',
 })
 export class UserEntry implements OnChanges {
+  private toastService = inject(ToastService);
+  private contextMenuService = inject(ContextMenuService);
 
 
   @Input() user!: UserExtendedDTO;
@@ -32,7 +36,6 @@ export class UserEntry implements OnChanges {
   @Input() groups!: GroupDTO[];
   @Input() connection!: WebSocketServerConnection;
 
-  private toastService = inject(ToastService);
 
   userGroups!: GroupDTO[];
 
@@ -46,14 +49,13 @@ export class UserEntry implements OnChanges {
 
 
   protected ban(user: UserExtendedDTO) {
-    this.connection.rest.userController.ban(user.id, "") //TODO add reason
-      .subscribe(value => {
-        this.toastService.create({
-          title: "User banned",
-          type: ToastType.Success
-        })
-        replaceInList(this.users!, user, value);
-      })
+    this.contextMenuService.openPopup(BanDialog, {
+      user: this.user,
+      connection: this.connection,
+    }, {
+      closeButton: true,
+      fullHeight: false,
+    });
   }
 
   protected unban(user: UserExtendedDTO) {

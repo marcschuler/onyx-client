@@ -20,7 +20,7 @@ import {PeerConnectionService} from '../../../../services/peer/peer-connection-s
 import {PeerView} from '../../../../components/server/peer-view/peer-view';
 import {StorageService} from '../../../../services/storage.service';
 import {FormsModule} from '@angular/forms';
-import {MessageView} from '../../../../components/server/message-view/message-view';
+import {ChatView} from '../../../../components/server/chat-view/chat-view';
 import {ServerObjectId, WebSocketServerConnection} from '../../../../services/websocket/WebSocketServerConnection';
 import {ChannelDTO} from '../../../../../api/onyx-server/model/channelDTO';
 import {NgStyle} from '@angular/common';
@@ -46,7 +46,7 @@ interface Tile {
   imports: [
     PeerView,
     FormsModule,
-    MessageView,
+    ChatView,
     NgStyle,
     LucideHexagon,
   ],

@@ -17,5 +17,6 @@ export interface FileDTO {
     hash: HashDTO;
     created: string;
     size: number;
+    accessJwt?: string;
 }
 

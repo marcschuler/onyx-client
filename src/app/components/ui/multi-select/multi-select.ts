@@ -36,6 +36,7 @@ export class MultiSelect implements AfterViewInit, OnChanges, AfterContentInit {
 
   @Input() placeholder = '';
   @Input() multi = false;
+  @Input() disabled = false;
   @Input() selected: any = null;
   @Input() selectedList: any[] | undefined = [];
   @Output() selectedChange = new EventEmitter<any>();

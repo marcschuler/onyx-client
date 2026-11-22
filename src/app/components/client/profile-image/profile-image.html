@@ -1,6 +1,6 @@
-@if (user.avatarId) {
+@if (user.avatar) {
   <app-preview-image class="block w-full h-full"
-                     [file]="user.avatarId"
+                     [file]="user.avatar"
                      [connection]="connection"
                      [sizes]="sizePx + 'px'">
   </app-preview-image>

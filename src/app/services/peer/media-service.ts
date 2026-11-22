@@ -1,4 +1,4 @@
-import {inject, Injectable, Injector} from '@angular/core';
+import {inject, Injectable, Injector, signal} from '@angular/core';
 import {PeerConnection, PeerStreams} from './PeerConnection';
 import {ToastService, ToastType} from '../ui/toast-service';
 import {NotificationService} from '../notification.service';
@@ -35,6 +35,11 @@ export class MediaService {
     [TrackType.Screen]: undefined
   };
 
+  /**
+   * deviceId of the audio input device chosen by the user.
+   * 'default' lets the browser pick the system default device.
+   */
+  userSelectedAudioDevice = signal<string>('default');
 
   /**
    * Switches the state of a track

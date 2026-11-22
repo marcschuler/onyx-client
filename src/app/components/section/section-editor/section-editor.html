@@ -4,4 +4,8 @@
     <button class="button-line" (click)="save()">Save</button>
     <button class="button-red" (click)="delete()">Delete</button>
   </div>
+
+
+  <h3 class="pt-4 pb-2">Permission</h3>
+  <app-permission-overwrite-panel [connection]="connection" [scope]="section"></app-permission-overwrite-panel>
 }

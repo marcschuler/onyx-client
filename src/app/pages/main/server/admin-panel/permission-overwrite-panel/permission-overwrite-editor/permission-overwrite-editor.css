@@ -1,19 +1,5 @@
 @reference "../../../../../../../styles.css";
 
-/* segmented control for scope and subject */
-.segmented {
-  @apply flex gap-0.5 p-0.5 rounded-lg bg-neutral-950 border border-neutral-800;
-}
-
-.segmented-item {
-  @apply flex-1 justify-center px-3 py-1 rounded-md bg-transparent text-neutral-400
-  hover:bg-neutral-800 hover:text-neutral-200;
-}
-
-.segmented-item[aria-pressed="true"] {
-  @apply bg-onyx-800 text-neutral-100;
-}
-
 /* allow / inherit / deny switch of a single permission */
 .tri-state {
   @apply flex shrink-0 gap-0.5 p-0.5 rounded-md bg-neutral-950 border border-neutral-800;

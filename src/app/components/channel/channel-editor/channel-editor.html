@@ -1,33 +1,36 @@
 @if (channel) {
-  <h3>Channel</h3>
   <div>
     <input placeholder="name" [(ngModel)]="channel.name">
 
     <h3 class="pt-4 pb-2">Settings</h3>
     <div class="settings-grid">
-      <p class="settings-grid-label">Voice</p>
-      <p class="settings-grid-desc">Choose whether members can talk to each other in voice chat in this channel</p>
-      <ui-multi-select class="settings-grid-option" [multi]="false" [(selected)]="channel.voiceMode"
-                       placeholder="Voice type">
-        @for (option of ["NONE", "FULL"]; track option) {
-          <ui-select-item [label]="option" [value]="option"></ui-select-item>
+      <p class="settings-grid-label">Voice Mode</p>
+      <p class="settings-grid-desc">Chose wether members can talk to each other</p>
+      <div class="settings-grid-option segmented">
+        @for (option of voiceModes; track option) {
+          <button class="segmented-item" [attr.aria-pressed]="channel.voiceMode==option"
+                  (click)="channel.voiceMode = option">{{ option }}
+          </button>
         }
-      </ui-multi-select>
+      </div>
       <p class="settings-grid-label">Chat</p>
-      <p class="settings-grid-desc">Choose whether members can send text messages in this channel, and whether messages
-        are only temporary until a user leaves</p>
-      <ui-multi-select class="settings-grid-option" [multi]="false" [(selected)]="channel.chatMode"
-                       placeholder="Chat type">
-        @for (option of ["NONE", "TEMPORARY", "FULL"]; track option) {
-          <ui-select-item [label]="option" [value]="option"></ui-select-item>
+      <p class="settings-grid-desc">Choose if members can send temporary or permanent messages</p>
+      <div class="settings-grid-option segmented">
+        @for (option of chatModes; track option) {
+          <button class="segmented-item" [attr.aria-pressed]="channel.chatMode==option"
+                  (click)="channel.chatMode = option">{{ option }}
+          </button>
         }
-      </ui-multi-select>
+      </div>
     </div>
   </div>
   <div class="text-right pt-4">
     <button class="button-line" (click)="save()">Save</button>
     <button class="button-red" (click)="delete()">Delete</button>
   </div>
+
+  <h3 class="pt-4 pb-2">Permission</h3>
+  <app-permission-overwrite-panel [connection]="connection" [scope]="channel"></app-permission-overwrite-panel>
 } @else {
   <app-spinner></app-spinner>
 }

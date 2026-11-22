@@ -9,7 +9,7 @@
     </ui-split-panel-button>
     <ui-split-panel-button [icon]="LucideHexagon" value="Sections & Channel">
       @for (section of connection.server.sections; track section.id) {
-        <ui-split-panel-button [value]="section.id" [name]="section.name">
+        <ui-split-panel-button [icon]="LucideUngroup" [value]="section.id" [name]="section.name">
         </ui-split-panel-button>
         @for (channel of section.channels; track channel.id) {
           <ui-split-panel-button [icon]="LucideHexagon" [value]="channel.id" [name]="channel.name">

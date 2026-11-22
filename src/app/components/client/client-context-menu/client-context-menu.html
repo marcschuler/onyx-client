@@ -61,8 +61,17 @@
     <app-context-menu-button danger [icon]="LucideCircleSlash2" [disabled]="!client"
                              (click)="kickClientFromServer()">Kick from server
     </app-context-menu-button>
-    <app-context-menu-button danger [icon]="LucideUserX" [disabled]="true">
-      Ban <span class="ml-auto text-xs text-neutral-500">soon</span>
-    </app-context-menu-button>
+    <app-context-menu-button danger [icon]="LucideUserX" (click)="openBanDialog()">Ban</app-context-menu-button>
+  }
+  @if (groups) {
+    <div class="border-t border-neutral-700 my-1"></div>
+    <p class="subtitle px-3">Groups</p>
+    <div class="flex flex-wrap gap-1 px-3 pt-1 pb-2">
+      @for (group of groups; track group.id) {
+        <button class="w-auto! text-xs" [attr.aria-pressed]="hasGroup(group)" (click)="toggleGroup(group)">
+          {{ group.name }}
+        </button>
+      }
+    </div>
   }
 </app-context-menu>

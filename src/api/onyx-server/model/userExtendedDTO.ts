@@ -7,6 +7,7 @@
  * http://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { FileDTO } from './fileDTO';
 import { GroupDTO } from './groupDTO';
 import { UserBanDTO } from './userBanDTO';
 
@@ -15,7 +16,7 @@ export interface UserExtendedDTO {
     id: string;
     publicKey: { [key: string]: any; };
     username: string;
-    avatarId?: string;
+    avatar?: FileDTO;
     groups: Array<GroupDTO>;
     pendingAccess?: boolean;
     ban?: UserBanDTO;

@@ -49,7 +49,7 @@ export const MessageTypes = {
     SectionDeleteEvent: 'SectionDeleteEvent',
     SectionMoveEvent: 'SectionMoveEvent',
     ServerChangeEvent: 'ServerChangeEvent',
-    ServerTreeChangeMessage: 'ServerTreeChangeMessage',
+    ServerStateMessage: 'ServerStateMessage',
     TrackMetadataMessage: 'TrackMetadataMessage'
 } as const;
 export type MessageTypes = typeof MessageTypes[keyof typeof MessageTypes];

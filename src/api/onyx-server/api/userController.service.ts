@@ -17,6 +17,8 @@ import { Observable }                                        from 'rxjs';
 import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 
 // @ts-ignore
+import { BanRequestDTO } from '../model/banRequestDTO';
+// @ts-ignore
 import { FileDTO } from '../model/fileDTO';
 // @ts-ignore
 import { GroupDTO } from '../model/groupDTO';
@@ -304,17 +306,20 @@ export class UserControllerService extends BaseService {
     /**
      * @endpoint put /v0/user/{id}/state/ban
      * @param id 
-     * @param body 
+     * @param banRequestDTO 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public ban(id: string, body?: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<UserExtendedDTO>;
-    public ban(id: string, body?: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<UserExtendedDTO>>;
-    public ban(id: string, body?: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<UserExtendedDTO>>;
-    public ban(id: string, body?: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public ban(id: string, banRequestDTO: BanRequestDTO, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<UserExtendedDTO>;
+    public ban(id: string, banRequestDTO: BanRequestDTO, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<UserExtendedDTO>>;
+    public ban(id: string, banRequestDTO: BanRequestDTO, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<UserExtendedDTO>>;
+    public ban(id: string, banRequestDTO: BanRequestDTO, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling ban.');
+        }
+        if (banRequestDTO === null || banRequestDTO === undefined) {
+            throw new Error('Required parameter banRequestDTO was null or undefined when calling ban.');
         }
 
         let localVarHeaders = this.defaultHeaders;
@@ -359,7 +364,7 @@ export class UserControllerService extends BaseService {
         return this.httpClient.request<UserExtendedDTO>('put', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
-                body: body,
+                body: banRequestDTO,
                 responseType: <any>responseType_,
                 ...(withCredentials ? { withCredentials } : {}),
                 headers: localVarHeaders,

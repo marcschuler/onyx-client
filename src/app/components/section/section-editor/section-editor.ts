@@ -3,12 +3,16 @@ import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {ChannelDTO, SectionDTO} from '../../../../api/onyx-server';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {
+  PermissionOverwritePanel
+} from '../../../pages/main/server/admin-panel/permission-overwrite-panel/permission-overwrite-panel';
 
 @Component({
   selector: 'app-section-editor',
   imports: [
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    PermissionOverwritePanel
   ],
   templateUrl: './section-editor.html',
   styleUrl: './section-editor.css',

@@ -1,0 +1,33 @@
+<div class="flex flex-col gap-4 w-80 max-w-full">
+  <div>
+    <h3>Ban '{{ user.username }}'</h3>
+    <p class="subtitle">The user is removed from the server and can't join again until unbanned.</p>
+  </div>
+
+  <div class="segmented">
+    <button class="segmented-item" [attr.aria-pressed]="temporary==false" (click)="temporary=false">Permanent</button>
+    <button class="segmented-item" [attr.aria-pressed]="temporary==true" (click)="temporary=true">Temporary</button>
+  </div>
+
+  @if (temporary){
+    <div class="flex">
+      <input class="w-32" [(ngModel)]="temporaryBanValue" type="number" min="1">
+      <ui-multi-select class="w-32" [(selected)]="temporaryBanModifier">
+        <ui-select-item label="Seconds" [value]="'S'"></ui-select-item>
+        <ui-select-item label="Minutes" [value]="'M'"></ui-select-item>
+        <ui-select-item label="Hours" [value]="'H'"></ui-select-item>
+        <ui-select-item label="Days"  [value]="'D'"></ui-select-item>
+      </ui-multi-select>
+    </div>
+  }
+
+  <div>
+    <label for="ban-reason">Reason</label>
+    <textarea id="ban-reason" rows="3" [(ngModel)]="reason" placeholder="optional"></textarea>
+  </div>
+
+  <div class="flex justify-end gap-2">
+    <button class="button-dark w-auto!" (click)="cancel()">Cancel</button>
+    <button class="button-red w-auto!" [disabled]="banning" (click)="ban()">Ban</button>
+  </div>
+</div>

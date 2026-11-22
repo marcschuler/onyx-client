@@ -3,8 +3,8 @@ import {
   ChannelControllerService, ChannelDTO, ChannelExtendedDTO,
   ChatControllerService, Game, GroupControllerService, InviteControllerService,
   PermissionControllerService, SectionControllerService, SectionDTO,
-  SectionExtendedDTO, ServerControllerService, ServerDTO,
-  ServerTreeChangeMessage, StorageControllerService, UserControllerService, UserSimpleDTO
+  SectionExtendedDTO, ServerControllerService, ServerDTO, ServerStateMessage,
+  StorageControllerService, UserControllerService, UserSimpleDTO
 } from '../../../api/onyx-server';
 import {IceServer} from '../../../api/onyx-server';
 import {ServerDetails} from '../server-loader-service';
@@ -44,7 +44,7 @@ export class WebSocketServerConnection {
    * Initializes the server tree from the server message. The server sends it exactly once per connection.
    * All clients known so far are placed into their channels (clients added before the tree arrived wait in idleClients).
    */
-  initServerTree(tree: ServerTreeChangeMessage) {
+  initServerTree(tree: ServerStateMessage) {
     this.server = mapToServer(tree, this.clients);
   }
 
@@ -126,7 +126,7 @@ export class WebSocketServerConnection {
 /**
  * Maps the server tree. Clients are put into the channel they are in, the rest (no or unknown channel) are idle.
  */
-export function mapToServer(tree: ServerTreeChangeMessage, clients: Client[]): Server {
+export function mapToServer(tree: ServerStateMessage, clients: Client[]): Server {
   const sections = tree.sections.map(s => mapToSection(s, clients));
   const channelIds = new Set(sections.flatMap(s => s.channels).map(c => c.id));
   return {

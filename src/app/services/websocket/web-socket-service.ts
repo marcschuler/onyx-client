@@ -18,7 +18,6 @@ import {
   AuthChallengeRequest,
   AuthChallengeResponse,
   AuthSuccessMessage, ChannelChangeEvent, ChannelCreateEvent,
-  ChannelDTO,
   ChannelMoveEvent,
   ClientChangeEvent,
   ClientChannelJoinEvent,
@@ -32,11 +31,8 @@ import {
   MessageTypes,
   NoPermissionMessage,
   SectionCreateEvent,
-  SectionDTO,
-  SectionExtendedDTO,
   SectionMoveEvent,
-  ServerChangeEvent,
-  ServerTreeChangeMessage
+  ServerChangeEvent, ServerStateMessage
 } from '../../../api/onyx-server';
 import {RestService} from '../rest/rest-service';
 import {reorderListItem, replaceInList} from '../Util';
@@ -69,7 +65,7 @@ export class WebSocketService {
   constructor() {
     this.addHandler(AuthChallengeRequest.TypeEnum.AuthChallengeRequest, (e, c) => this.onAuthChallengeRequest(e as AuthChallengeRequest, c));
     this.addHandler(AuthSuccessMessage.TypeEnum.AuthSuccessMessage, (e, c) => this.onAuthSuccessEvent(e as AuthSuccessMessage, c));
-    this.addHandler(ServerTreeChangeMessage.TypeEnum.ServerTreeChangeMessage, (e, c) => this.onServerTreeChangeEvent(e as ServerTreeChangeMessage, c))
+    this.addHandler(ServerStateMessage.TypeEnum.ServerStateMessage, (e, c) => this.onServerTreeChangeEvent(e as ServerStateMessage, c))
     this.addHandler(ServerChangeEvent.TypeEnum.ServerChangeEvent, (e, c) => this.onServerChange(e as ServerChangeEvent, c));
 
     this.addHandler(ChannelCreateEvent.TypeEnum.ChannelCreateEvent, (e, c) => this.onChannelCreate(e as ChannelCreateEvent, c));
@@ -91,7 +87,7 @@ export class WebSocketService {
     this.addHandler(IceServerMessage.TypeEnum.IceServerMessage, (e, c) => this.onIceServerData(e as IceServerMessage, c));
     this.addHandler(JwtTokenEvent.TypeEnum.JwtTokenEvent, (e, c) => this.onJwtToken(e as JwtTokenEvent, c));
 
-    this.addHandler(GameIntegrationUpdate.TypeEnum.GameIntegrationUpdate,(e,c)=>this.onGameIntegrationUpdate(e as GameIntegrationUpdate,c))
+    this.addHandler(GameIntegrationUpdate.TypeEnum.GameIntegrationUpdate, (e, c) => this.onGameIntegrationUpdate(e as GameIntegrationUpdate, c))
 
     // error
     this.addHandler(NoPermissionMessage.TypeEnum.NoPermissionMessage, (e) => this.onErrorNoPermission(e as NoPermissionMessage));
@@ -282,7 +278,7 @@ export class WebSocketService {
 
   }
 
-  private async onServerTreeChangeEvent(event: ServerTreeChangeMessage, connection: WebSocketServerConnection) {
+  private async onServerTreeChangeEvent(event: ServerStateMessage, connection: WebSocketServerConnection) {
     connection.initServerTree(event);
   }
 
@@ -388,13 +384,16 @@ export class WebSocketService {
         message = "You are already connected with this identity";
         break;
       case "UNAUTHORIZED_REQUEST":
-          message = "You made an unauthorized request";
+        message = "You made an unauthorized request";
         break;
       case "INTERNAL_ERROR":
         message = "Internal server error";
         break;
       case "BANNED":
         message = "You were banned from the server";
+        break;
+      case "SERVER_SHUTDOWN":
+        message = "Server is being shutdown";
         break;
       default:
         message = "Unknown reason: " + event.reason;

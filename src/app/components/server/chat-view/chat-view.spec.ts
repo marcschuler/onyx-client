@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MessageView } from './message-view';
+import { ChatView } from './chat-view';
 
-describe('MessageView', () => {
-  let component: MessageView;
-  let fixture: ComponentFixture<MessageView>;
+describe('ChatView', () => {
+  let component: ChatView;
+  let fixture: ComponentFixture<ChatView>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MessageView]
+      imports: [ChatView]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(MessageView);
+    fixture = TestBed.createComponent(ChatView);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

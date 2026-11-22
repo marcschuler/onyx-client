@@ -6,6 +6,9 @@ import {FormsModule} from '@angular/forms';
 import {Spinner} from '../../ui/spinner/spinner';
 import {MultiSelect} from '../../ui/multi-select/multi-select';
 import {SelectItem} from '../../ui/multi-select/select-item/select-item';
+import {
+  PermissionOverwritePanel
+} from '../../../pages/main/server/admin-panel/permission-overwrite-panel/permission-overwrite-panel';
 
 @Component({
   selector: 'app-channel-editor',
@@ -14,6 +17,7 @@ import {SelectItem} from '../../ui/multi-select/select-item/select-item';
     Spinner,
     MultiSelect,
     SelectItem,
+    PermissionOverwritePanel,
   ],
   templateUrl: './channel-editor.html',
   styleUrl: './channel-editor.css',
@@ -54,5 +58,6 @@ export class ChannelEditor implements OnInit {
       });
   }
 
-
+  protected voiceModes = Object.values(ChannelDTO.VoiceModeEnum) as ChannelDTO.VoiceModeEnum[];
+  protected chatModes = Object.values(ChannelDTO.ChatModeEnum) as ChannelDTO.ChatModeEnum[];
 }

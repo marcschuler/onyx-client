@@ -27,7 +27,7 @@
           <ui-multi-select [multi]="false" [(selected)]="channelId" placeholder="Select a channel">
             @for (section of connection.sections; track section.id) {
               @for (channel of section.channels; track channel.id) {
-                <ui-select-item [label]="section.name + ' / ' + channel.name" [value]="channel.id"></ui-select-item>
+                <ui-select-item [label]="section.name + ' » ' + channel.name" [value]="channel.id"></ui-select-item>
               }
             }
           </ui-multi-select>

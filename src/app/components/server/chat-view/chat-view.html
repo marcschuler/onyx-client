@@ -26,9 +26,9 @@
 
   @if (chatMode !== 'NONE') {
     @if (chatMode == 'TEMPORARY') {
-      <span class="text-onyx-800 pl-4 border p-1 mx-8 rounded text-center bg-onyx-200">
+      <span class="text-onyx-800 px-4 border py-1 mx-auto rounded text-center bg-onyx-200">
         <svg lucideGhost class="w-5 inline"></svg>
-        new messages are temporary and will be deleted once the view is left
+        messages in this chat are temporary and will vanish when you close this view
       </span>
     }
     @if (reply) {
@@ -47,7 +47,7 @@
 
     <!-- attachments -->
     <div class="flex pb-1 mx-2">
-      <button toggle-button appTooltip="Markdown" class="button-simpletext-onyx" [(active)]="useMarkdown">
+      <button toggle-button appTooltip="Markdown" class="button-simpletext-onyx" [active]="interfaceSettings.state.chat.markdown" (activeChange)="changeMarkdownState($event)">
         M↓
       </button>
       <button appTooltip="Upload File" class="button-simpletext-onyx" (click)="openFileUploadDialog()"
@@ -76,14 +76,14 @@
     </div>
 
     <!-- Input row pinned to bottom -->
-    <div class="border border-neutral-600 rounded mx-2 min-h-16 max-h-30 bg-neutral-800 items-center">
-      <div class="flex">
+    <div class="border border-neutral-600 rounded mx-2 mb-2 min-h-16 max-h-32 bg-neutral-800 flex items-center">
+      <div class="flex items-center w-full">
       <textarea [(ngModel)]="message" (keydown.enter)="sendMessage()"
                 class="!bg-neutral-800 !border-0"
       ></textarea>
         <button
           (click)="sendMessage()"
-          class="h-fulll" [disabled]="message.length===0">
+          [disabled]="message.length===0">
           <svg lucideSend></svg>
         </button>
       </div>

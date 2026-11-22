@@ -7,6 +7,7 @@
  * http://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { FileDTO } from './fileDTO';
 import { GroupDTO } from './groupDTO';
 
 
@@ -14,7 +15,7 @@ export interface UserSimpleDTO {
     id: string;
     publicKey: { [key: string]: object; };
     username: string;
-    avatarId?: string;
+    avatar?: FileDTO;
     groups: Array<GroupDTO>;
 }
 

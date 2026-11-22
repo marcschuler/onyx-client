@@ -1,5 +1,5 @@
 import {Component, computed, inject, Input, OnInit, signal} from '@angular/core';
-import {GroupDTO, PermissionOverwriteDTO} from '../../../../../../api/onyx-server';
+import {ChannelDTO, GroupDTO, PermissionOverwriteDTO, SectionDTO} from '../../../../../../api/onyx-server';
 import {WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
 import {Chip} from '../../../../../components/ui/chip/chip';
 import {
@@ -41,6 +41,14 @@ export class PermissionOverwritePanel implements OnInit{
   private contextMenuService = inject(ContextMenuService);
 
   @Input() connection!: WebSocketServerConnection;
+
+  /** fixed section or channel; when set, the scope filter is locked to it */
+  @Input() set scope(scope: ChannelDTO | SectionDTO) {
+    this.scopeLocked = true;
+    this.scopeFilter.set(scope.id);
+  }
+
+  protected scopeLocked = false;
 
   permissions = signal<PermissionOverwriteDTO[] | undefined>(undefined);
 

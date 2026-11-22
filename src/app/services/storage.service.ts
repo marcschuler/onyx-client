@@ -83,7 +83,10 @@ export class StorageService {
     },
     sidebarWidth: 200,
     compactMode: true,
-    legacyChat: false
+    legacyChat: false,
+    chat: {
+      markdown:false
+    }
   });
 
   readonly gameIntegration = new Store<GameIntegrationSettings>('gameIntegration', {
@@ -115,6 +118,11 @@ export interface InterfaceSettings {
   sidebarWidth: number
   compactMode: boolean
   legacyChat: boolean;
+  chat: ChatSettings;
+}
+
+export interface ChatSettings{
+  markdown: boolean
 }
 
 export interface GameIntegrationSettings {

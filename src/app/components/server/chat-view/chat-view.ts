@@ -34,9 +34,10 @@ import {mimeTypeHasImagePreview} from '../../../mimetype-icons';
 import {ToggleButton} from '../../ui/toggle-button/toggle-button';
 import {Tooltip} from '../../../directives/tooltip';
 import {FileUploadService, UploadState, UploadType} from '../../../services/rest/file-upload-service';
+import {StorageService} from '../../../services/storage.service';
 
 @Component({
-  selector: 'app-message-view',
+  selector: 'app-chat-view',
   imports: [
     FormsModule,
     LucideCornerDownRight,
@@ -51,15 +52,17 @@ import {FileUploadService, UploadState, UploadType} from '../../../services/rest
     ToggleButton,
     Tooltip,
   ],
-  templateUrl: './message-view.html',
-  styleUrl: './message-view.css'
+  templateUrl: './chat-view.html',
+  styleUrl: './chat-view.css'
 })
-export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
+export class ChatView implements OnInit, OnDestroy, OnChanges, OnDestroy {
   private toastService = inject(ToastService);
   private webSocketService = inject(WebSocketService);
   private messageService = inject(MessageService);
   private notificationService = inject(NotificationService);
   private fileUploadService = inject(FileUploadService);
+
+  protected interfaceSettings = inject(StorageService).interface;
 
 
   @Input() channelId!: string;
@@ -70,7 +73,6 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
   currentPage: number | undefined = undefined;
   attachments: UploadState[] = [];
 
-  protected useMarkdown: boolean = false;
   protected message = "";
 
   protected reply: MessageDTO | undefined = undefined;
@@ -127,16 +129,16 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
     this.connection.rest.chatController.messagesLatest(channel!.chatId, 50).subscribe(messages => {
       this.addMessageToList(messages.content || []);
       this.currentPage = messages.pageable?.pageNumber || undefined;
-      console.log("message-view: Got newest " + messages.content?.length + " messages from " + messages.totalElements + " in chat")
+      console.log("chat-view: Got newest " + messages.content?.length + " messages from " + messages.totalElements + " in chat")
     });
   }
 
   protected loadMessages() {
     if (this.currentPage == undefined || this.currentPage == 0) {
-      console.error("message-view: could not load more messages. Current page is " + this.currentPage);
+      console.error("chat-view: could not load more messages. Current page is " + this.currentPage);
       return;
     }
-    console.log("message-view: current page is " + this.currentPage + ". Loading page " + (this.currentPage - 1));
+    console.log("chat-view: current page is " + this.currentPage + ". Loading page " + (this.currentPage - 1));
     const channel = this.connection.channel(this.channelId);
     this.connection.rest.chatController.messages(channel!.chatId, {
       page: this.currentPage - 1,
@@ -144,7 +146,7 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
     }).subscribe(messages => {
       this.addMessageToList(messages.content || []);
       this.currentPage = messages.pageable?.pageNumber || undefined;
-      console.log("message-view: Got newest " + messages.content?.length + " messages from " + messages.totalElements + " in chat")
+      console.log("chat-view: Got newest " + messages.content?.length + " messages from " + messages.totalElements + " in chat")
     });
   }
 
@@ -158,9 +160,9 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
       (item, index, self) => index === self.findIndex(i => i.id === item.id)
     );
 
-    // sort the messages by date in case they are in wrong order
+    // sort the messages by id
     this.messages.sort((a, b) => {
-      return new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime();
+      return a.id.localeCompare(b.id);
     })
     setTimeout(() => {
       this.messageListElement.nativeElement.scrollTop = this.messageListElement.nativeElement.scrollHeight;
@@ -205,11 +207,11 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
     if (this.message.length != 0)
       content.push({
         text: message,
-        type: this.useMarkdown ? "MARKDOWN" : "TEXT",
+        type: this.interfaceSettings.state.chat.markdown ? "MARKDOWN" : "TEXT",
         repliesTo: this.reply ? this.reply.id : undefined
       } as MarkdownMessageContentDTO);
 
-    console.log("message-view: sending message to channel/chat " + channel.id + "/" + channel.chatId, content);
+    console.log("chat-view: sending message to channel/chat " + channel.id + "/" + channel.chatId, content);
     this.connection.rest.chatController.message(channel.chatId, {
       repliesTo: this.reply ? this.reply.id : undefined,
       content: content
@@ -242,14 +244,14 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
   }
 
   onNewMessage: MessageHandler<ChatMessageEvent> = (event: ChatMessageEvent, connection) => {
-    console.log("message-view: received new message " + JSON.stringify(event));
+    console.log("chat-view: received new message " + JSON.stringify(event));
     if (!this.connection.selectedChannel) {
-      console.log("message-view: Ignoring message, no channel selected");
+      console.log("chat-view: Ignoring message, no channel selected");
       return;
     }
     const currentChatId = connection.channel(this.connection.selectedChannel)?.chatId;
     if (currentChatId != event.chatId) {
-      console.log("message-view: Ignoring message, other chat selected (" + currentChatId + "!=" + event.chatId + ")");
+      console.log("chat-view: Ignoring message, other chat selected (" + currentChatId + "!=" + event.chatId + ")");
       return;
     }
     this.addMessageToList([event.message]);
@@ -260,10 +262,10 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
   onMessageDelete: MessageHandler<MessageDeleteEvent> = (event: MessageDeleteEvent, connection: WebSocketServerConnection) => {
     const message = this.messages.find(msg => msg.id === event.id);
     if (message) {
-      console.log("message-view: message in view deleted", message);
+      console.log("chat-view: message in view deleted", message);
       deleteInList(this.messages, message);
     } else {
-      console.log("message-view: message deleted but not in view", event);
+      console.log("chat-view: message deleted but not in view", event);
     }
   }
 
@@ -285,9 +287,14 @@ export class MessageView implements OnInit, OnDestroy, OnChanges, OnDestroy {
 
   protected setReply($event: MessageDTO | undefined) {
     this.reply = $event;
-    console.log("ui:message-view: replying to ", $event)
+    console.log("ui:chat-view: replying to ", $event)
   }
 
   protected readonly mimeTypeHasImagePreview = mimeTypeHasImagePreview;
   removeOperationIdPrefix = true
+
+  protected changeMarkdownState(useMarkdown: boolean) {
+    this.interfaceSettings.state.chat.markdown = useMarkdown;
+
+  }
 }
