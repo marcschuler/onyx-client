@@ -76,10 +76,10 @@
   </div>
 
   @if (message.reactions) {
-    <div class="px-4">
+    <div class="px-4 gap-1 flex">
       @for (reaction of message.reactions | reactionGrouping; track reaction) {
         @let active = isEmojiActive(reaction);
-        <button class="rounded-t-none" toggle-button [active]="active" (activeChange)="react(reaction.emoji,active)" [title]="reactionTitle(reaction)">
+        <button class="-translate-y-2" toggle-button [active]="active" (activeChange)="react(reaction.emoji,active)" [title]="reactionTitle(reaction)">
           {{ reaction.emoji }}
           @if (reaction.reactions.length > 1){
             × {{reaction.reactions.length}}
