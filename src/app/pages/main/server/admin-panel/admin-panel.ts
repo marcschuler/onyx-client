@@ -25,7 +25,9 @@ import {InviteAdministration} from './invite-administration/invite-administratio
 import {SecurityPanel} from './security-panel/security-panel';
 import {PermissionDTO} from '../../../../../api/onyx-server/model/permissionDTO';
 import {PermissionOverwritePanel} from './permission-overwrite-panel/permission-overwrite-panel';
+import {SingletonPopup} from '../../../../services/ui/singleton-popup';
 
+@SingletonPopup()
 @Component({
   selector: 'app-admin-panel',
   imports: [SplitPanel, FormsModule, ServerAdministrationPanel, ChannelAdministrationPanel, GroupAdministrationPanel, SplitPanelBar, SplitPanelButton, SplitPanelSelector, ChannelEditor, SectionEditor, GroupsAdministrationPanel, InviteAdministration, SecurityPanel, PermissionOverwritePanel],

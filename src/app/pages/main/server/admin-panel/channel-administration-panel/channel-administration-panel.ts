@@ -2,7 +2,7 @@ import { Component, Input, OnChanges, OnInit, inject } from '@angular/core';
 import {Section, WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 import {CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList} from '@angular/cdk/drag-drop';
-import { LucideGripVertical} from '@lucide/angular';
+import {LucideGripVertical, LucideHexagon, LucideUngroup} from '@lucide/angular';
 
 @Component({
   selector: 'app-channel-administration-panel',
@@ -11,6 +11,8 @@ import { LucideGripVertical} from '@lucide/angular';
     CdkDrag,
     LucideGripVertical,
     CdkDragHandle,
+    LucideHexagon,
+    LucideUngroup,
   ],
   templateUrl: './channel-administration-panel.html',
   styleUrl: './channel-administration-panel.css'

@@ -44,4 +44,9 @@
   .segmented-item[aria-pressed="true"] {
     @apply bg-onyx-800 text-neutral-100;
   }
+
+
+  .grip{
+    @apply text-onyx-200 hover:text-onyx-400
+  }
 }

@@ -47,7 +47,8 @@
 
     <!-- attachments -->
     <div class="flex pb-1 mx-2">
-      <button toggle-button appTooltip="Markdown" class="button-simpletext-onyx" [active]="interfaceSettings.state.chat.markdown" (activeChange)="changeMarkdownState($event)">
+      <button toggle-button appTooltip="Markdown" class="button-simpletext-onyx"
+              [active]="interfaceSettings.state.chat.markdown" (activeChange)="changeMarkdownState($event)">
         M↓
       </button>
       <button appTooltip="Upload File" class="button-simpletext-onyx" (click)="openFileUploadDialog()"
@@ -66,8 +67,8 @@
             }
             {{ attachment.name }}
             @if (attachment.done) {
-              <button class="button-mini bg-transparent" (click)="removeAttachment(attachment)">
-                <svg lucideX class="inline"></svg>
+              <button class="button-main button-mini" (click)="removeAttachment(attachment)">
+                <svg lucideX class="inline h-4 w-4"></svg>
               </button>
             }
           </app-chip>

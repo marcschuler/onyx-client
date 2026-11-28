@@ -9,7 +9,9 @@ import {SplitPanelButton} from '../../../../components/ui/split-panel/split-pane
 import {SplitPanelSelector} from '../../../../directives/split-panel-selector';
 import {UserEntry} from './user-entry/user-entry';
 import {Popup} from '../../../../components/ui/popup/popup';
+import {SingletonPopup} from '../../../../services/ui/singleton-popup';
 
+@SingletonPopup()
 @Component({
   selector: 'app-users-panel',
   imports: [

@@ -21,10 +21,10 @@ import {ServerUser} from './server-user/server-user';
 import {SplitPanelDivider} from '../../components/ui/split-panel/split-panel-divider/split-panel-divider';
 import {ServerLoaderService} from '../../services/server-loader-service';
 import {ServerEditor} from './server-editor/server-editor';
-import {Popup} from '../../components/ui/popup/popup';
-import {ContextMenuService} from '../../services/ui/context-menu-service';
 import {GameIntegration} from './game-integration/game-integration';
+import {SingletonPopup} from '../../services/ui/singleton-popup';
 
+@SingletonPopup()
 @Component({
   selector: 'app-settings',
   imports: [

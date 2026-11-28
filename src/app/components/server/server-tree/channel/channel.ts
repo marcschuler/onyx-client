@@ -69,6 +69,16 @@ export class Channel {
     }
   }
 
+  protected voiceTitle(channel: ChannelDTO): string {
+    switch (channel.voiceMode) {
+      case ChannelDTO.VoiceModeEnum.Full:
+        return "voice chat active"
+      case ChannelDTO.VoiceModeEnum.None:
+      default:
+        return "no voice chat"
+    }
+  }
+
   protected chatIcon(channel: ChannelDTO): LucideIcon {
     switch (channel.chatMode) {
       case ChannelDTO.ChatModeEnum.Full:
@@ -78,6 +88,18 @@ export class Channel {
       case ChannelDTO.ChatModeEnum.None:
       default:
         return LucideMessageSquareOff;
+    }
+  }
+
+  protected chatTitle(channel: ChannelDTO): string {
+    switch (channel.chatMode) {
+      case ChannelDTO.ChatModeEnum.Full:
+        return "chat active"
+      case ChannelDTO.ChatModeEnum.Temporary:
+        return "chat is temporary"
+      case ChannelDTO.ChatModeEnum.None:
+      default:
+        return "no chat"
     }
   }
 

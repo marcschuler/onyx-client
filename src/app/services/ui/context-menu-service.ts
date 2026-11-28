@@ -12,6 +12,7 @@ import {BiMap} from 'mnemonist';
 import {Popup} from '../../components/ui/popup/popup';
 import {WebSocketService} from '../websocket/web-socket-service';
 import {Dialog, DialogData} from '../../components/ui/dialog/dialog';
+import {isSingletonPopup} from './singleton-popup';
 
 @Injectable({
   providedIn: 'root',
@@ -23,6 +24,7 @@ export class ContextMenuService {
   webSocketService = inject(WebSocketService);
 
   private popups: BiMap<any, OverlayRef> = new BiMap();
+  private singletons = new Map<Type<unknown>, { menu: OverlayRef, componentRef: ComponentRef<Popup> }>();
 
   constructor() {
     this.webSocketService.onServerClose.subscriber().subscribe(() => {
@@ -60,8 +62,7 @@ export class ContextMenuService {
       default: defaultValue
     }, {
       closeButton: true,
-      fullHeight: true,
-      singleton: true
+      fullHeight: true
     })
   }
 
@@ -94,8 +95,10 @@ export class ContextMenuService {
   }
 
   public openPopup<T>(component: Type<T>, inputs?: Partial<T>, popupSettings?: PopupSettings) {
-    if (popupSettings && popupSettings.singleton) {
-      //TODO return if already existing
+    const existing = isSingletonPopup(component) ? this.singletons.get(component) : undefined;
+    if (existing) {
+      console.log("ui:context: singleton popup already open")
+      return existing;
     }
     const menu = this.overlay.create({
       positionStrategy: this.overlay.position().global()
@@ -119,7 +122,13 @@ export class ContextMenuService {
 
     componentRef.instance.attachComponent(component, inputs, this.buildInjector(menu));
 
-    return {menu, componentRef};
+    const result = {menu, componentRef};
+    if (isSingletonPopup(component)) {
+      this.singletons.set(component, result);
+      // every close path ends in overlay.detach()
+      menu.detachments().subscribe(() => this.singletons.delete(component));
+    }
+    return result;
   }
 
   protected buildInjector(menu: OverlayRef) {
@@ -168,5 +177,4 @@ export interface PopupControl {
 export interface PopupSettings {
   closeButton: boolean;
   fullHeight: boolean;
-  singleton?: boolean;
 }

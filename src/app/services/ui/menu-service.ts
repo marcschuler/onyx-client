@@ -34,14 +34,11 @@ export class MenuService {
       label: 'Settings',
       submenu: [{
         id: 'settings',
-        label: 'Profile Settings',
+        label: 'Settings',
         click: () => {
           this.contextMenuService.openSettingsMenu(undefined);
         }
       }, this.MENU_SEPARATOR,
-        /*{
-          label: 'Account on TODO'
-        },*/
         this.MENU_SEPARATOR,
         {
           id: 'server-settings',

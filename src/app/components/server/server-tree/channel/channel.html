@@ -1,32 +1,34 @@
 <div
-  class="rounded gap-2 grid grid-cols-8 w-full rounded-l-none items-center
-          D   hover:bg-neutral-900 animate-default group cursor-pointer"
+  class="rounded rounded-l-none gap-0 grid grid-cols-[minmax(0,1fr)_1.5rem_1.5rem_2rem] w-full items-center
+         hover:bg-neutral-900 animate-default group cursor-pointer"
   [class.p-2]="!interfaceService.interface.state.compactMode"
   [ngClass]="{
           'border-l-onyx-600 border-l-3': connection.me.channel === channel.id,
           'bg-neutral-900': connection.selectedChannel === channel.id
   }" (click)="selectChannel(channel)"
   (contextmenu)="contextMenuService.openChannelContextMenu(channel,connection,$event)">
-  <div class="col-span-5   rounded-l-md select-none text-nowrap">
-    <svg lucideHexagon class="inline-flex"></svg>
-    {{ channel.name }}
+  <div class="flex items-center gap-1 select-none">
+    <svg lucideHexagon class="shrink-0"></svg>
+    <span class="truncate">{{ channel.name }}</span>
   </div>
 
   @if (channel.voiceMode !== 'NONE') {
-    <svg [lucideIcon]="voiceIcon(channel)" class="col-start-6 col-end-7 text-neutral-800 inline py-1"></svg>
+    <svg [lucideIcon]="voiceIcon(channel)" [title]="voiceTitle(channel)"
+         class="col-start-2 text-neutral-800 py-1"></svg>
   }
 
   @if (channel.chatMode !== 'NONE') {
-    <svg [lucideIcon]="chatIcon(channel)" class="col-start-7 col-end-8 text-neutral-800 inline py-1"></svg>
+    <svg [lucideIcon]="chatIcon(channel)" [title]="chatTitle(channel)"
+         class="col-start-3 text-neutral-800 py-1"></svg>
   }
-  <div class="col-start-8 col-end-9">
+  <div class="col-start-4">
 
     @if (connection.me.channel !== channel.id) {
       @if (channel.voiceMode !== "NONE") {
         <button class="button-simpletext-onyx
                     pointer-events-none hoverable
                     group-hover:pointer-events-auto
-                    transition"
+                    transition" title="Join Channel"
                 (click)="joinChannel(channel)">
           <svg lucideLogIn></svg>
         </button>
@@ -35,7 +37,7 @@
         <span class="px-4"></span>
       }
     } @else if (connection.me.channel === channel.id) {
-      <button class="button-simpletext-onyx" (click)="leaveChannel()">
+      <button class="button-simpletext-onyx" title="Leave Channel" (click)="leaveChannel()">
         <svg lucideLogOut></svg>
       </button>
     }
