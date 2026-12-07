@@ -4,8 +4,6 @@ import {ChannelDTO} from '../../../../api/onyx-server';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {FormsModule} from '@angular/forms';
 import {Spinner} from '../../ui/spinner/spinner';
-import {MultiSelect} from '../../ui/multi-select/multi-select';
-import {SelectItem} from '../../ui/multi-select/select-item/select-item';
 import {
   PermissionOverwritePanel
 } from '../../../pages/main/server/admin-panel/permission-overwrite-panel/permission-overwrite-panel';
@@ -15,8 +13,6 @@ import {
   imports: [
     FormsModule,
     Spinner,
-    MultiSelect,
-    SelectItem,
     PermissionOverwritePanel,
   ],
   templateUrl: './channel-editor.html',
