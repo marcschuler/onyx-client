@@ -20,10 +20,10 @@ export class NotificationService {
 
 }
 
-export const NOTIFICATION_SOURCE_DOUBLE_HIGH = "/assets/sounds/double_high.wav";
-export const NOTIFICATION_SOURCE_DOUBLE_NEUTRAL = "/assets/sounds/double_neutral.wav";
-export const NOTIFICATION_SOURCE_SINGLE_HIGH = "/assets/sounds/single_high.wav";
-export const NOTIFICATION_SOURCE_TRIPPLE_HIGH = "/assets/sounds/tripple_high.wav";
+export const NOTIFICATION_SOURCE_DOUBLE_HIGH = "assets/sounds/double_high.wav";
+export const NOTIFICATION_SOURCE_DOUBLE_NEUTRAL = "assets/sounds/double_neutral.wav";
+export const NOTIFICATION_SOURCE_SINGLE_HIGH = "assets/sounds/single_high.wav";
+export const NOTIFICATION_SOURCE_TRIPPLE_HIGH = "assets/sounds/tripple_high.wav";
 
 
 export const NOTIFICATION_MESSAGE_NEW: NotificationEvent = {
