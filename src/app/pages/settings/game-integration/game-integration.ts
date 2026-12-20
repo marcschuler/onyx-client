@@ -1,6 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {StorageService} from '../../../services/storage.service';
-import {LucideTrash} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {Icons} from '../../../icons';
 import {FormsModule} from '@angular/forms';
 import {WebSocketService} from '../../../services/websocket/web-socket-service';
 import {GameIntegrationRequest} from '../../../../api/onyx-server';
@@ -9,7 +10,7 @@ import {GameIntegrationRequest} from '../../../../api/onyx-server';
   selector: 'app-game-integration',
   imports: [
     FormsModule,
-    LucideTrash
+    LucideDynamicIcon
   ],
   templateUrl: './game-integration.html',
   styleUrl: './game-integration.css',
@@ -18,7 +19,7 @@ export class GameIntegration implements OnInit {
 
   protected webSocketService = inject(WebSocketService);
   private storageService = inject(StorageService);
-
+  protected readonly Icons = Icons;
 
   steamId64 = "";
   steamId64Invalid = false;

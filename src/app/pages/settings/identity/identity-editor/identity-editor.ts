@@ -1,10 +1,12 @@
 import {Component, EventEmitter, inject, Input, OnChanges, Output} from '@angular/core';
-import {AsyncPipe, DatePipe, SlicePipe} from '@angular/common';
-import {LucideCalendar, LucideKeyRound, LucideTrash, LucideTrash2} from '@lucide/angular';
+import {AsyncPipe, DatePipe} from '@angular/common';
+import {LucideCalendar, LucideDynamicIcon} from '@lucide/angular';
+import {Icons} from '../../../../icons';
 import {IdenticonPipe} from '../../../../pipes/identicon-pipe';
 import {FormsModule} from '@angular/forms';
 import {Identity, IdentityService} from '../../../../services/identity-service';
 import {ToastService, ToastType} from '../../../../services/ui/toast-service';
+import {CryptoService} from '../../../../services/crypto-service';
 
 /**
  * Edits a single identity (currently only the username)
@@ -14,13 +16,10 @@ import {ToastService, ToastType} from '../../../../services/ui/toast-service';
   imports: [
     FormsModule,
     DatePipe,
-    SlicePipe,
     AsyncPipe,
     IdenticonPipe,
-    LucideKeyRound,
     LucideCalendar,
-    LucideTrash2,
-    LucideTrash,
+    LucideDynamicIcon,
   ],
   templateUrl: './identity-editor.html',
   styleUrl: './identity-editor.css',
@@ -28,6 +27,8 @@ import {ToastService, ToastType} from '../../../../services/ui/toast-service';
 export class IdentityEditor implements OnChanges {
   private identityService = inject(IdentityService);
   private toastService = inject(ToastService);
+  protected cryptoService = inject(CryptoService);
+  protected readonly Icons = Icons;
 
   @Input() identity!: Identity;
   @Input() deletable = true;

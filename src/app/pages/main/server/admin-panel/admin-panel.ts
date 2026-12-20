@@ -5,14 +5,8 @@ import {FormsModule} from '@angular/forms';
 import {ToastService} from '../../../../services/ui/toast-service';
 import ServerAdministrationPanel from './server-administration-panel/server-administration-panel';
 import {ChannelAdministrationPanel} from './channel-administration-panel/channel-administration-panel';
-import {
-  LucideHexagon,
-  LucideIdCardLanyard,
-  LucideLock,
-  LucideLockKeyhole,
-  LucideServerCog,
-  LucideTicketSlash, LucideUngroup, LucideUserShield
-} from '@lucide/angular';
+import {LucideLock, LucideServerCog, LucideUserShield} from '@lucide/angular';
+import {Icons} from '../../../../icons';
 import {GroupAdministrationPanel} from './group-administration-panel/group-administration-panel';
 import {SplitPanelBar} from '../../../../components/ui/split-panel/split-panel-bar/split-panel-bar';
 import {SplitPanelButton} from '../../../../components/ui/split-panel/split-panel-button/split-panel-button';
@@ -55,12 +49,8 @@ export class AdminPanel implements OnInit {
   }
 
 
+  protected readonly Icons = Icons;
   protected readonly LucideServerCog = LucideServerCog;
-  protected readonly LucideHexagon = LucideHexagon;
-  protected readonly LucideIdCardLanyard = LucideIdCardLanyard;
-  protected readonly LucideTicketSlash = LucideTicketSlash;
   protected readonly LucideLock = LucideLock;
-  protected readonly LucideLockKeyhole = LucideLockKeyhole;
   protected readonly LucideUserShield = LucideUserShield;
-  protected readonly LucideUngroup = LucideUngroup;
 }

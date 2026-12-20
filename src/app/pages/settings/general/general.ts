@@ -13,6 +13,16 @@ import {Toggle} from '../../../components/ui/toggle/toggle';
   styleUrl: './general.css',
 })
 export class General {
-  protected interfaceService = inject(StorageService);
+  protected interfaceStorage = inject(StorageService).interface;
+  protected interfaceState = inject(StorageService).interface.state;
 
+  protected setCompactSpacing(mode: boolean){
+    this.interfaceStorage.state.compactMode = mode;
+    this.interfaceStorage.save();
+  }
+
+  protected setLegacyChat(mode: boolean) {
+    this.interfaceStorage.state.legacyChat = mode;
+    this.interfaceStorage.save();
+  }
 }

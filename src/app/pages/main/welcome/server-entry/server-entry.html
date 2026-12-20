@@ -12,11 +12,11 @@
                              [file]="info.icon!" [basePath]="server.url" sizes="44px">
           </app-preview-image>
         } @else {
-          <svg lucideServer class="w-11 h-11 rounded-xl"></svg>
+          <svg [lucideIcon]="Icons.serverIcon" class="size-11 rounded-xl"></svg>
         }
       }
       @case (ServerInfoState.ERROR) {
-        <svg lucideServerOff class="w-11 h-11 text-red-600 opacity-50"></svg>
+        <svg lucideServerOff class="size-11 text-red-600 opacity-50"></svg>
       }
     }
   </div>
@@ -34,7 +34,7 @@
           <h3 class="font-bold !p-0">
             {{ info.name }}
             @if (info.settings.password) {
-              <svg lucideLockKeyhole class="inline w-3"></svg>
+              <svg [lucideIcon]="Icons.passwordIcon" class="inline size-3.5"></svg>
             }
           </h3>
           <p class="text-neutral-400 text-xs">{{ subtitle }}</p>

@@ -1,6 +1,6 @@
 <div class="container flex-wrap">
   <div class="flex items-center gap-2 w-64">
-    <svg lucideTicketSlash class="inline"></svg>
+    <svg [lucideIcon]="Icons.inviteIcon" class="inline size-4"></svg>
     @if (!open) {
       <h3>{{ invite.title }}</h3>
     } @else {
@@ -38,9 +38,9 @@
   </div>
   <button (click)="open = !open">
     @if (open) {
-      <svg lucideChevronUp class="ml-auto"></svg>
+      <svg [lucideIcon]="Icons.collapseIcon" class="size-4 ml-auto"></svg>
     } @else {
-      <svg lucideChevronDown class="ml-auto"></svg>
+      <svg [lucideIcon]="Icons.expandIcon" class="size-4 ml-auto"></svg>
     }
   </button>
 
@@ -53,25 +53,25 @@
         <p>Code</p>
         <input [type]="showCode?'':'password'" [(ngModel)]="invite.code" min="3" max="32">
         <button class="button-circle" (click)="showCode=!showCode">
-          <svg lucideEye></svg>
+          <svg lucideEye class="size-4"></svg>
         </button>
 
         <p class="">Starts</p>
         <input type="datetime-local" [(ngModel)]="invite.startDate">
         <button class="button-circle" (click)="invite.startDate = undefined">
-          <svg lucideX></svg>
+          <svg [lucideIcon]="Icons.clearIcon" class="size-4"></svg>
         </button>
 
         <p class="">Ends</p>
         <input type="datetime-local" [(ngModel)]="invite.endDate">
         <button class="button-circle" (click)="invite.endDate = undefined">
-          <svg lucideX></svg>
+          <svg [lucideIcon]="Icons.clearIcon" class="size-4"></svg>
         </button>
 
         <p>Max Usages</p>
         <input type="number" [(ngModel)]="invite.maxUsages">
         <button class="button-circle" (click)="invite.maxUsages = undefined">
-          <svg lucideX></svg>
+          <svg [lucideIcon]="Icons.clearIcon" class="size-4"></svg>
         </button>
 
         <p>Groups</p>

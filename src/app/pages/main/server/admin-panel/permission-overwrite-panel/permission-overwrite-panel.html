@@ -36,18 +36,18 @@
       <p>
         @switch (permission.scope){
           @case ('SERVER'){
-            <svg lucideServer class="inline w-3 h-3"></svg>
+            <svg [lucideIcon]="Icons.serverIcon" class="inline size-3.5"></svg>
             server
           }
           @case('SECTION'){
             {{connection.section(permission.sectionId!)?.name}}
           }
           @case('TAG'){
-            <svg lucideHash class="inline w-3 h-3"></svg>
+            <svg lucideHash class="inline size-3.5"></svg>
             {{permission.tagIds}}
           }
           @case ('CHANNEL'){
-            <svg lucideHexagon class="inline w-3 h-3"></svg>
+            <svg [lucideIcon]="Icons.channelIcon" class="inline size-3.5"></svg>
             {{connection.channel(permission.channelId!)?.name}}
           }
         }
@@ -62,13 +62,13 @@
           }
           @case('GROUP'){
             <app-chip>
-              <svg lucideIdCardLanyard class="inline w-3 h-3"></svg>
+              <svg [lucideIcon]="Icons.groupIcon" class="inline size-3.5"></svg>
               {{(permission.groupId | itemFromId: this.groups)?.name}}
             </app-chip>
           }
           @case('USER'){
             <app-chip>
-              <svg lucideUser2 class="inline w-3 h-3"></svg>
+              <svg lucideUser2 class="inline size-3.5"></svg>
               {{permission.userId!}}
             </app-chip>
           }
@@ -91,7 +91,7 @@
         </button>
         <button class="row-action row-action-danger" title="Delete overwrite" aria-label="Delete overwrite"
                 (click)="delete(permission)">
-          <svg lucideTrash2></svg>
+          <svg [lucideIcon]="Icons.deleteIcon"></svg>
         </button>
       </div>
 

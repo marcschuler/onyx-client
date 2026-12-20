@@ -4,19 +4,19 @@
     </ui-split-panel-button>
     <ui-split-panel-button value="Identities" [icon]="LucideFingerprintPattern">
     </ui-split-panel-button>
-    <ui-split-panel-button value="Game Integration" [icon]="LucideGamepadDirectional">
+    <ui-split-panel-button value="Game Integration" [icon]="Icons.gameIcon">
 
     </ui-split-panel-button>
     @if (connection) {
       <ui-split-panel-button value="Your Account" [name]="'Account on \'' + connection.server.info.name + '\''"
-                             [icon]="LucideIdCardLanyard">
+                             [icon]="Icons.accountIcon">
       </ui-split-panel-button>
     }
     <ui-split-panel-divider></ui-split-panel-divider>
 
     @for (connection of serverLoaderService.connections.state; track connection) {
       <ui-split-panel-button [value]="'server-connection-' + connection.id"
-                             [name]="(connection.name || connection.url)" [icon]="LucideServer">
+                             [name]="(connection.name || connection.url)" [icon]="Icons.serverIcon">
       </ui-split-panel-button>
     }
     @if (serverLoaderService.connections.state.length > 0) {

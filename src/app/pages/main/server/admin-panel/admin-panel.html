@@ -1,23 +1,23 @@
 <ui-split-panel>
   <ui-split-panel-bar>
     <ui-split-panel-button [icon]="LucideServerCog" value="Server Administration">
-      <ui-split-panel-button [icon]="LucideTicketSlash" value="Invites">
+      <ui-split-panel-button [icon]="Icons.inviteIcon" value="Invites">
       </ui-split-panel-button>
-      <ui-split-panel-button [icon]="connection.server.info.settings.password? LucideLockKeyhole: LucideLock"
+      <ui-split-panel-button [icon]="connection.server.info.settings.password? Icons.passwordIcon: LucideLock"
                              value="Security">
       </ui-split-panel-button>
     </ui-split-panel-button>
-    <ui-split-panel-button [icon]="LucideHexagon" value="Sections & Channel">
+    <ui-split-panel-button [icon]="Icons.channelIcon" value="Sections & Channel">
       @for (section of connection.server.sections; track section.id) {
-        <ui-split-panel-button [icon]="LucideUngroup" [value]="section.id" [name]="section.name">
+        <ui-split-panel-button [icon]="Icons.sectionIcon" [value]="section.id" [name]="section.name">
         </ui-split-panel-button>
         @for (channel of section.channels; track channel.id) {
-          <ui-split-panel-button [icon]="LucideHexagon" [value]="channel.id" [name]="channel.name">
+          <ui-split-panel-button [icon]="Icons.channelIcon" [value]="channel.id" [name]="channel.name">
           </ui-split-panel-button>
         }
       }
     </ui-split-panel-button>
-    <ui-split-panel-button [icon]="LucideIdCardLanyard" value="Groups">
+    <ui-split-panel-button [icon]="Icons.groupIcon" value="Groups">
       @for (group of groups; track group.id) {
         <ui-split-panel-button [value]="group" [name]="group.name"></ui-split-panel-button>
       }

@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {AsyncPipe, SlicePipe} from '@angular/common';
+import {AsyncPipe} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import {PARENT_OR_NEW_INLINE_MENU_STACK_PROVIDER} from '@angular/cdk/menu';
 import {
@@ -55,10 +55,10 @@ import {SplitPanelButton} from '../../../components/ui/split-panel/split-panel-b
 import {SplitPanelDivider} from '../../../components/ui/split-panel/split-panel-divider/split-panel-divider';
 import {ProfileImage} from '../../../components/client/profile-image/profile-image';
 import {SplitPanelSelector} from '../../../directives/split-panel-selector';
-import {Tooltip} from '../../../directives/tooltip';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '../../../components/ui/dialog/dialog';
 import {ContextMenuService} from '../../../services/ui/context-menu-service';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
+import {CryptoService} from '../../../services/crypto-service';
 import {UiProposal} from './ui-proposal/ui-proposal';
 import {WelcomeMockup} from './welcome-mockup/welcome-mockup';
 
@@ -72,7 +72,6 @@ import {WelcomeMockup} from './welcome-mockup/welcome-mockup';
   selector: 'app-ui-test',
   imports: [
     AsyncPipe,
-    SlicePipe,
     FormsModule,
     IdenticonPipe,
     Toggle,
@@ -90,7 +89,6 @@ import {WelcomeMockup} from './welcome-mockup/welcome-mockup';
     SplitPanelDivider,
     SplitPanelSelector,
     ProfileImage,
-    Tooltip,
     UiProposal,
     WelcomeMockup,
     LucideCalendar,
@@ -132,6 +130,7 @@ import {WelcomeMockup} from './welcome-mockup/welcome-mockup';
 export class UiTest {
   private toastService = inject(ToastService);
   private contextMenuService = inject(ContextMenuService);
+  protected cryptoService = inject(CryptoService);
 
   protected readonly sections: TocEntry[] = [
     {id: 'typography', title: 'Typography & text'},

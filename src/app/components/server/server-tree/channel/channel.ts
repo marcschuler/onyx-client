@@ -3,10 +3,7 @@ import {
   LucideDynamicIcon,
   LucideHeadphoneOff,
   LucideHeadphones,
-  LucideHexagon,
   LucideIcon,
-  LucideLogIn,
-  LucideLogOut,
   LucideMessageSquare,
   LucideMessageSquareOff,
   LucideMessageSquareText
@@ -21,14 +18,12 @@ import {WebSocketService} from '../../../../services/websocket/web-socket-servic
 import {StorageService} from '../../../../services/storage.service';
 import {ContextMenuService} from '../../../../services/ui/context-menu-service';
 import {NgClass} from '@angular/common';
+import {Icons} from '../../../../icons';
 
 @Component({
   selector: 'app-channel',
   imports: [
     LucideDynamicIcon,
-    LucideHexagon,
-    LucideLogIn,
-    LucideLogOut,
     NgClass
   ],
   templateUrl: './channel.html',
@@ -38,7 +33,7 @@ export class Channel {
   private webSocketService = inject(WebSocketService);
   protected interfaceService = inject(StorageService);
   protected contextMenuService = inject(ContextMenuService);
-
+  protected readonly Icons = Icons;
 
   @Input() channel!: ChannelDTO;
   @Input() connection!: WebSocketServerConnection;
@@ -103,7 +98,10 @@ export class Channel {
     }
   }
 
+
   protected selectChannel(channel: ChannelDTO) {
     this.connection.selectedChannel = channel.id as ServerObjectId;
   }
+
+
 }

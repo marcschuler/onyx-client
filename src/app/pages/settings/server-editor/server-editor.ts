@@ -5,13 +5,14 @@ import {ServerDetails, ServerLoaderService} from '../../../services/server-loade
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {ContextMenuService} from '../../../services/ui/context-menu-service';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '../../../components/ui/dialog/dialog';
-import {LucideTrash} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {Icons} from '../../../icons';
 
 @Component({
   selector: 'app-server-editor',
   imports: [
     FormsModule,
-    LucideTrash
+    LucideDynamicIcon
   ],
   templateUrl: './server-editor.html',
   styleUrl: './server-editor.css',
@@ -20,7 +21,7 @@ export class ServerEditor implements OnInit {
   private serverLoaderService = inject(ServerLoaderService);
   private toastService = inject(ToastService);
   private contextMenuService = inject(ContextMenuService);
-
+  protected readonly Icons = Icons;
 
   @Input() serverConnection!: ServerDetails;
 

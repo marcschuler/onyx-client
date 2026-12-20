@@ -1,7 +1,7 @@
 <div class="max-h-full overflow-auto relative">
 
   <button (click)="closeConnection()" class="absolute right-4 top-4">
-    <svg lucideLogOut class="pr-1"></svg>
+    <svg [lucideIcon]="Icons.leaveIcon" class="size-4 mr-1 self-center"></svg>
     Leave Server
   </button>
 
@@ -15,9 +15,9 @@
     <h2>{{ connection.server.info.name }}</h2>
   </div>
 
-  <div class="flex flex-col gap-2 justify-center  items-center pt-12">
+  <div class="flex flex-col gap-4 justify-center  items-center pt-12">
     @for (description of connection.server.info.description; track description) {
-      <div class="p-6 bg-neutral-800 rounded w-9/12">
+      <div class="p-6 bg-neutral-800 rounded-xl w-9/12">
         <app-message-content [content]="description" [connection]="connection"></app-message-content>
       </div>
     }

@@ -1,19 +1,21 @@
 import {afterRenderEffect, Component, ElementRef, inject, viewChild} from '@angular/core';
 import {ToastMessage, ToastService} from '../../../services/ui/toast-service';
 import {NgClass} from '@angular/common';
-import {LucideX} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {Icons} from '../../../icons';
 
 @Component({
   selector: 'app-toast',
   imports: [
     NgClass,
-    LucideX
+    LucideDynamicIcon
   ],
   templateUrl: './toast.html',
   styleUrl: './toast.css'
 })
 export class Toast {
   protected toastService = inject(ToastService);
+  protected readonly Icons = Icons;
   private layer = viewChild.required<ElementRef<HTMLElement>>('container');
 
   constructor() {

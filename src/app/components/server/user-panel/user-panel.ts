@@ -5,7 +5,7 @@ import {
   LucideMic,
   LucideMicOff,
   LucideScreenShare,
-  LucideScreenShareOff,
+  LucideScreenShareOff, LucideSettings,
   LucideVideo,
   LucideVideoOff
 } from '@lucide/angular';
@@ -24,6 +24,7 @@ import {ProfileImage} from '../../client/profile-image/profile-image';
     LucideEllipsis,
     NgClass,
     ProfileImage,
+    LucideSettings,
   ],
   templateUrl: './user-panel.html',
   styleUrl: './user-panel.css'

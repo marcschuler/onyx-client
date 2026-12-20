@@ -28,6 +28,10 @@ export class CryptoService {
     return await calculateJwkThumbprint(publicKey,"sha256") as KeyId;
   }
 
+  /** shortened key id for display only, never use it to identify a user */
+  public keyIdPreview(keyId: string): string {
+    return keyId.slice(0, 12);
+  }
 
   async exportKey(key:CryptoKey) {
     return await crypto.subtle.exportKey("jwk", key);

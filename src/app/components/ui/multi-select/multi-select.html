@@ -6,9 +6,9 @@
        (click)="showOptions=!showOptions">
     <p class="flex-1 truncate" [class.select-placeholder]="placeholderActive">{{ label }}</p>
     @if (showOptions) {
-      <svg lucideChevronUp class="w-3"></svg>
+      <svg [lucideIcon]="Icons.collapseIcon" class="size-3.5 shrink-0 self-center"></svg>
     } @else {
-      <svg lucideChevronDown class="w-3"></svg>
+      <svg [lucideIcon]="Icons.expandIcon" class="size-3.5 shrink-0 self-center"></svg>
     }
 
   </div>

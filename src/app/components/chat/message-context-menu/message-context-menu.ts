@@ -11,7 +11,8 @@ import {
 } from '@angular/core';
 import {ContextMenu} from "../../ui/context/context-menu/context-menu";
 import {ContextMenuButton} from "../../ui/context/context-menu-button/context-menu-button";
-import {LucideCornerDownRight, LucideDownload, LucideX} from '@lucide/angular';
+import {LucideDownload} from '@lucide/angular';
+import {Icons} from '../../../icons';
 import {WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {FileDTO, FileMessageContentDTO, MessageDeleteEvent, MessageDTO} from '../../../../api/onyx-server';
 import {POPUP_CONTEXT} from '../../../services/ui/context-menu-service';
@@ -96,9 +97,8 @@ export class MessageContextMenu implements OnInit, OnDestroy, OnChanges {
   }
 
 
-  protected readonly LucideCornerDownRight = LucideCornerDownRight;
+  protected readonly Icons = Icons;
   protected readonly LucideDownload = LucideDownload;
-  protected readonly LucideX = LucideX;
 
   protected react(emoji: string, active: boolean) {
     if (!active) {

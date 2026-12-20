@@ -1,5 +1,6 @@
 import {Component, EventEmitter, inject, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {LucideLockKeyhole, LucideServer, LucideServerOff} from "@lucide/angular";
+import {LucideDynamicIcon, LucideServerOff} from "@lucide/angular";
+import {Icons} from '../../../../icons';
 import {PreviewImage} from "../../../../components/ui/preview-image/preview-image";
 import {Spinner} from "../../../../components/ui/spinner/spinner";
 import {ServerDetails, ServerLoaderService} from '../../../../services/server-loader-service';
@@ -9,8 +10,7 @@ import {ServerDTO} from '../../../../../api/onyx-server';
 @Component({
   selector: 'app-server-entry',
   imports: [
-    LucideLockKeyhole,
-    LucideServer,
+    LucideDynamicIcon,
     LucideServerOff,
     PreviewImage,
     Spinner
@@ -68,6 +68,7 @@ export class ServerEntry implements OnInit, OnDestroy {
       })
   }
 
+  protected readonly Icons = Icons;
   protected readonly ServerInfoState = ServerInfoState;
 }
 

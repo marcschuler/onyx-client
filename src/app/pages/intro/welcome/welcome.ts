@@ -2,13 +2,8 @@ import {Component, inject} from '@angular/core';
 import {AsyncPipe} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
-import {
-  LucideArrowRight,
-  LucideCheck,
-  LucideGlobe,
-  LucideKeyRound,
-  LucideServer,
-} from '@lucide/angular';
+import {LucideDynamicIcon, LucideGlobe} from '@lucide/angular';
+import {Icons} from '../../../icons';
 import {GenerateKeyPairResult} from 'jose';
 import {Identity, IdentityService} from '../../../services/identity-service';
 import {CryptoService} from '../../../services/crypto-service';
@@ -27,10 +22,8 @@ import {APP_VERSION} from '../../../services/Util';
   selector: 'app-welcome',
   imports: [
     FormsModule,
-    LucideArrowRight,
-    LucideCheck,
+    LucideDynamicIcon,
     LucideGlobe,
-    LucideServer,
   ],
   templateUrl: './welcome.html',
   styleUrl: './welcome.css',
@@ -43,6 +36,7 @@ export class Welcome {
   private contextMenuService = inject(ContextMenuService);
   private toastService = inject(ToastService);
 
+  protected readonly Icons = Icons;
   protected readonly steps = ['Identity', 'Servers', 'Done'];
   protected stage: WelcomeStage = WelcomeStage.IDENTITY;
 

@@ -1,13 +1,19 @@
 <h3>UI</h3>
 <div class="settings-grid">
   <p class="settings-grid-label">
-    Compact Mode
+    Element Spacing
   </p>
   <p class="settings-grid-desc">
-    Shows less padding around larger elements like the channel list.
+    Shows more or less spacing between elements
   </p>
-  <app-toggle class="settings-grid-option" [(value)]="interfaceService.interface.state.compactMode"
-              (valueChange)="interfaceService.interface.save()"></app-toggle>
+  <div class="settings-grid-option segmented">
+    <button class="segmented-item" [attr.aria-pressed]="!interfaceState.compactMode" (click)="setCompactSpacing(false)">
+      Expanded
+    </button>
+    <button class="segmented-item" [attr.aria-pressed]="interfaceState.compactMode" (click)="setCompactSpacing(true)">
+      Compact
+    </button>
+  </div>
 
 
   <p class="settings-grid-label">
@@ -16,7 +22,13 @@
   <p class="settings-grid-desc">
     Shows an IRC like UI instead of the chat mode
   </p>
-  <app-toggle class="settings-grid-option" [(value)]="interfaceService.interface.state.legacyChat"
-              (valueChange)="interfaceService.interface.save()"></app-toggle>
+  <div class="settings-grid-option segmented">
+    <button class="segmented-item" [attr.aria-pressed]="interfaceState.legacyChat" (click)="setLegacyChat(true)">
+      Legacy
+    </button>
+    <button class="segmented-item" [attr.aria-pressed]="!interfaceState.legacyChat" (click)="setLegacyChat(false)">
+      Modern
+    </button>
+  </div>
 
 </div>

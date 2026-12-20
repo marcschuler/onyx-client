@@ -9,16 +9,22 @@
         <textarea class="settings-grid-option" [(ngModel)]="group.description"></textarea>
 
 
-        <p class="settings-grid-label">Show Label</p>
-        <p class="settings-grid-desc">Is displaced beside the user</p>
-        <app-toggle class="settings-grid-option" [(value)]="group.labeled"></app-toggle>
+        <p class="settings-grid-label">Label</p>
+        <p class="settings-grid-desc">The group name right beside the username</p>
+        <div class="settings-grid-option segmented">
+          <button class="segmented-item" [attr.aria-pressed]="!group.labeled" (click)="group.labeled=false">Hide</button>
+          <button class="segmented-item" [attr.aria-pressed]="group.labeled" (click)="group.labeled=true">Show</button>
+        </div>
 
         <p class="settings-grid-label">Default Group</p>
-        <p class="settings-grid-desc">New users get this group by default</p>
-        <app-toggle class="settings-grid-option" [(value)]="group.defaultForNewUsers"></app-toggle>
+        <p class="settings-grid-desc">New users get this group when joining</p>
+        <div class="settings-grid-option segmented">
+          <button class="segmented-item" [attr.aria-pressed]="!group.defaultForNewUsers" (click)="group.defaultForNewUsers=false">No</button>
+          <button class="segmented-item" [attr.aria-pressed]="group.defaultForNewUsers" (click)="group.defaultForNewUsers=true">Yes</button>
+        </div>
 
         <p class="settings-grid-label">Priority</p>
-        <p class="settings-grid-desc">If a user has multiple groups, this is the priority permissions are checked</p>
+        <p class="settings-grid-desc">Group ordering if a user has multiple groups. Higher is first.</p>
         <input [(ngModel)]="group.priority" type="number" min="0" max="9999">
       </div>
 

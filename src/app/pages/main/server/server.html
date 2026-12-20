@@ -7,7 +7,7 @@
           <app-server-tree class="flex-1 p-2 overflow-y-auto" [connection]="connection"></app-server-tree>
         </div>
         <div class="flex justify-center shrink-0">
-          <div class="w-64 px-1 pb-2">
+          <div class="pb-2">
             <app-user-panel [connection]="connection"></app-user-panel>
           </div>
         </div>
@@ -23,9 +23,9 @@
         [ngStyle]="{ width: (minimized? interfaceService.interface.state.sidebarWidth:0) + 'px' }">
     <button class="absolute top-64 hoverable button-small" (click)="minimized=!minimized"> <!-- TODO center vertically not with top-64 -->
       @if (minimized) {
-        <svg lucidePanelLeftOpen class="w-4"></svg>
+        <svg lucidePanelLeftOpen class="size-4"></svg>
       } @else {
-        <svg lucidePanelLeftClose class="w-4"></svg>
+        <svg lucidePanelLeftClose class="size-4"></svg>
       }
     </button>
   </span>

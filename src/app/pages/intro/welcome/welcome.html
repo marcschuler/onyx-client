@@ -20,7 +20,7 @@
               [class.border-neutral-700]="i > stage"
               [class.text-neutral-500]="i > stage">
           @if (stage > i) {
-            <svg lucideCheck class="w-4 h-4"></svg>
+            <svg [lucideIcon]="Icons.checkIcon" class="size-4"></svg>
           } @else {
             {{ i + 1 }}
           }
@@ -59,7 +59,7 @@
             <button class="button-main items-center gap-1.5 disabled:opacity-50"
                     [disabled]="!usernameValid || creating" (click)="createIdentity()">
               Create identity
-              <svg lucideArrowRight class="w-4 h-4"></svg>
+              <svg [lucideIcon]="Icons.nextIcon" class="size-4"></svg>
             </button>
           </div>
         </div>
@@ -80,7 +80,7 @@
                    (click)="toggle(server)" (keydown.enter)="toggle(server)"
                    (keydown.space)="toggle(server); $event.preventDefault()">
                 <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-neutral-800">
-                  <svg lucideServer class="w-6 h-6 text-onyx-300"></svg>
+                  <svg [lucideIcon]="Icons.serverIcon" class="size-6 text-onyx-300"></svg>
                 </div>
                 <div class="min-w-0 flex-1">
                   <p class="font-semibold text-neutral-100">{{ server.name }}</p>
@@ -98,7 +98,7 @@
                       [class.border-onyx-500]="selected.has(server)" [class.bg-onyx-600]="selected.has(server)"
                       [class.border-neutral-600]="!selected.has(server)">
                   @if (selected.has(server)) {
-                    <svg lucideCheck class="w-4 h-4"></svg>
+                    <svg [lucideIcon]="Icons.checkIcon" class="size-4"></svg>
                   }
                 </span>
               </div>
@@ -110,7 +110,7 @@
             <button class="button-main items-center gap-1.5 disabled:opacity-50" [disabled]="selected.size === 0"
                     (click)="stage = WelcomeStage.FINISHED">
               Join {{ selected.size }} {{ selected.size === 1 ? 'server' : 'servers' }}
-              <svg lucideArrowRight class="w-4 h-4"></svg>
+              <svg [lucideIcon]="Icons.nextIcon" class="size-4"></svg>
             </button>
           </div>
         </div>
@@ -120,7 +120,7 @@
         <div class="container flex-col gap-4 py-10 text-center bg-neutral-900/80 shadow-xl shadow-black/30">
           <span class="flex size-14 items-center justify-center rounded-full border border-onyx-600/40
                        bg-onyx-600/20 text-onyx-300">
-            <svg lucideCheck class="w-7 h-7"></svg>
+            <svg [lucideIcon]="Icons.checkIcon" class="size-7"></svg>
           </span>
           <div class="flex flex-col items-center">
             <h3 class="font-semibold">You're all set, {{ identity?.username }}</h3>
@@ -135,7 +135,7 @@
           </div>
           <button class="button-main items-center gap-1.5" (click)="finish()">
             Open onyx
-            <svg lucideArrowRight class="w-4 h-4"></svg>
+            <svg [lucideIcon]="Icons.nextIcon" class="size-4"></svg>
           </button>
         </div>
       }

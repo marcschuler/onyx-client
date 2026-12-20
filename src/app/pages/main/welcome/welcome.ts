@@ -11,12 +11,14 @@ import {ServerEntry, ServerJoinDetails} from './server-entry/server-entry';
 import {APP_VERSION} from '../../../services/Util';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '../../../components/ui/dialog/dialog';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
+import {Spinner} from '../../../components/ui/spinner/spinner';
 
 @Component({
   selector: 'app-welcome',
   imports: [
     FormsModule,
     ServerEntry,
+    Spinner,
   ],
   templateUrl: './welcome.html',
   styleUrl: './welcome.css'

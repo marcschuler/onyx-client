@@ -2,21 +2,16 @@ import {Component, inject, Input, OnInit} from '@angular/core';
 import {ContextMenu} from '../../ui/context/context-menu/context-menu';
 import {ContextMenuButton} from '../../ui/context/context-menu-button/context-menu-button';
 import {Client, WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
-import {
-  LucideCircle,
-  LucideCircleSlash2,
-  LucideHexagon,
-  LucideKeyRound,
-  LucideLogIn,
-  LucideUserX
-} from '@lucide/angular';
+import {LucideCircle, LucideDynamicIcon, LucideUserMinus, LucideUserPlus} from '@lucide/angular';
+import {Icons} from '../../../icons';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {ProfileImage} from '../profile-image/profile-image';
-import {SlicePipe} from '@angular/common';
+import {CryptoService} from '../../../services/crypto-service';
 import {ContextMenuService, POPUP_CONTEXT} from '../../../services/ui/context-menu-service';
 import {BanDialog} from '../ban-dialog/ban-dialog';
 import {ChannelDTO, ClientChannelJoinRequest, GroupDTO, UserSimpleDTO} from '../../../../api/onyx-server';
 import {WebSocketService} from '../../../services/websocket/web-socket-service';
+import {StorageService} from '../../../services/storage.service';
 
 @Component({
   selector: 'app-client-context-menu',
@@ -24,10 +19,7 @@ import {WebSocketService} from '../../../services/websocket/web-socket-service';
     ContextMenu,
     ContextMenuButton,
     ProfileImage,
-    SlicePipe,
-    LucideHexagon,
-    LucideKeyRound,
-    LucideLogIn,
+    LucideDynamicIcon,
     LucideCircle,
   ],
   templateUrl: './client-context-menu.html',
@@ -41,6 +33,8 @@ export class ClientContextMenu implements OnInit {
   private webSocketService = inject(WebSocketService);
   private popup = inject(POPUP_CONTEXT);
   private contextMenuService = inject(ContextMenuService);
+  private friends = inject(StorageService).friends;
+  protected cryptoService = inject(CryptoService);
 
   groups: GroupDTO[] | undefined;
 
@@ -55,6 +49,20 @@ export class ClientContextMenu implements OnInit {
 
   protected get isSelf() {
     return this.user.id === this.connection.identity.id;
+  }
+
+  protected get isFriend() {
+    return this.friends.state.includes(this.user.id);
+  }
+
+  protected addFriend() {
+    this.friends.state.push(this.user.id);
+    this.friends.save();
+  }
+
+  protected removeFriend() {
+    this.friends.state = this.friends.state.filter(id => id !== this.user.id);
+    this.friends.save();
   }
 
   protected get labelGroups() {
@@ -121,6 +129,7 @@ export class ClientContextMenu implements OnInit {
     request.subscribe(groups => this.user.groups = groups);
   }
 
-  protected readonly LucideCircleSlash2 = LucideCircleSlash2;
-  protected readonly LucideUserX = LucideUserX;
+  protected readonly Icons = Icons;
+  protected readonly LucideUserMinus = LucideUserMinus;
+  protected readonly LucideUserPlus = LucideUserPlus;
 }

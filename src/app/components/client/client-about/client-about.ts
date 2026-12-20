@@ -1,11 +1,12 @@
-import {Component, Input} from '@angular/core';
+import {Component, inject, Input} from '@angular/core';
 import {Client, WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {KeyVisualizer} from '../../ui/key-visualizer/key-visualizer';
 import {Chip} from '../../ui/chip/chip';
 import {ProfileImage} from '../profile-image/profile-image';
 import {UserSimpleDTO} from '../../../../api/onyx-server';
-import {LucideHexagon} from '@lucide/angular';
-import {SlicePipe} from '@angular/common';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {CryptoService} from '../../../services/crypto-service';
+import {Icons} from '../../../icons';
 
 @Component({
   selector: 'app-client-about',
@@ -13,13 +14,14 @@ import {SlicePipe} from '@angular/common';
     KeyVisualizer,
     Chip,
     ProfileImage,
-    LucideHexagon,
-    SlicePipe
+    LucideDynamicIcon
   ],
   templateUrl: './client-about.html',
   styleUrl: './client-about.css',
 })
 export class ClientAbout {
+  protected cryptoService = inject(CryptoService);
+  protected readonly Icons = Icons;
 
   @Input() user!: UserSimpleDTO;
   @Input() connection!: WebSocketServerConnection;

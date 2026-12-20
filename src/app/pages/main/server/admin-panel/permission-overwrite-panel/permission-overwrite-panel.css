@@ -10,7 +10,7 @@
 }
 
 .row-action > svg {
-  @apply w-4 h-4;
+  @apply size-4;
 }
 
 /* full width "add" row below the list */
@@ -20,5 +20,5 @@
 }
 
 .add-button > svg {
-  @apply w-4 h-4;
+  @apply size-4;
 }

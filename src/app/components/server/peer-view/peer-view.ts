@@ -2,7 +2,6 @@ import {Component, ElementRef, HostListener, inject, Input} from '@angular/core'
 import {ConnectedClient, PeerConnectionState} from '../../../services/peer/PeerConnection';
 import {
   LucideCircleX,
-  LucideLoader,
   LucideMaximize,
   LucideMinimize,
   LucidePowerOff,
@@ -15,18 +14,19 @@ import {TrackMetadataMessage} from '../../../../api/onyx-server';
 import {DebugService} from '../../../services/debug-service';
 import {ProfileImage} from '../../client/profile-image/profile-image';
 import {UserSimpleDTO} from '../../../../api/onyx-server';
+import {Spinner} from '../../ui/spinner/spinner';
 
 @Component({
   selector: 'app-peer-view',
   imports: [
     LucideCircleX,
-    LucideLoader,
     LucidePowerOff,
     LucideVolume2,
     LucideVolumeX,
     LucideMaximize,
     LucideMinimize,
     ProfileImage,
+    Spinner,
   ],
   templateUrl: './peer-view.html',
   styleUrl: './peer-view.css'

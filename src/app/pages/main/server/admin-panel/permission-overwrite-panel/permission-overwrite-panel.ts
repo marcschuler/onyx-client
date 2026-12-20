@@ -2,16 +2,8 @@ import {Component, computed, inject, Input, OnInit, signal} from '@angular/core'
 import {ChannelDTO, GroupDTO, PermissionOverwriteDTO, SectionDTO} from '../../../../../../api/onyx-server';
 import {WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
 import {Chip} from '../../../../../components/ui/chip/chip';
-import {
-  LucideHash,
-  LucideHexagon,
-  LucideIdCardLanyard,
-  LucidePencil,
-  LucidePlus,
-  LucideServer,
-  LucideTrash2,
-  LucideUserRound
-} from '@lucide/angular';
+import {LucideDynamicIcon, LucideHash, LucidePencil, LucidePlus, LucideUserRound} from '@lucide/angular';
+import {Icons} from '../../../../../icons';
 import {ItemFromIdPipe} from '../../../../../pipes/item-from-id-pipe';
 import {MultiSelect} from '../../../../../components/ui/multi-select/multi-select';
 import {SelectItem} from '../../../../../components/ui/multi-select/select-item/select-item';
@@ -22,14 +14,11 @@ import {PermissionOverwriteEditor} from './permission-overwrite-editor/permissio
   selector: 'app-permission-overwrite-panel',
   imports: [
     Chip,
-    LucideIdCardLanyard,
+    LucideDynamicIcon,
     LucideUserRound,
-    LucideHexagon,
     LucideHash,
     ItemFromIdPipe,
-    LucideServer,
     LucidePencil,
-    LucideTrash2,
     LucidePlus,
     MultiSelect,
     SelectItem
@@ -39,6 +28,7 @@ import {PermissionOverwriteEditor} from './permission-overwrite-editor/permissio
 })
 export class PermissionOverwritePanel implements OnInit{
   private contextMenuService = inject(ContextMenuService);
+  protected readonly Icons = Icons;
 
   @Input() connection!: WebSocketServerConnection;
 

@@ -1,13 +1,7 @@
 import {Component, inject, Input} from '@angular/core';
 import {FormsModule} from "@angular/forms";
-import {
-  LucideCalendarChevronsRight, LucideCalendarClock,
-  LucideChevronDown,
-  LucideChevronUp,
-  LucideEye,
-  LucideTicketSlash,
-  LucideX
-} from "@lucide/angular";
+import {LucideCalendarChevronsRight, LucideCalendarClock, LucideDynamicIcon, LucideEye} from "@lucide/angular";
+import {Icons} from '../../../../../../icons';
 import {InviteDTO} from '../../../../../../../api/onyx-server';
 import {WebSocketServerConnection} from '../../../../../../services/websocket/WebSocketServerConnection';
 import {ToastService, ToastType} from '../../../../../../services/ui/toast-service';
@@ -20,11 +14,8 @@ import {SelectItem} from '../../../../../../components/ui/multi-select/select-it
   selector: 'app-invite-panel',
   imports: [
     FormsModule,
-    LucideChevronDown,
-    LucideChevronUp,
+    LucideDynamicIcon,
     LucideEye,
-    LucideTicketSlash,
-    LucideX,
     LucideCalendarChevronsRight,
     DatePipe,
     LucideCalendarClock,
@@ -69,5 +60,6 @@ export class InvitePanel {
   }
 
 
+  protected readonly Icons = Icons;
   protected readonly Math = Math;
 }

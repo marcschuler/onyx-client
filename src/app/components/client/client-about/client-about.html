@@ -10,13 +10,13 @@
 
   <h3>ID</h3>
   <app-key-visualizer [keyId]="user.id"></app-key-visualizer>
-  <p class="overflow-ellipsis">Key: {{ user.id | slice: 0:18 }}...</p>
+  <p class="overflow-ellipsis">Key: {{ cryptoService.keyIdPreview(user.id) }}...</p>
 
   @if (client?.channel) {
     @let channel = connection.channel(client!.channel!);
     @if (channel) {
       <h3 class="pt-4">
-        <svg lucideHexagon class="inline w-4"></svg>
+        <svg [lucideIcon]="Icons.channelIcon" class="inline size-4"></svg>
         {{ channel.name }}
       </h3>
     }

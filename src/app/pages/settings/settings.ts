@@ -1,12 +1,6 @@
 import { Component, Input, inject } from '@angular/core';
-import {
-  LucideBug,
-  LucideFingerprintPattern, LucideGamepadDirectional,
-  LucideIdCardLanyard,
-  LucideScale,
-  LucideServer,
-  LucideSettings
-} from "@lucide/angular";
+import {LucideBug, LucideFingerprintPattern, LucideScale, LucideSettings} from "@lucide/angular";
+import {Icons} from '../../icons';
 import {FormsModule} from '@angular/forms';
 import {Identity} from './identity/identity';
 import {Debug} from './debug/debug';
@@ -54,11 +48,9 @@ export class Settings {
   @Input() connection?: WebSocketServerConnection;
 
 
+  protected readonly Icons = Icons;
   protected readonly LucideSettings = LucideSettings;
   protected readonly LucideFingerprintPattern = LucideFingerprintPattern;
   protected readonly LucideScale = LucideScale;
   protected readonly LucideBug = LucideBug;
-  protected readonly LucideIdCardLanyard = LucideIdCardLanyard;
-  protected readonly LucideServer = LucideServer;
-  protected readonly LucideGamepadDirectional = LucideGamepadDirectional;
 }

@@ -1,9 +1,9 @@
 <div class="h-full flex flex-col">
   <div>
-    <div class="bg-neutral-900 p-2 rounded-br-xl border-b border-neutral-600">
+    <div class="bg-neutral-900 p-2 mx-2 border-b border-neutral-600">
       <h3 class="font-semibold" [class.skeleton]="!channel" [style.padding-left]="titleOffsetLeft?'40px':'0'">
         @if (channel) {
-          <svg lucideHexagon class="inline pr-1"></svg>
+          <svg [lucideIcon]="Icons.channelIcon" class="inline size-5 mr-1"></svg>
           {{ channel.name }}
         }
       </h3>

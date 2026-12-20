@@ -2,7 +2,8 @@ import {Component, inject, Input} from '@angular/core';
 import {WebSocketServerConnection} from "../../../../services/websocket/WebSocketServerConnection";
 import {MessageContent} from '../../../../components/chat/message-content/message-content';
 import {PreviewImage} from '../../../../components/ui/preview-image/preview-image';
-import {LucideLogOut} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {Icons} from '../../../../icons';
 import {WebSocketService} from '../../../../services/websocket/web-socket-service';
 import {StorageService} from '../../../../services/storage.service';
 import {ContextMenuService} from '../../../../services/ui/context-menu-service';
@@ -14,7 +15,7 @@ import {UsersPanel} from '../users-panel/users-panel';
   imports: [
     MessageContent,
     PreviewImage,
-    LucideLogOut
+    LucideDynamicIcon
   ],
   templateUrl: './server-overview.html',
   styleUrl: './server-overview.css'
@@ -23,6 +24,7 @@ export class ServerOverview {
   protected webSocketService = inject(WebSocketService);
   protected interfaceService = inject(StorageService);
   protected contextMenuService = inject(ContextMenuService);
+  protected readonly Icons = Icons;
 
   @Input() connection!: WebSocketServerConnection;
 

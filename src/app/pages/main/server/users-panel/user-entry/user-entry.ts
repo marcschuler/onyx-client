@@ -1,6 +1,7 @@
 import {Component, inject, Input, OnChanges} from '@angular/core';
 import {DatePipe} from "@angular/common";
-import {LucideCircleSlash, LucideUserCheck, LucideUserPlus} from "@lucide/angular";
+import {LucideDynamicIcon} from "@lucide/angular";
+import {Icons} from '../../../../../icons';
 import {MultiSelect} from "../../../../../components/ui/multi-select/multi-select";
 import {ProfileImage} from "../../../../../components/client/profile-image/profile-image";
 import {SelectItem} from "../../../../../components/ui/multi-select/select-item/select-item";
@@ -11,14 +12,14 @@ import {replaceInList} from '../../../../../util';
 import {UserExtendedDTO} from '../../../../../../api/onyx-server';
 import {BanDialog} from '../../../../../components/client/ban-dialog/ban-dialog';
 import {ContextMenuService} from '../../../../../services/ui/context-menu-service';
+import {CryptoService} from '../../../../../services/crypto-service';
+import {StorageService} from '../../../../../services/storage.service';
 
 @Component({
   selector: 'app-user-entry',
   imports: [
     DatePipe,
-    LucideCircleSlash,
-    LucideUserCheck,
-    LucideUserPlus,
+    LucideDynamicIcon,
     MultiSelect,
     ProfileImage,
     SelectItem
@@ -29,6 +30,9 @@ import {ContextMenuService} from '../../../../../services/ui/context-menu-servic
 export class UserEntry implements OnChanges {
   private toastService = inject(ToastService);
   private contextMenuService = inject(ContextMenuService);
+  protected cryptoService = inject(CryptoService);
+  protected friendList = inject(StorageService).friends;
+  protected readonly Icons = Icons;
 
 
   @Input() user!: UserExtendedDTO;
@@ -85,5 +89,21 @@ export class UserEntry implements OnChanges {
       .subscribe(value => {
 
       })
+  }
+
+  protected kick(user: UserExtendedDTO) {
+    this.connection.rest.userController.kickFromServer(user.id, {})
+      .subscribe(() => {
+        this.toastService.create({
+          type: ToastType.Success,
+          title: "Client '" + this.user.username + "' kicked"
+        });
+      });
+  }
+
+  protected userFromId(bannedBy: string | undefined) {
+    if (!bannedBy)
+      return undefined;
+    return this.users.find(u => u.id==bannedBy);
   }
 }

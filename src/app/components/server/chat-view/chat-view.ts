@@ -10,7 +10,8 @@ import {
   inject
 } from '@angular/core';
 import {FormsModule} from "@angular/forms";
-import {LucideCornerDownRight, LucideFileUp, LucideGhost, LucideSend, LucideX} from '@lucide/angular';
+import {LucideDynamicIcon, LucideFileUp, LucideSend} from '@lucide/angular';
+import {Icons} from '../../../icons';
 import {WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {deleteInList} from '../../../services/Util';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
@@ -32,7 +33,6 @@ import {PreviewImage} from '../../ui/preview-image/preview-image';
 import {removeItemFromList} from '../../../util';
 import {mimeTypeHasImagePreview} from '../../../mimetype-icons';
 import {ToggleButton} from '../../ui/toggle-button/toggle-button';
-import {Tooltip} from '../../../directives/tooltip';
 import {FileUploadService, UploadState, UploadType} from '../../../services/rest/file-upload-service';
 import {StorageService} from '../../../services/storage.service';
 
@@ -40,17 +40,14 @@ import {StorageService} from '../../../services/storage.service';
   selector: 'app-chat-view',
   imports: [
     FormsModule,
-    LucideCornerDownRight,
+    LucideDynamicIcon,
     LucideFileUp,
-    LucideGhost,
     LucideSend,
-    LucideX,
     Message,
     MessageContent,
     Chip,
     PreviewImage,
     ToggleButton,
-    Tooltip,
   ],
   templateUrl: './chat-view.html',
   styleUrl: './chat-view.css'
@@ -63,7 +60,7 @@ export class ChatView implements OnInit, OnDestroy, OnChanges, OnDestroy {
   private fileUploadService = inject(FileUploadService);
 
   protected interfaceSettings = inject(StorageService).interface;
-
+  protected readonly Icons = Icons;
 
   @Input() channelId!: string;
   @Input() connection!: WebSocketServerConnection;
@@ -296,5 +293,19 @@ export class ChatView implements OnInit, OnDestroy, OnChanges, OnDestroy {
   protected changeMarkdownState(useMarkdown: boolean) {
     this.interfaceSettings.state.chat.markdown = useMarkdown;
 
+  }
+
+  protected dateDidChange(previousMessage: MessageDTO | undefined, msg: MessageDTO) {
+    if (!previousMessage) return true;
+    return new Date(previousMessage.timestamp).toDateString() != new Date(msg.timestamp).toDateString();
+  }
+
+  protected toDate(msg: MessageDTO) {
+    const date = new Date(msg.timestamp).toDateString();
+    const today = new Date();
+    if (date == today.toDateString()) return "Today";
+    today.setDate(today.getDate() - 1);
+    if (date == today.toDateString()) return "Yesterday";
+    return date;
   }
 }

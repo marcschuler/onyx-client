@@ -7,7 +7,7 @@
     @for (channel of section.channels; track channel) {
       <app-channel [channel]="channel" [connection]="connection"></app-channel>
       @for (client of channel.clients; track client.id) {
-        <app-user-entry [client]="client" [connection]="connection"></app-user-entry>
+        <app-client [client]="client" [connection]="connection"></app-client>
       }
     }
   </div>
@@ -17,6 +17,6 @@
 <div [class.pt-8]="!interfaceService.interface.state.compactMode" [class.pt-4]="interfaceService.interface.state.compactMode">
   <h4 class="text-neutral-500 font-semibold">Idle</h4>
   @for (client of server.idleClients; track client.id) {
-    <app-user-entry [client]="client" [connection]="connection"></app-user-entry>
+    <app-client [client]="client" [connection]="connection"></app-client>
   }
 </div>

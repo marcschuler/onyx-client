@@ -15,15 +15,15 @@ import {
   inject, ChangeDetectorRef
 } from '@angular/core';
 import {CdkListboxModule} from '@angular/cdk/listbox';
-import {LucideChevronDown, LucideChevronUp} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
 import {SelectItem} from './select-item/select-item';
+import {Icons} from '../../../icons';
 
 @Component({
   selector: 'ui-multi-select',
   imports: [
     CdkListboxModule,
-    LucideChevronDown,
-    LucideChevronUp,
+    LucideDynamicIcon,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './multi-select.html',
@@ -32,7 +32,7 @@ import {SelectItem} from './select-item/select-item';
 export class MultiSelect implements AfterViewInit, OnChanges, AfterContentInit {
   private el = inject(ElementRef);
   private cdr = inject(ChangeDetectorRef);
-
+  protected readonly Icons = Icons;
 
   @Input() placeholder = '';
   @Input() multi = false;

@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-5 p-4 md:p-0">
+<div class="flex flex-col gap-5 w-3xl max-w-full">
   <div>
     <h3>{{ isNew ? 'New permission overwrite' : 'Edit permission overwrite' }}</h3>
     <p class="subtitle">Choose where the overwrite applies, who it affects and which permissions it allows or denies.</p>
@@ -98,7 +98,7 @@
             <button class="tri-state-item tri-state-allow" title="Allow" aria-label="Allow"
                     [attr.aria-pressed]="state(row.permission) === 'ALLOW'"
                     (click)="setState(row.permission, 'ALLOW')">
-              <svg lucideCheck></svg>
+              <svg [lucideIcon]="Icons.allowIcon"></svg>
             </button>
             <button class="tri-state-item tri-state-inherit" title="Inherit" aria-label="Inherit"
                     [attr.aria-pressed]="state(row.permission) === 'INHERIT'"
@@ -108,7 +108,7 @@
             <button class="tri-state-item tri-state-deny" title="Deny" aria-label="Deny"
                     [attr.aria-pressed]="state(row.permission) === 'DENY'"
                     (click)="setState(row.permission, 'DENY')">
-              <svg lucideX></svg>
+              <svg [lucideIcon]="Icons.denyIcon"></svg>
             </button>
           </div>
         </div>

@@ -1,10 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
 @import "tailwindcss";
 @import "./style.ui.css";
 
 @tailwind utilities;
 
 @theme{
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
   --color-onyx-50: #edf2ff;
   --color-onyx-100: #dfe8ff;
   --color-onyx-200: #c5d4ff;
@@ -16,6 +19,7 @@
   --color-onyx-800: #2d2ca7;
   --color-onyx-900: #2b2c84;
   --color-onyx-950: #1a194d;
+  
 
   --color-error-400: #f00;
 
@@ -64,8 +68,13 @@ textarea {
   @apply bg-neutral-900 border border-neutral-700 text-neutral-200 text-sm rounded-lg  focus:outline-none focus:ring-onyx-500 focus:border-onyx-500 block w-full px-2 py-1
 }
 
-ul{
-  @apply list-decimal
+/* plain lists, e.g. from markdown. Lists with a class (welcome steps) style themselves */
+ul:not([class]) {
+  @apply list-disc pl-6
+}
+
+ol:not([class]) {
+  @apply list-decimal pl-6
 }
 
 
@@ -294,7 +303,7 @@ UI Stuff
 }
 
 .settings-grid-desc {
-  @apply col-span-6 text-neutral-400
+  @apply col-span-6 text-neutral-400 text-sm
 }
 
 .settings-grid-option {

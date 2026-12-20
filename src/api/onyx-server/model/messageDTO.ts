@@ -18,6 +18,7 @@ export interface MessageDTO {
     user: UserSimpleDTO;
     content: Array<MessageContentDTO>;
     repliesTo?: MessageDTO;
+    repliesToDeleted: boolean;
     chatId: string;
     temporary: boolean;
     reactions: Array<MessageReactionDTO>;

@@ -1,18 +1,21 @@
-<div class="hover:bg-neutral-800 rounded animate-default ml-4 flex items-center"
+<div class="hover:bg-neutral-800 rounded animate-default ml-4 flex items-center py-1"
      [class.p-2]="!interfaceService.interface.state.compactMode"
+     [title]="clientTitle(client)"
      (contextmenu)="contextMenuService.openClientContextMenu(client.details,connection,$event)">
 
-  <app-profile-image class="border-onyx-600" [class.border-2]="client.peerConnection && client.peerConnection.streams.talking" [connection]="connection" [user]="client.details"
+  <app-profile-image class="border-onyx-300" [class.border-2]="client.peerConnection && client.peerConnection.streams.talking" [connection]="connection" [user]="client.details"
                      [size]="interfaceService.interface.state.compactMode?
                        6:10"></app-profile-image>
 
-  <span class="pl-1" [class.text-neutral-100]="client.id===connection.identity.id">
+  <span class="pl-2 text-neutral-300"
+        [class.text-neutral-100]="client.id===connection.identity.id"
+        [class.text-onyx-300]="friendList.state.includes(client.id)">
     {{ client.details.username }}
   </span>
 
   @if (client.game) {
     <span class="chip-main ml-auto">
-      <svg lucideGamepadDirectional class="inline h-3 w-3"></svg>
+      <svg [lucideIcon]="Icons.gameIcon" class="inline size-3.5"></svg>
       {{ client.game.name }}
   </span>
   }
@@ -20,7 +23,7 @@
   <span class="ml-auto text-neutral-700">
     @for (group of client.details.groups; track group.id) {
       @if (group.labeled) {
-        <span class="border-neutral-700 border rounded p-0.5 text-xs">
+        <span class="border text-xs rounded-xl bg-onyx-900/20 text-onyx-400 mx-2 px-1">
         {{ group.name }} <!--TODO replace with icon once available -->
         </span>
       }

@@ -83,7 +83,7 @@
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
               <span class="detail">
                 <svg lucideKeyRound></svg>
-                <span class="font-mono">{{ keys.alice | slice: 0:12 }}</span>
+                <span class="font-mono">{{ cryptoService.keyIdPreview(keys.alice) }}</span>
               </span>
               <span class="detail">
                 <svg lucideCalendar></svg>
@@ -179,7 +179,7 @@
           <span class="demo-label">.detail</span>
           <span class="detail">
             <svg lucideKeyRound></svg>
-            <span class="font-mono">{{ keys.bob | slice: 0:12 }}</span>
+            <span class="font-mono">{{ cryptoService.keyIdPreview(keys.bob) }}</span>
           </span>
           <span class="detail">
             <svg lucideCalendar></svg>
@@ -662,10 +662,10 @@
           new messages are temporary and will be deleted once the view is left
         </span>
         <div class="flex pb-1 mx-2">
-          <button toggle-button appTooltip="Markdown" class="button-simpletext-onyx" [(active)]="useMarkdown">
+          <button toggle-button title="Markdown" class="button-simpletext-onyx" [(active)]="useMarkdown">
             M↓
           </button>
-          <button appTooltip="Upload File" class="button-simpletext-onyx">
+          <button title="Upload File" class="button-simpletext-onyx">
             <svg lucideFileUp class="h-4 pt-0.5"></svg>
           </button>
           <div>
@@ -709,9 +709,9 @@
         </div>
 
         <div class="demo">
-          <span class="demo-label">appTooltip · dialog</span>
+          <span class="demo-label">title · dialog</span>
           <div class="flex flex-wrap items-center gap-2">
-            <button appTooltip="Upload File" class="button-simpletext-onyx">
+            <button title="Upload File" class="button-simpletext-onyx">
               <svg lucideFileUp></svg>
             </button>
             <button (click)="openDialog()">Open dialog</button>

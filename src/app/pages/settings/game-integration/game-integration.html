@@ -14,7 +14,7 @@
   <button class="button-red"
           (click)="deleteSteamId()"
           title="Delete Steam ID">
-    <svg lucideTrash2 class="w-4 h-4"></svg>
+    <svg [lucideIcon]="Icons.deleteIcon" class="size-4"></svg>
   </button>
   @if (steamId64Invalid) {
     <p class="text-red-400 text-sm pt-1">Please enter a valid SteamID64.</p>

@@ -1,7 +1,8 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {HttpErrorResponse} from '@angular/common/http';
 import {FormsModule} from '@angular/forms';
-import {LucideCheck, LucideMinus, LucideX} from '@lucide/angular';
+import {LucideDynamicIcon, LucideMinus} from '@lucide/angular';
+import {Icons} from '../../../../../../icons';
 import {GroupDTO, PermissionOverwriteDTO, UserExtendedDTO} from '../../../../../../../api/onyx-server';
 import {WebSocketServerConnection} from '../../../../../../services/websocket/WebSocketServerConnection';
 import {POPUP_CONTEXT} from '../../../../../../services/ui/context-menu-service';
@@ -32,9 +33,8 @@ interface PermissionRow {
     FormsModule,
     MultiSelect,
     SelectItem,
-    LucideCheck,
+    LucideDynamicIcon,
     LucideMinus,
-    LucideX,
   ],
   templateUrl: './permission-overwrite-editor.html',
   styleUrl: './permission-overwrite-editor.css',
@@ -63,6 +63,7 @@ export class PermissionOverwriteEditor implements OnInit {
   protected users: UserExtendedDTO[] | undefined;
   protected saving = false;
 
+  protected readonly Icons = Icons;
   protected readonly scopes: { value: Scope, label: string }[] = [
     {value: 'SERVER', label: 'Server'},
     {value: 'SECTION', label: 'Section'},

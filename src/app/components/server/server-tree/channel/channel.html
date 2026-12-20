@@ -1,5 +1,5 @@
 <div
-  class="rounded rounded-l-none gap-0 grid grid-cols-[minmax(0,1fr)_1.5rem_1.5rem_2rem] w-full items-center
+  class="rounded-xl rounded-l-none gap-0 grid grid-cols-[minmax(0,1fr)_1.5rem_1.5rem_2rem] w-full items-center
          hover:bg-neutral-900 animate-default group cursor-pointer"
   [class.p-2]="!interfaceService.interface.state.compactMode"
   [ngClass]="{
@@ -8,18 +8,18 @@
   }" (click)="selectChannel(channel)"
   (contextmenu)="contextMenuService.openChannelContextMenu(channel,connection,$event)">
   <div class="flex items-center gap-1 select-none">
-    <svg lucideHexagon class="shrink-0"></svg>
+    <svg [lucideIcon]="Icons.channelIcon" class="size-4 shrink-0"></svg>
     <span class="truncate">{{ channel.name }}</span>
   </div>
 
   @if (channel.voiceMode !== 'NONE') {
     <svg [lucideIcon]="voiceIcon(channel)" [title]="voiceTitle(channel)"
-         class="col-start-2 text-neutral-800 py-1"></svg>
+         class="col-start-2 text-neutral-800 size-4"></svg>
   }
 
   @if (channel.chatMode !== 'NONE') {
     <svg [lucideIcon]="chatIcon(channel)" [title]="chatTitle(channel)"
-         class="col-start-3 text-neutral-800 py-1"></svg>
+         class="col-start-3 text-neutral-800 size-4"></svg>
   }
   <div class="col-start-4">
 
@@ -30,7 +30,7 @@
                     group-hover:pointer-events-auto
                     transition" title="Join Channel"
                 (click)="joinChannel(channel)">
-          <svg lucideLogIn></svg>
+          <svg [lucideIcon]="Icons.joinIcon" class="size-4"></svg>
         </button>
       } @else {
         <!-- when not allowed, don't show the button -->
@@ -38,7 +38,7 @@
       }
     } @else if (connection.me.channel === channel.id) {
       <button class="button-simpletext-onyx" title="Leave Channel" (click)="leaveChannel()">
-        <svg lucideLogOut></svg>
+        <svg [lucideIcon]="Icons.leaveIcon" class="size-4"></svg>
       </button>
     }
   </div>

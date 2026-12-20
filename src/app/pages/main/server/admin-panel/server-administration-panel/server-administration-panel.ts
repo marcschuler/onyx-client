@@ -11,15 +11,8 @@ import {
 import {WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
 import {asTypeMarkdown} from '../../../../../components/chat/message-content/message-content';
 import {CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList} from '@angular/cdk/drag-drop';
-import {
-  LucideChevronDown,
-  LucideChevronUp,
-  LucideGripVertical,
-  LucideImageOff,
-  LucideTextInitial,
-  LucideTrash,
-  LucideX
-} from '@lucide/angular';
+import {LucideDynamicIcon, LucideTextInitial} from '@lucide/angular';
+import {Icons} from '../../../../../icons';
 import {deleteInList, reorderListItem} from '../../../../../services/Util';
 import {PreviewImage} from '../../../../../components/ui/preview-image/preview-image';
 import {FileUploadService, UploadState, UploadType} from '../../../../../services/rest/file-upload-service';
@@ -33,15 +26,11 @@ import {SplitPanelDivider} from '../../../../../components/ui/split-panel/split-
     Spinner,
     FormsModule,
     CdkDragHandle,
-    LucideGripVertical,
-    LucideImageOff,
+    LucideDynamicIcon,
     LucideTextInitial,
     CdkDrag,
     CdkDropList,
     PreviewImage,
-    LucideTrash,
-    LucideChevronUp,
-    LucideChevronDown,
     EmojiPicker
   ],
   templateUrl: './server-administration-panel.html',
@@ -50,7 +39,7 @@ import {SplitPanelDivider} from '../../../../../components/ui/split-panel/split-
 class ServerAdministrationPanel implements OnChanges, OnInit {
   private toastService = inject(ToastService);
   private fileUploadService = inject(FileUploadService);
-
+  protected readonly Icons = Icons;
 
   @Input() connection!: WebSocketServerConnection;
 

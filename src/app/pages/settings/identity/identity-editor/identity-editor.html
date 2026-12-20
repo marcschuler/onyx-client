@@ -21,8 +21,8 @@
 
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1">
       <span class="detail" [title]="identity.id">
-        <svg lucideKeyRound></svg>
-        <span class="font-mono">{{ identity.id | slice: 0:12 }}</span>
+        <svg [lucideIcon]="Icons.keyIcon"></svg>
+        <span class="font-mono">{{ cryptoService.keyIdPreview(identity.id) }}</span>
       </span>
       <span class="detail">
         <svg lucideCalendar></svg>
@@ -41,7 +41,7 @@
             [disabled]="!deletable" (click)="delete.emit(identity)"
             [title]="deletable ? 'Delete identity' : 'You need at least one identity'"
             aria-label="Delete identity">
-      <svg lucideTrash2 class="w-4 h-4"></svg>
+      <svg [lucideIcon]="Icons.deleteIcon" class="size-4"></svg>
     </button>
   </div>
 </div>

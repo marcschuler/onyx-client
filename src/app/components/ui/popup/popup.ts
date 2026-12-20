@@ -6,18 +6,22 @@ import {
   Output, ViewChild, ViewContainerRef,
 } from '@angular/core';
 import {POPUP_CONTEXT} from '../../../services/ui/context-menu-service';
-import {LucideX} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {NgClass} from '@angular/common';
+import {Icons} from '../../../icons';
 
 @Component({
   selector: 'app-popup',
   imports: [
-    LucideX
+    LucideDynamicIcon,
+    NgClass
   ],
   templateUrl: './popup.html',
   styleUrl: './popup.css'
 })
 export class Popup {
   protected popupContext = inject(POPUP_CONTEXT);
+  protected readonly Icons = Icons;
 
   @Output() close = new EventEmitter<void>();
 

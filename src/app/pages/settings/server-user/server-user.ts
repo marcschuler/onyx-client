@@ -1,6 +1,7 @@
 import {Component, Input, inject} from '@angular/core';
 import {FormsModule} from "@angular/forms";
-import {LucideImageOff, LucideX} from "@lucide/angular";
+import {LucideDynamicIcon} from "@lucide/angular";
+import {Icons} from '../../../icons';
 import {WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
 import {ToastService, ToastType} from '../../../services/ui/toast-service';
 import {WebSocketService} from '../../../services/websocket/web-socket-service';
@@ -12,8 +13,7 @@ import {FileUploadService, UploadState, UploadType} from '../../../services/rest
   selector: 'app-server-user',
   imports: [
     FormsModule,
-    LucideImageOff,
-    LucideX,
+    LucideDynamicIcon,
     PreviewImage
   ],
   templateUrl: './server-user.html',
@@ -22,7 +22,7 @@ import {FileUploadService, UploadState, UploadType} from '../../../services/rest
 export class ServerUser {
   private toastService = inject(ToastService);
   protected fileUploadService = inject(FileUploadService);
-
+  protected readonly Icons = Icons;
 
   @Input() connection!: WebSocketServerConnection;
 

@@ -10,7 +10,7 @@
 }
 
 .tri-state-item > svg {
-  @apply w-3.5 h-3.5;
+  @apply size-3.5;
 }
 
 .tri-state-allow[aria-pressed="true"] {

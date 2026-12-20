@@ -2,24 +2,23 @@ import { Component, Input, OnChanges, OnInit, inject } from '@angular/core';
 import {Section, WebSocketServerConnection} from '../../../../../services/websocket/WebSocketServerConnection';
 import {ToastService, ToastType} from '../../../../../services/ui/toast-service';
 import {CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList} from '@angular/cdk/drag-drop';
-import {LucideGripVertical, LucideHexagon, LucideUngroup} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {Icons} from '../../../../../icons';
 
 @Component({
   selector: 'app-channel-administration-panel',
   imports: [
     CdkDropList,
     CdkDrag,
-    LucideGripVertical,
     CdkDragHandle,
-    LucideHexagon,
-    LucideUngroup,
+    LucideDynamicIcon,
   ],
   templateUrl: './channel-administration-panel.html',
   styleUrl: './channel-administration-panel.css'
 })
 export class ChannelAdministrationPanel implements OnInit, OnChanges {
   private toastService = inject(ToastService);
-
+  protected readonly Icons = Icons;
 
   @Input() connection!: WebSocketServerConnection;
 

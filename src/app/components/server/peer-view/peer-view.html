@@ -1,5 +1,5 @@
 <div #container class="group border-2 relative items-center border-neutral-800 hover:border-neutral-200
-bg-neutral-800 rounded w-full h-full" [class.border-onyx-400]="client && client.peerConnection.streams.talking"
+bg-neutral-800 rounded-xl w-full h-full" [class.border-onyx-400]="client && client.peerConnection.streams.talking"
      [class.border-sky-400]="client && client.peerConnection.streams.talking"
      (contextmenu)="openClientContextMenu($event)">
 
@@ -33,9 +33,9 @@ bg-neutral-800 rounded w-full h-full" [class.border-onyx-400]="client && client.
         @if (client && hasAudio()) {
           <button type="button" (click)="toggleMute()" [attr.aria-label]="muted || volume === 0 ? 'Unmute' : 'Mute'">
             @if (muted || volume === 0) {
-              <svg lucideVolumeX class="w-5 h-5"></svg>
+              <svg lucideVolumeX class="size-5"></svg>
             } @else {
-              <svg lucideVolume2 class="w-5 h-5"></svg>
+              <svg lucideVolume2 class="size-5"></svg>
             }
           </button>
           <input type="range" min="0" max="1" step="0.01" aria-label="Volume"
@@ -47,9 +47,9 @@ bg-neutral-800 rounded w-full h-full" [class.border-onyx-400]="client && client.
           <button type="button" class="ml-auto" (click)="toggleFullscreen(container)"
                   [attr.aria-label]="fullscreen ? 'Exit fullscreen' : 'Fullscreen'">
             @if (fullscreen) {
-              <svg lucideMinimize class="w-5 h-5"></svg>
+              <svg lucideMinimize class="size-5"></svg>
             } @else {
-              <svg lucideMaximize class="w-5 h-5"></svg>
+              <svg lucideMaximize class="size-5"></svg>
             }
           </button>
         }
@@ -70,36 +70,36 @@ bg-neutral-800 rounded w-full h-full" [class.border-onyx-400]="client && client.
         @if (client) {
           @switch (client.peerConnection.state) {
             @case (PeerConnectionState.WaitingForOffer) {
-              <svg lucideLoader class="inline"></svg>
+              <app-spinner class="[--spinner-size:1rem] align-middle"></app-spinner>
               Waiting for connection (1/4)
             }
             @case (PeerConnectionState.Offered) {
-              <svg lucideLoader class="inline"></svg>
+              <app-spinner class="[--spinner-size:1rem] align-middle"></app-spinner>
               Waiting for answer (2/4)
             }
             @case (PeerConnectionState.Answered) {
-              <svg lucideLoader class="inline"></svg>
+              <app-spinner class="[--spinner-size:1rem] align-middle"></app-spinner>
               Waiting for {{ client.details.username }} (3/4)
             }
             @case (PeerConnectionState.Connected) {
-              <!--<svg lucideSignal class="inline"></svg>-->
+              <!--<svg lucideSignal class="inline size-4"></svg>-->
             }
             @case (PeerConnectionState.Closed) {
-              <svg lucidePowerOff class="inline"></svg>
+              <svg lucidePowerOff class="inline size-4"></svg>
               Offline
             }
             @case (PeerConnectionState.Error) {
-              <svg lucideCircleX class="inline"></svg>
+              <svg lucideCircleX class="inline size-4"></svg>
               Error
             }
           }
           <!--
           @switch (client.peerConnection.securityState) {
             @case (SecurityState.UNTESTED) {
-              <svg lucideShieldOff class="inline" appTooltip="Not verified"></svg>
+              <span title="Not verified"><svg lucideShieldOff class="inline size-4"></svg></span>
             }
             @case (SecurityState.INVALID) {
-              <svg lucideShieldAlert class="inline" appTooltip="Cryptography error. Do not trust Client."></svg>
+              <span title="Cryptography error. Do not trust Client."><svg lucideShieldAlert class="inline size-4"></svg></span>
             }
             @case (SecurityState.SECURE) {
             }

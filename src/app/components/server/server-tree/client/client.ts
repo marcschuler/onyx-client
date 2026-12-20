@@ -3,20 +3,24 @@ import {Client as C, WebSocketServerConnection} from '../../../../services/webso
 import {StorageService} from '../../../../services/storage.service';
 import {ContextMenuService} from '../../../../services/ui/context-menu-service';
 import {ProfileImage} from '../../../client/profile-image/profile-image';
-import {LucideGamepadDirectional} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {CryptoService} from '../../../../services/crypto-service';
+import {Icons} from '../../../../icons';
 
 @Component({
-  selector: 'app-user-entry',
+  selector: 'app-client',
   imports: [
     ProfileImage,
-    LucideGamepadDirectional
+    LucideDynamicIcon
   ],
   templateUrl: './client.html',
   styleUrl: './client.css',
 })
 export class Client {
   protected interfaceService = inject(StorageService);
-
+  protected cryptoService = inject(CryptoService);
+  protected friendList = inject(StorageService).friends;
+  protected readonly Icons = Icons;
 
   @Input() client!: C;
   @Input() connection!:WebSocketServerConnection;
@@ -24,4 +28,7 @@ export class Client {
   constructor(protected contextMenuService: ContextMenuService,) {
   }
 
+  protected clientTitle(client: C) {
+    return "🔑 " + this.cryptoService.keyIdPreview(client.id);
+  }
 }

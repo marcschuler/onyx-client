@@ -21,14 +21,14 @@
       <div class="w-full mt-3 space-y-1 text-sm text-neutral-400">
         @if (!client) {
           <p class="flex items-center gap-2 min-h-7">
-            <svg lucideCircle class="w-4 h-4 shrink-0"></svg>
+            <svg lucideCircle class="size-4 shrink-0"></svg>
             Offline
           </p>
         }
         @let channel = clientChannel;
         @if (channel) {
           <div class="flex items-center gap-2 min-h-7">
-            <svg lucideHexagon class="w-4 h-4 shrink-0"></svg>
+            <svg [lucideIcon]="Icons.channelIcon" class="size-4 shrink-0"></svg>
             <span class="truncate">{{ channel.name }}</span>
             @if (isSelf) {
               <!-- nothing to join -->
@@ -38,15 +38,15 @@
               <button type="button"
                       class="ml-auto w-auto! shrink-0 flex items-center gap-1 px-2! py-0.5! text-xs button-main"
                       (click)="joinChannel(channel)">
-                <svg lucideLogIn class="w-3.5 h-3.5"></svg>
+                <svg [lucideIcon]="Icons.joinIcon" class="size-3.5"></svg>
                 Join
               </button>
             }
           </div>
         }
         <button type="button" class="w-full! flex items-center gap-2 p-0! bg-transparent! hover:text-neutral-200">
-          <svg lucideKeyRound class="w-4 h-4 shrink-0"></svg>
-          <span class="font-mono truncate">{{ user.id | slice: 0:12 }}</span>
+          <svg [lucideIcon]="Icons.keyIcon" class="size-4 shrink-0"></svg>
+          <span class="font-mono truncate">{{ cryptoService.keyIdPreview(user.id) }}</span>
         </button>
       </div>
     </div>
@@ -55,13 +55,19 @@
 
   @if (!isSelf) {
     <div class="border-t border-neutral-700 my-1"></div>
-    <app-context-menu-button danger [icon]="LucideCircleSlash2" [disabled]="!client?.channel"
+    @if (isFriend) {
+      <app-context-menu-button [icon]="LucideUserMinus" (click)="removeFriend()">Remove as Friend</app-context-menu-button>
+    } @else {
+      <app-context-menu-button [icon]="LucideUserPlus" (click)="addFriend()">Add as Friend</app-context-menu-button>
+    }
+    <div class="border-t border-neutral-700 my-1"></div>
+    <app-context-menu-button danger [icon]="Icons.kickIcon" [disabled]="!client?.channel"
                              (click)="kickClientFromChannel()">Kick from channel
     </app-context-menu-button>
-    <app-context-menu-button danger [icon]="LucideCircleSlash2" [disabled]="!client"
+    <app-context-menu-button danger [icon]="Icons.kickIcon" [disabled]="!client"
                              (click)="kickClientFromServer()">Kick from server
     </app-context-menu-button>
-    <app-context-menu-button danger [icon]="LucideUserX" (click)="openBanDialog()">Ban</app-context-menu-button>
+    <app-context-menu-button danger [icon]="Icons.banIcon" (click)="openBanDialog()">Ban</app-context-menu-button>
   }
   @if (groups) {
     <div class="border-t border-neutral-700 my-1"></div>

@@ -6,8 +6,7 @@ import {IdenticonPipe} from '../../../../pipes/identicon-pipe';
 import {MarkdownPipe} from '../../../../pipes/markdown-pipe';
 import {UserDatePipe} from '../../../../pipes/user-date-pipe';
 import {StorageService} from '../../../../services/storage.service';
-import {Tooltip} from '../../../../directives/tooltip';
-import {LucideGhost, LucideMessageSquareReply} from '@lucide/angular';
+import {LucideDynamicIcon, LucideGhost, LucideMessageSquareReply} from '@lucide/angular';
 import {StorageFileURLPipe} from '../../../../pipes/avatar-pipe';
 import {asTypeFile, asTypeMarkdown, asTypeText, MessageContent} from '../../../chat/message-content/message-content';
 import {ContextMenuService} from '../../../../services/ui/context-menu-service';
@@ -15,20 +14,21 @@ import {MessageContextMenu} from '../../../chat/message-context-menu/message-con
 import {ProfileImage} from '../../../client/profile-image/profile-image';
 import {ReactionGroup, ReactionGroupingPipe} from '../../../../pipes/reaction-grouping-pipe';
 import {ToggleButton} from '../../../ui/toggle-button/toggle-button';
+import {Icons} from '../../../../icons';
 
 @Component({
   selector: 'app-message',
   imports: [
     MarkdownPipe,
     UserDatePipe,
-    Tooltip,
-    LucideGhost,
+    LucideDynamicIcon,
     LucideMessageSquareReply,
     StorageFileURLPipe,
     MessageContent,
     ProfileImage,
     ReactionGroupingPipe,
     ToggleButton,
+    LucideGhost,
   ],
   templateUrl: './message.html',
   styleUrl: './message.css',
@@ -38,13 +38,14 @@ export class Message {
   protected contextMenuService = inject(ContextMenuService);
 
   @Input() message!: MessageDTO;
-  @Input() lastMessage: MessageDTO | undefined;
+  @Input() previousMessage: MessageDTO | undefined;
 
   @Input() replyLayer: number = 0;
 
   @Input() connection!: WebSocketServerConnection;
   @Output() onReply: EventEmitter<MessageDTO> = new EventEmitter<MessageDTO>();
 
+  protected readonly Icons = Icons;
   protected readonly asTypeMarkdown = asTypeMarkdown;
   protected readonly asTypeFile = asTypeFile;
 
@@ -83,6 +84,15 @@ export class Message {
 
     request.subscribe(() => {
     });
+  }
+
+  protected hideUserDetails(previousMessage: MessageDTO | undefined, message: MessageDTO): boolean {
+    if (!previousMessage)
+      return false;
+    if (previousMessage.user.id !== message.user.id)
+      return false;
+    const diff = new Date(message.timestamp).getTime() - new Date(previousMessage.timestamp).getTime();
+    return diff < 60 * 60 * 1000;
   }
 }
 

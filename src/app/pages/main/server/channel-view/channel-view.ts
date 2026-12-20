@@ -26,7 +26,8 @@ import {ChannelDTO} from '../../../../../api/onyx-server/model/channelDTO';
 import {NgStyle} from '@angular/common';
 import {TrackType} from '../../../../services/peer/MediaTracker';
 import {MediaService} from '../../../../services/peer/media-service';
-import {LucideHexagon} from '@lucide/angular';
+import {LucideDynamicIcon} from '@lucide/angular';
+import {Icons} from '../../../../icons';
 import {ChannelChangeEvent, TrackMetadataMessage} from '../../../../../api/onyx-server';
 import {bestGridLayout, MIN_TILE_WIDTH} from '../../../../services/Util';
 import {ConnectedClient} from '../../../../services/peer/PeerConnection';
@@ -48,7 +49,7 @@ interface Tile {
     FormsModule,
     ChatView,
     NgStyle,
-    LucideHexagon,
+    LucideDynamicIcon,
   ],
   templateUrl: './channel-view.html',
   styleUrl: './channel-view.css'
@@ -58,7 +59,7 @@ export class ChannelView implements AfterViewInit, OnChanges, OnDestroy {
   protected peerConnectionService = inject(PeerConnectionService);
   protected mediaService = inject(MediaService);
   protected interfaceService = inject(StorageService);
-
+  protected readonly Icons = Icons;
 
   @Input() connection!: WebSocketServerConnection;
   @Input() channelId!: ServerObjectId;
