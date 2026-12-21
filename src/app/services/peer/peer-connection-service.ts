@@ -6,6 +6,8 @@ import {ToastService, ToastType} from '../ui/toast-service';
 import {
   PeerAnswer,
   PeerAnswerForward,
+  PeerCandidate,
+  PeerCandidateForward,
   PeerOffer,
   PeerOfferForward,
   TrackMetadataMessage
@@ -37,6 +39,7 @@ export class PeerConnectionService {
       this.webSocketService = this.injector.get(WebSocketService);
       this.webSocketService.addHandler(PeerOfferForward.TypeEnum.PeerOfferForward, (e, c) => this.onPeerOfferForward(e as PeerOfferForward, c))
       this.webSocketService.addHandler(PeerAnswerForward.TypeEnum.PeerAnswerForward, (e, c) => this.onPeerAnswerForward(e as PeerAnswerForward, c))
+      this.webSocketService.addHandler(PeerCandidateForward.TypeEnum.PeerCandidateForward, (e) => this.onPeerCandidateForward(e as PeerCandidateForward))
     }, 50);
 
     setInterval(() => {
@@ -113,6 +116,7 @@ export class PeerConnectionService {
       dataStream: {
         messageQueue: []
       },
+      trackLabels: new Map(),
       makingOffer: false,
       answering: false,
       negotiationPending: false
@@ -130,15 +134,22 @@ export class PeerConnectionService {
       console.log("peer: connection needs renegotiating");
       this.negotiate(connectedClient);
     }
+    // trickle ice: offers and answers are sent without waiting, every candidate follows as soon as it is found
     pc.onicecandidate = (event) => {
       if (event.candidate) {
         console.log("peer: ice: sending ice data");
+        this.webSocketService.send(this.webSocketService.connection!, {
+          clientTo: client.id,
+          type: PeerCandidate.TypeEnum.PeerCandidate,
+          candidate: event.candidate.toJSON(),
+        } as PeerCandidate);
       }
     };
-    pc.oniceconnectionstatechange = (event) => {
-      console.log("peer: ice: connection state has changed to " + pc.iceConnectionState)
-      if (pc.iceConnectionState === 'failed') {
-        console.log("peer: ice: state is 'failed', restarting ice")
+    // iceConnectionState can stay 'disconnected' forever, only connectionState reliably reaches 'failed'
+    pc.onconnectionstatechange = () => {
+      console.log("peer: connection state has changed to " + pc.connectionState)
+      if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
+        console.log("peer: ice: restarting ice")
         pc.restartIce();
       }
     }
@@ -177,7 +188,7 @@ export class PeerConnectionService {
     pc.ontrack = event => {
       if (event.streams.length != 1) //can this ever happen?
         console.warn("peer: Expected 1 stream, got " + event.streams.length + ". using the first one")
-      this.onPeerTrackAdded(connectedClient, event.track);
+      this.onPeerTrackAdded(connectedClient, event.track, event.transceiver);
     }
     // no explicit negotiation here: as the nice peer the data channel triggers onnegotiationneeded,
     // otherwise we wait for the offer of the other peer
@@ -211,9 +222,10 @@ export class PeerConnectionService {
     this.notificationService.notify(NOTIFICATION_USER_LEFT_CHANNEL);
   }
 
-  private onPeerTrackAdded(client: ConnectedClient, track: MediaStreamTrack) {
+  private onPeerTrackAdded(client: ConnectedClient, track: MediaStreamTrack, transceiver: RTCRtpTransceiver) {
     console.log("peer: track: received a new unknown track: " + track.id + " - " + track.kind + " - " + track.label);
     client.peerConnection.streams.unknownStreams.addTrack(track)
+    this.applyTrackLabel(client.peerConnection, transceiver);
     track.onended = () => {
       console.log("peer: track: track has ended")
       this.onPeerTrackRemoved(client, track);
@@ -224,7 +236,7 @@ export class PeerConnectionService {
     }
     track.onunmute = () => {
       console.log("peer: track: track has been unmuted")
-      this.onPeerTrackAdded(client, track);//TODO test - feels like it's working
+      this.onPeerTrackAdded(client, track, transceiver);
     }
 
   }
@@ -314,7 +326,13 @@ export class PeerConnectionService {
       if (sender.length !== 1) {
         console.warn("peer: update: found " + sender.length + " sender matching track, using first", peer.connection.getSenders())
       }
-      peer.connection.removeTrack(sender[0]); // triggers onnegotiationneeded
+      // both trigger onnegotiationneeded. A stopped transceiver frees its place in the SDP for the next track,
+      // otherwise the SDP grows every time a track is switched off and on
+      const transceiver = peer.connection.getTransceivers().find(t => t.sender === sender[0])!;
+      if (transceiver.currentDirection === 'sendrecv') // the peer sends on it too, stopping would end their track
+        peer.connection.removeTrack(sender[0]);
+      else
+        transceiver.stop();
     });
   }
 
@@ -363,7 +381,6 @@ export class PeerConnectionService {
           if (stat.type === 'inbound-rtp' && stat.kind === 'audio') {
             const level = (stat as unknown as RTCInboundRtpStreamStats).audioLevel;
             peer.streams.talking = level !== undefined && level >= AUDIO_SPEAKING_LEVEL;
-            console.log("peer: audio: level for peer " + client.details.username + " is " + level);
           }
         })
 
@@ -378,14 +395,12 @@ export class PeerConnectionService {
   /**
    * Sends an offer to the peer. Only called from onnegotiationneeded, so the browser decides
    * when negotiation is needed (new data channel, added/removed track, restartIce()).
-   * Waits for ICE gathering, so the sent description contains our ICE candidates (no trickle ICE).
    * @param client the client to negotiate with
    */
   private async negotiate(client: ConnectedClient) {
     const peer = client.peerConnection;
     const pc = peer.connection;
-    // while answering, the signaling state is already 'stable' but the answer is not sent yet (ice gathering).
-    // Starting an offer then would replace the local description before the answer goes out.
+    // while answering, the signaling state can already be 'stable' although the answer is not sent yet
     if (peer.makingOffer || peer.answering || pc.signalingState !== 'stable') {
       console.log("peer: negotiate: negotiation already in progress (" + pc.signalingState
         + (peer.answering ? ", answering" : "") + "), postponing");
@@ -396,19 +411,11 @@ export class PeerConnectionService {
       peer.makingOffer = true;
       peer.negotiationPending = false; // this offer covers all changes made so far
       await pc.setLocalDescription(); // implicit createOffer()
-      await waitForIceGathering(pc);
-      // a remote offer may have caused a rollback while we were gathering
-      // (cast: TS narrowed signalingState to 'stable' above and doesn't know it changes across awaits)
-      const signalingState = pc.signalingState as RTCSignalingState;
-      if (signalingState !== 'have-local-offer' || pc.localDescription?.type !== 'offer') {
-        console.log("peer: negotiate: offer superseded during ice gathering, not sending");
-        return;
-      }
       console.log("peer: negotiate: offer sending");
       this.webSocketService.send(this.webSocketService.connection!, {
         clientTo: client.id,
         type: PeerOffer.TypeEnum.PeerOffer,
-        offer: pc.localDescription.toJSON(),
+        offer: pc.localDescription!.toJSON(),
       } as PeerOffer);
       peer.state = PeerConnectionState.Offered;
     } catch (e) {
@@ -444,15 +451,9 @@ export class PeerConnectionService {
       peer.state = PeerConnectionState.Answered;
       await pc.setRemoteDescription(e.offer as RTCSessionDescriptionInit); // rolls back our own offer if needed
       await pc.setLocalDescription(); // implicit createAnswer()
-      await waitForIceGathering(pc);
-      const answer = pc.localDescription;
-      if (answer?.type !== 'answer') {
-        console.error("peer: negotiate: local description is no answer (" + answer?.type + "), not sending");
-        return;
-      }
       console.log("peer: negotiate: offer received -> answer sending");
       this.webSocketService.send(c, {
-        answer: answer.toJSON(),
+        answer: pc.localDescription!.toJSON(),
         type: PeerAnswer.TypeEnum.PeerAnswer,
         clientTo: client.id
       } as PeerAnswer)
@@ -513,6 +514,12 @@ export class PeerConnectionService {
     this.runPendingNegotiation(client);
   }
 
+  private onPeerCandidateForward(e: PeerCandidateForward) {
+    const client = this.connectedClients.find(c => c.id == e.clientFrom);
+    client?.peerConnection.connection.addIceCandidate(e.candidate as RTCIceCandidateInit)
+      .catch(err => console.log("peer: ice: ignoring candidate", err)); // e.g. it belongs to an offer we ignored
+  }
+
   /*
    * DATA
    */
@@ -561,57 +568,31 @@ export class PeerConnectionService {
   }
 
   private onTrackMetadataMessage(peer: PeerConnection, message: TrackMetadataMessage) {
-    const mid = message.mid;
-    const transceiver = peer.connection.getTransceivers().find(t => t.mid == mid);
-    const track = transceiver?.receiver?.track;
-
-    if (!track) {
-      console.warn("peer: data: received invalid mid",
-        message, transceiver, track,
-        peer.streams.screen?.getTracks(), peer.streams.cameraMic?.getTracks(), peer.streams.unknownStreams.getTracks());
-      return;
-    }
-    console.log("peer: data: changing track from unknown to " + message.label, peer.streams.unknownStreams.getTracks());
-    if (peer.streams.unknownStreams.getTrackById(track.id)) {
-      this.mediaService.addTrackForPeerStream(peer.streams, track, message.label);
-      const t = peer.streams.unknownStreams.getTrackById(track.id);
-      peer.streams.unknownStreams.removeTrack(t!);
-    } else {
-      if (peer.streams.screen?.getTrackById(track.id) == null && peer.streams.cameraMic?.getTrackById(track.id) == null) {
-        console.warn("peer: data: not moving track because it is not unknown (or not known?)",
-          track, peer.streams.screen?.getTracks(), peer.streams.cameraMic?.getTracks(), peer.streams.unknownStreams.getTracks())
-      }
-    }
+    console.log("peer: data: mid " + message.mid + " is " + message.label);
+    peer.trackLabels.set(message.mid, message.label);
+    const transceiver = peer.connection.getTransceivers().find(t => t.mid == message.mid);
+    if (transceiver)
+      this.applyTrackLabel(peer, transceiver);
     if (peer.streams.unknownStreams.getTracks().length > 0) {
       console.log("peer:data: there are still unknown tracks for this peer", peer.streams.unknownStreams.getTracks())
     }
   }
+
+  /**
+   * Moves a track from the unknown streams to the stream it belongs to.
+   * The label (data channel) and the track (server) can arrive in any order, so this is called for both.
+   */
+  private applyTrackLabel(peer: PeerConnection, transceiver: RTCRtpTransceiver) {
+    const label = peer.trackLabels.get(transceiver.mid!);
+    const track = transceiver.receiver.track;
+    if (!label || !peer.streams.unknownStreams.getTrackById(track.id))
+      return;
+    const target = label === 'SCREEN' ? peer.streams.screen : peer.streams.cameraMic;
+    if (!target?.getTrackById(track.id))
+      this.mediaService.addTrackForPeerStream(peer.streams, track, label);
+    peer.streams.unknownStreams.removeTrack(track);
+  }
 }
 
 export const DATACHANNEL = "data-control";
-const ICE_GATHERING_TIMEOUT_MS = 3000;
-
-/**
- * Resolves when ICE gathering is complete, or after a timeout (slow/unreachable TURN servers).
- * Needed because we don't trickle ICE candidates: they have to be part of the sent description.
- */
-function waitForIceGathering(pc: RTCPeerConnection, timeoutMs = ICE_GATHERING_TIMEOUT_MS): Promise<void> {
-  if (pc.iceGatheringState === 'complete')
-    return Promise.resolve();
-  return new Promise(resolve => {
-    const done = () => {
-      clearTimeout(timer);
-      pc.removeEventListener('icegatheringstatechange', onChange);
-      resolve();
-    };
-    const onChange = () => {
-      if (pc.iceGatheringState === 'complete') done();
-    };
-    const timer = setTimeout(() => {
-      console.warn("peer: ice: gathering not complete after " + timeoutMs + "ms, sending candidates gathered so far");
-      done();
-    }, timeoutMs);
-    pc.addEventListener('icegatheringstatechange', onChange);
-  });
-}
 const AUDIO_SPEAKING_LEVEL = .025;

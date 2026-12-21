@@ -13,6 +13,7 @@ import {ServerDetails} from '../server-loader-service';
 import {CryptoService} from '../crypto-service';
 import {ToastService, ToastType} from '../ui/toast-service';
 import {PeerConnectionService} from '../peer/peer-connection-service';
+import {MediaService} from '../peer/media-service';
 import {
   AuthChallengeProof,
   AuthChallengeRequest,
@@ -47,6 +48,7 @@ export class WebSocketService {
   private toastService = inject(ToastService);
   private restService = inject(RestService);
   private peerConnectionService = inject(PeerConnectionService);
+  private mediaService = inject(MediaService);
   private storageService = inject(StorageService);
 
 
@@ -146,10 +148,7 @@ export class WebSocketService {
         connection.state = ConnectionState.CLOSED;
         const error = connectionError ?? "Server closed connection";
 
-        // only clear our state if this socket is still the active one (and not e.g. an old one closing late)
-        if (this.connection === connection)
-          this.connection = undefined;
-        this.peerConnectionService.updatePeerConnections();
+        this.clearConnection(connection);
 
         if (this.intentionallyClosed.has(webSocket)) {
           console.log("ws: connection closed by user");
@@ -179,8 +178,19 @@ export class WebSocketService {
     console.log("ws: closing connection")
     this.intentionallyClosed.add(connection.serverConnection);
     connection.serverConnection.close(); //TODO return a code or something?
-    if (this.connection === connection)
-      this.connection = undefined;
+    this.clearConnection(connection);
+  }
+
+  /**
+   * Leaves the call and stops everything we share.
+   * Does nothing if the connection is not the active one (e.g. a failed connect or an old one closing late)
+   */
+  private clearConnection(connection: WebSocketServerConnection) {
+    if (this.connection !== connection)
+      return;
+    this.connection = undefined;
+    this.peerConnectionService.updatePeerConnections();
+    this.mediaService.stopAll();
   }
 
   public send(connection: WebSocketServerConnection, event: MessageBody) {
@@ -356,11 +366,13 @@ export class WebSocketService {
     console.log("ws: onClientChannelLeave: Client " + client.details.username + " left the channel")
     connection.moveClient(client, undefined);
 
+    this.peerConnectionService.updatePeerConnections();
+
+    // switching channels only sends a join event, so our streams stay on then
     if (client == connection.me) {
       console.log("ws: onClientChannelLeave: Left our channel")
+      this.mediaService.stopAll();
     }
-
-    this.peerConnectionService.updatePeerConnections();
   }
 
   private onClientChange(event: ClientChangeEvent, connection: WebSocketServerConnection) {

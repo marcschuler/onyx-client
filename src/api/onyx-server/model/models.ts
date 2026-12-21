@@ -55,6 +55,8 @@ export * from './pageable';
 export * from './pageableObject';
 export * from './peerAnswer';
 export * from './peerAnswerForward';
+export * from './peerCandidate';
+export * from './peerCandidateForward';
 export * from './peerOffer';
 export * from './peerOfferForward';
 export * from './permissionOverwriteDTO';

@@ -75,6 +75,8 @@ model/pageable.ts
 model/pageableObject.ts
 model/peerAnswer.ts
 model/peerAnswerForward.ts
+model/peerCandidate.ts
+model/peerCandidateForward.ts
 model/peerOffer.ts
 model/peerOfferForward.ts
 model/permissionOverwriteDTO.ts

@@ -56,7 +56,7 @@ export class ServerEditor implements OnInit {
       buttons: [
         BUTTON_CANCEL,
         BUTTON_DELETE.asCallback(() => {
-          console.log("Deleting server", this.serverConnection);
+          console.log("Deleting server", this.serverConnection.id);
           this.serverLoaderService.connections.remove(this.serverConnection);
         })
       ],

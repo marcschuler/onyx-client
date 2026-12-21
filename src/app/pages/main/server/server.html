@@ -30,12 +30,16 @@
     </button>
   </span>
 
-  <main class="flex-1 min-w-0 overflow-hidden bg-neutral-900 rounded-xl my-2 mr-2">
-    @if (connection.selectedChannel) {
-      <app-channel-view class="block h-full" [connection]="connection" [channelId]="connection.selectedChannel"
-                        [titleOffsetLeft]="minimized"></app-channel-view>
-    } @else {
-      <app-server-overview [connection]="connection"></app-server-overview>
-    }
+  <main class="flex-1 min-w-0 flex flex-col overflow-hidden bg-neutral-900 rounded-xl my-2 mr-2">
+    <!-- not inside the channel view: the call has to go on when another page is shown -->
+    <app-talk-view class="block shrink-0" [connection]="connection"></app-talk-view>
+    <div class="flex-1 min-h-0">
+      @if (connection.selectedChannel) {
+        <app-channel-view class="block h-full" [connection]="connection" [channelId]="connection.selectedChannel"
+                          [titleOffsetLeft]="minimized"></app-channel-view>
+      } @else {
+        <app-server-overview class="block h-full" [connection]="connection"></app-server-overview>
+      }
+    </div>
   </main>
 </div>

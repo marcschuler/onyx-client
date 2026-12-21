@@ -1,0 +1,36 @@
+@let showTalkView = peerConnectionService.connectedClients.length > 0 || (mediaService.sharedStreams[TrackType.Microphone] !== undefined || mediaService.sharedStreams[TrackType.Camera] !== undefined || mediaService.sharedStreams[TrackType.Screen] !== undefined);
+@if (showTalkView) {
+  @let talk = talkTiles;
+  @let audioTiles = talk.audioTiles;
+  @let gridTiles = talk.gridTiles;
+  @let grid = layout(gridTiles.length);
+
+  <!-- Talk View -->
+  <div #talkView class="flex flex-col gap-2 p-1 shrink-0"
+       [ngStyle]="{ maxHeight: interfaceService.interface.state.channelSplitSize.peerView + 'vh',minHeight: interfaceService.interface.state.channelSplitSize.peerView + 'vh' }">
+    @if (audioTiles.length > 0) {
+      <div class="flex gap-2 shrink-0 overflow-x-auto justify-center-safe">
+        @for (tile of audioTiles; track tile.stream.id) {
+          <app-peer-view class="block shrink-0 w-[200px] h-[112px]"
+                         [stream]="tile.stream" [streamType]="tile.type" [client]="tile.client"
+                         [connection]="connection"></app-peer-view>
+        }
+      </div>
+    }
+    <div #peerGrid class="flex-1 min-h-0 flex flex-wrap justify-center gap-2"
+         [class.content-center]="!grid.scroll" [class.content-start]="grid.scroll"
+         [class.overflow-y-auto]="grid.scroll">
+      @for (tile of gridTiles; track tile.stream.id) {
+        <app-peer-view class="block"
+                       [style.width.px]="grid.tileWidth" [style.height.px]="grid.tileHeight"
+                       [stream]="tile.stream" [streamType]="tile.type" [client]="tile.client"
+                       [connection]="connection"></app-peer-view>
+      }
+    </div>
+  </div>
+
+  <div
+    class="h-1 min-w-full shrink-0 cursor-row-resize bg-neutral-700 hover:bg-neutral-600"
+    (mousedown)="startResizing($event)"
+  ></div>
+}

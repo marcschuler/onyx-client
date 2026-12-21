@@ -42,6 +42,8 @@ export const MessageTypes = {
     P2PMessage: 'P2PMessage',
     PeerAnswer: 'PeerAnswer',
     PeerAnswerForward: 'PeerAnswerForward',
+    PeerCandidate: 'PeerCandidate',
+    PeerCandidateForward: 'PeerCandidateForward',
     PeerOffer: 'PeerOffer',
     PeerOfferForward: 'PeerOfferForward',
     SectionChangeEvent: 'SectionChangeEvent',

@@ -182,6 +182,15 @@ export class MediaService {
     this.sharedStreams[type] = undefined;
   }
 
+  /**
+   * Stops everything we share, e.g. when leaving a channel or the server
+   */
+  public async stopAll() {
+    for (const type of Object.values(TrackType))
+      if (this.sharedStreams[type])
+        await this.stopTrack(type);
+  }
+
   private typeToLabel(type: TrackType) {
     return type == 'Screen' ? TrackMetadataMessage.LabelEnum.Screen : TrackMetadataMessage.LabelEnum.Cameramic;
   }

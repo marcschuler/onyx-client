@@ -49,7 +49,7 @@ export class Welcome {
       })
       return;
     }
-    console.log("password" + password)
+    console.log("joining server with password")
 
     this.selectedServer = server.detail;
     this.webSocketService.connect(server.detail, this.identity!, password)

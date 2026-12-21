@@ -1,6 +1,7 @@
 import { Component, HostListener, Input, inject } from '@angular/core';
 import {ServerTree} from '../../../components/server/server-tree/server-tree';
 import {UserPanel} from '../../../components/server/user-panel/user-panel';
+import {TalkView} from '../../../components/server/talk-view/talk-view';
 import {ChannelView} from './channel-view/channel-view';
 import {WebSocketService} from '../../../services/websocket/web-socket-service';
 import {LucidePanelLeftClose, LucidePanelLeftOpen} from '@lucide/angular';
@@ -17,6 +18,7 @@ import {ContextMenuService} from '../../../services/ui/context-menu-service';
   imports: [
     ServerTree,
     UserPanel,
+    TalkView,
     ChannelView,
     LucidePanelLeftClose,
     LucidePanelLeftOpen,

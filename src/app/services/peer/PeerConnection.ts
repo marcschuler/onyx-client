@@ -1,4 +1,5 @@
 import {Client} from '../websocket/WebSocketServerConnection';
+import {TrackMetadataMessage} from '../../../api/onyx-server';
 
 
 export interface PeerConnection {
@@ -9,6 +10,7 @@ export interface PeerConnection {
 
   streams: PeerStreams;
   dataStream: DataStream;
+  trackLabels: Map<string, TrackMetadataMessage.LabelEnum>; // what the peer sends on each transceiver (by mid)
 
   makingOffer: boolean; // true while we create and send an offer (used to detect offer collisions)
   answering: boolean; // true while we create and send an answer - no new offer may start meanwhile
