@@ -357,7 +357,7 @@ export class PeerConnectionService {
         return;
       if (stream.getAudioTracks().length == 0)
         return;
-      const track = stream.getTracks()[0];
+      const track = stream.getAudioTracks()[0];
       peer.connection.getStats(track).then(stats => {
         stats.forEach(stat => {
           if (stat.type === 'inbound-rtp' && stat.kind === 'audio') {

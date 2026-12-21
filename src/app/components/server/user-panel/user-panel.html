@@ -1,8 +1,13 @@
-<div class="flex items-center pt-2 gap-2 border-t border-t-neutral-600">
-  <app-profile-image [user]="connection.me.details" [connection]="connection" [size]="6"></app-profile-image>
-  <h4>
-    {{ connection.me.details.username }}
-  </h4>
+<!-- when there is not enough space, the buttons wrap to a second line below the username -->
+<div class="flex flex-wrap items-center p-2 gap-2 border-t border-t-neutral-600 w-fit max-w-full">
+  <div class="flex items-center gap-2 min-w-0">
+    <app-profile-image [user]="connection.me.details" [connection]="connection" [size]="6"></app-profile-image>
+    <h4 class="truncate">
+      {{ connection.me.details.username }}
+    </h4>
+  </div>
+  <!-- mx-auto centers the buttons when they are on their own line; on one line there is no free space, so it has no effect -->
+  <div class="flex items-center gap-2 mx-auto">
   <button class="p-2" title="audio sharing" (click)="mediaService.changeTrack(TrackType.Microphone)" [ngClass]="[
     mediaService.sharedStreams[TrackType.Microphone] ? 'text-emerald-600' : 'bg-red-600'
   ]">
@@ -24,4 +29,5 @@
   <button class="button-dark p-2" (click)="contextMenuService.openSettingsMenu(connection)">
     <svg lucideSettings class="size-4"></svg>
   </button>
+  </div>
 </div>

@@ -35,7 +35,7 @@ export class Server {
   @Input() connection!: WebSocketServerConnection;
 
   private resizing = false;
-  private minWidth = 150;
+  private minWidth = 160;
   private maxWidth = 500;
   protected minimized = false;
 

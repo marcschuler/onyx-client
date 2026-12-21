@@ -439,6 +439,7 @@ export class WebSocketService {
       return;
     }
     console.log("Client " + event.userId + " has left the server");
+    this.peerConnectionService.updatePeerConnections();
   }
 
   private onErrorNoPermission(event: NoPermissionMessage) {
