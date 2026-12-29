@@ -12,10 +12,12 @@ import {
 import {NgClass} from '@angular/common';
 import {WebSocketService} from '../../../services/websocket/web-socket-service';
 import {ConnectionState, WebSocketServerConnection} from '../../../services/websocket/WebSocketServerConnection';
-import {TrackType} from '../../../services/peer/MediaTracker';
+import {DeviceTrackType, TrackType} from '../../../services/peer/MediaTracker';
 import {ContextMenuService} from '../../../services/ui/context-menu-service';
 import {MediaService} from '../../../services/peer/media-service';
 import {ProfileImage} from '../../client/profile-image/profile-image';
+import {DeviceMenu} from '../device-menu/device-menu';
+import {Icons} from '../../../icons';
 
 @Component({
   selector: 'app-user-panel',
@@ -39,8 +41,16 @@ export class UserPanel {
   constructor(protected contextMenuService: ContextMenuService) {
   }
 
+  protected async openDeviceMenu(type: DeviceTrackType, event: MouseEvent) {
+    const kind = type === TrackType.Microphone ? 'audioinput' : 'videoinput';
+    // loaded before opening, so the menu is placed with its full height
+    const devices = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === kind);
+    this.contextMenuService.openContextMenu(DeviceMenu, event, {type, devices});
+  }
+
   protected readonly ConnectionState = ConnectionState;
   protected readonly TrackType = TrackType;
+  protected readonly Icons = Icons;
 
   protected readonly LucideMic = LucideMic;
   protected readonly LucideMicOff = LucideMicOff;

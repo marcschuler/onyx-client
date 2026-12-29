@@ -1,0 +1,9 @@
+<h2 class="text-xl font-semibold mb-4">Share a screen or window</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-2 max-w-3xl">
+  @for (source of sources; track source.id) {
+    <button class="flex-col items-center gap-2 p-2 min-w-0" [title]="source.name" (click)="select(source)">
+      <img class="w-full aspect-video object-contain" [src]="source.thumbnail" alt="">
+      <span class="w-full truncate">{{ source.name }}</span>
+    </button>
+  }
+</div>

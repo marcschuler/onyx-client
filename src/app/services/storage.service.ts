@@ -2,9 +2,10 @@ import {Injectable} from '@angular/core';
 import {IDBPDatabase, openDB} from 'idb';
 import type {ServerDetails} from './server-loader-service';
 import type {Identity} from './identity-service';
+import {DeviceTrackType, TrackType} from './peer/MediaTracker';
 
 const DB_NAME = 'onyx';
-const DB_VERSION = 2; // bump when adding a store
+const DB_VERSION = 3; // bump when adding a store
 
 interface PersistentStore {
   readonly name: string;
@@ -93,6 +94,11 @@ export class StorageService {
     steamId64: undefined
   });
 
+  readonly media = new Store<MediaSettings>('media', {
+    [TrackType.Microphone]: null,
+    [TrackType.Camera]: null
+  });
+
   readonly serverConnections = new ListStore<ServerDetails, 'id'>('serverConnections', 'id');
 
   readonly identities = new ListStore<Identity, 'id'>('identities', 'id');
@@ -100,7 +106,7 @@ export class StorageService {
   /** key ids of all friends, shared across servers */
   readonly friends = new Store<string[]>('friends', []);
 
-  private readonly stores: PersistentStore[] = [this.interface, this.gameIntegration, this.serverConnections, this.identities, this.friends];
+  private readonly stores: PersistentStore[] = [this.interface, this.gameIntegration, this.media, this.serverConnections, this.identities, this.friends];
 
   async init(): Promise<void> {
     const db = await openDB(DB_NAME, DB_VERSION, {
@@ -127,6 +133,9 @@ export interface InterfaceSettings {
 export interface ChatSettings{
   markdown: boolean
 }
+
+/** the selected device ids, null for the default device */
+export type MediaSettings = Record<DeviceTrackType, string | null>;
 
 export interface GameIntegrationSettings {
   steamId64: number | undefined;

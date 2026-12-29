@@ -181,6 +181,7 @@ export class PeerConnectionService {
           //in case of a stream delete a new stable channel
           this.sendTranceiverMid(peer);
           this.addAllExistingTracksToPeer(connectedClient);
+          this.removeStoppedTracks(peer);
           break;
       }
     }
@@ -334,6 +335,19 @@ export class PeerConnectionService {
       else
         transceiver.stop();
     });
+  }
+
+  /**
+   * Removes the tracks the peer has stopped sending.
+   * Needed when we send on the same transceiver: the track doesn't end then, and 'mute' doesn't always fire
+   */
+  private removeStoppedTracks(peer: PeerConnection) {
+    const {screen, cameraMic, unknownStreams} = peer.streams;
+    peer.connection.getTransceivers()
+      .filter(t => t.currentDirection === 'sendonly' || t.currentDirection === 'inactive')
+      .map(t => t.receiver.track)
+      .filter(track => [screen, cameraMic, unknownStreams].some(stream => stream?.getTrackById(track.id)))
+      .forEach(track => this.mediaService.removeTrackFromPeerStream(peer.streams, track));
   }
 
   private sendTranceiverMid(peer: PeerConnection) {

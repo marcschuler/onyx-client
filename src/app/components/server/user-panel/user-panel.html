@@ -8,24 +8,39 @@
   </div>
   <!-- mx-auto centers the buttons when they are on their own line; on one line there is no free space, so it has no effect -->
   <div class="flex items-center gap-2 mx-auto">
-  <button class="p-2" title="audio sharing" (click)="mediaService.changeTrack(TrackType.Microphone)" [ngClass]="[
-    mediaService.sharedStreams[TrackType.Microphone] ? 'text-emerald-600' : 'bg-red-600'
-  ]">
-    <svg [lucideIcon]="mediaService.sharedStreams[TrackType.Microphone]?LucideMic:LucideMicOff"
-         class="size-4"></svg>
-  </button>
-  <button class="p-2" title="camera sharing" (click)="mediaService.changeTrack(TrackType.Camera)" [ngClass]="[
-    mediaService.sharedStreams[TrackType.Camera] ? 'text-emerald-600' : 'bg-red-600'
-  ]">
-    <svg [lucideIcon]="mediaService.sharedStreams[TrackType.Camera]?LucideVideo:LucideVideoOff"
-         class="size-4"></svg>
-  </button>
-  <button class="p-2" title="screen sharing" (click)="mediaService.changeTrack(TrackType.Screen)"  [ngClass]="[
-    mediaService.sharedStreams[TrackType.Screen] ? 'text-emerald-600' : 'bg-red-600'
-  ]">
-    <svg [lucideIcon]="mediaService.sharedStreams[TrackType.Screen]?LucideScreenShare:LucideScreenShareOff"
-         class="size-4"></svg>
-  </button>
+  <div class="relative flex">
+    <button class="p-2" title="audio sharing" (click)="mediaService.changeTrack(TrackType.Microphone)" [ngClass]="[
+      mediaService.sharedStreams[TrackType.Microphone] ? 'text-emerald-600' : 'bg-red-600'
+    ]">
+      <svg [lucideIcon]="mediaService.sharedStreams[TrackType.Microphone]?LucideMic:LucideMicOff"
+           class="size-4"></svg>
+    </button>
+    <button class="absolute -top-1.5 -right-1.5 p-0.5 rounded-full" title="choose microphone" (click)="openDeviceMenu(TrackType.Microphone, $event)">
+      <svg [lucideIcon]="Icons.expandIcon" class="size-2.5"></svg>
+    </button>
+  </div>
+  <div class="relative flex">
+    <button class="p-2" title="camera sharing" (click)="mediaService.changeTrack(TrackType.Camera)" [ngClass]="[
+      mediaService.sharedStreams[TrackType.Camera] ? 'text-emerald-600' : 'bg-red-600'
+    ]">
+      <svg [lucideIcon]="mediaService.sharedStreams[TrackType.Camera]?LucideVideo:LucideVideoOff"
+           class="size-4"></svg>
+    </button>
+    <button class="absolute -top-1.5 -right-1.5 p-0.5 rounded-full" title="choose camera" (click)="openDeviceMenu(TrackType.Camera, $event)">
+      <svg [lucideIcon]="Icons.expandIcon" class="size-2.5"></svg>
+    </button>
+  </div>
+  <div class="relative flex">
+    <button class="p-2" title="screen sharing" (click)="mediaService.changeTrack(TrackType.Screen)"  [ngClass]="[
+      mediaService.sharedStreams[TrackType.Screen] ? 'text-emerald-600' : 'bg-red-600'
+    ]">
+      <svg [lucideIcon]="mediaService.sharedStreams[TrackType.Screen]?LucideScreenShare:LucideScreenShareOff"
+           class="size-4"></svg>
+    </button>
+    <button class="absolute -top-1.5 -right-1.5 p-0.5 rounded-full" title="choose screen or window" (click)="mediaService.selectScreen()">
+      <svg [lucideIcon]="Icons.expandIcon" class="size-2.5"></svg>
+    </button>
+  </div>
   <button class="button-dark p-2" (click)="contextMenuService.openSettingsMenu(connection)">
     <svg lucideSettings class="size-4"></svg>
   </button>

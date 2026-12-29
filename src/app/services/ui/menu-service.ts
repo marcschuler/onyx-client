@@ -110,11 +110,11 @@ export class MenuService {
   buildMenu(): void {
     // remove functions because they can't be cloned by electron
     const cloned = JSON.parse(JSON.stringify(this.menu));
-    window.electronAPI.setApplicationMenu(cloned);
+    window.electronAPI?.setApplicationMenu(cloned);
   }
 
   initOnClick(): void {
-    window.electronAPI.onMenuItemClick(id => {
+    window.electronAPI?.onMenuItemClick(id => {
       console.log("ui: menu-service: menu item " + id + " has been clicked");
       this.menu.forEach(m => {
         m.submenu?.forEach(m2 => {

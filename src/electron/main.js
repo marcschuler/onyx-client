@@ -3,6 +3,9 @@ const path = require('path');
 
 let mainWindow;
 
+// same check as in Chromium's screen capturer
+const isWayland = process.env.XDG_SESSION_TYPE === 'wayland' && !!process.env.WAYLAND_DISPLAY;
+
 // Only these schemes may be handed to the OS. Links come from untrusted chat content,
 // so e.g. file://, smb:// or custom protocol handlers must never be opened.
 const EXTERNAL_URL_PROTOCOLS = new Set(['http:', 'https:', 'mailto:']);
@@ -95,18 +98,32 @@ function createWindow() {
   // Electron rejects navigator.mediaDevices.getDisplayMedia() unless a handler is registered.
   // On Wayland, desktopCapturer.getSources() opens the xdg-desktop-portal picker (PipeWire)
   // and returns only the source the user picked. On X11/Windows/macOS it lists every source
-  // without a picker, so the first (primary) screen is used.
+  // without a picker, so the renderer shows one and tells us the choice before calling getDisplayMedia().
+  let selectedSourceId;
+
+  ipcMain.handle('get-screen-sources', async () => {
+    if (isWayland)
+      return undefined;
+    const sources = await desktopCapturer.getSources({
+      types: ['screen', 'window'],
+      thumbnailSize: {width: 320, height: 180}
+    });
+    return sources.map(s => ({id: s.id, name: s.name, thumbnail: s.thumbnail.toDataURL()}));
+  });
+
+  ipcMain.handle('select-screen-source', (_event, id) => {
+    selectedSourceId = id;
+  });
+
   session.defaultSession.setDisplayMediaRequestHandler(async (_request, callback) => {
     try {
-      const sources = await desktopCapturer.getSources({types: ['screen', 'window']});
-      if (sources.length === 0) {
-        callback({}); // picker cancelled -> NotAllowedError in the renderer
-        return;
-      }
-      callback({video: sources[0]});
+      const sources = await desktopCapturer.getSources({types: ['screen', 'window'], thumbnailSize: {width: 0, height: 0}});
+      const source = isWayland ? sources[0] : sources.find(s => s.id === selectedSourceId);
+      selectedSourceId = undefined;
+      callback(source ? {video: source} : null); // null: picker cancelled -> AbortError in the renderer
     } catch (e) {
       console.error("display media request failed", e);
-      callback({});
+      callback(null);
     }
   });
 

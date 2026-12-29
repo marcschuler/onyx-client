@@ -1,0 +1,15 @@
+<app-context-menu>
+  <p class="subtitle px-3">{{ type }}</p>
+  <app-context-menu-button [icon]="selected === null ? Icons.checkIcon : undefined" (click)="select(null)">
+    <span class="truncate" [class.pl-6]="selected !== null">Default</span>
+  </app-context-menu-button>
+  @for (device of selectable; track device.deviceId) {
+    <app-context-menu-button [icon]="selected === device.deviceId ? Icons.checkIcon : undefined"
+                             [title]="device.label" (click)="select(device.deviceId)">
+      <span class="truncate" [class.pl-6]="selected !== device.deviceId">{{ device.label }}</span>
+    </app-context-menu-button>
+  }
+  @if (hidden) {
+    <p class="text-hint text-xs px-3 py-1.5">Share once to see all devices</p>
+  }
+</app-context-menu>

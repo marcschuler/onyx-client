@@ -1,11 +1,14 @@
-import {inject, Injectable, Injector, signal} from '@angular/core';
+import {inject, Injectable, Injector} from '@angular/core';
 import {PeerConnection, PeerStreams} from './PeerConnection';
 import {ToastService, ToastType} from '../ui/toast-service';
 import {NotificationService} from '../notification.service';
 
-import {getMediaTracker, TrackType} from './MediaTracker';
+import {DeviceTrackType, getMediaTracker, TrackType} from './MediaTracker';
 import {PeerConnectionService} from './peer-connection-service';
 import {TrackMetadataMessage} from '../../../api/onyx-server';
+import {StorageService} from '../storage.service';
+import {ContextMenuService} from '../ui/context-menu-service';
+import {ScreenPicker} from '../../components/server/screen-picker/screen-picker';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +17,7 @@ export class MediaService {
 
   private toastService = inject(ToastService);
   private injector = inject(Injector);
+  private selectedDevices = inject(StorageService).media;
 
   /**
    * localStream and sharedStream are synced on it's content.
@@ -35,11 +39,8 @@ export class MediaService {
     [TrackType.Screen]: undefined
   };
 
-  /**
-   * deviceId of the audio input device chosen by the user.
-   * 'default' lets the browser pick the system default device.
-   */
-  userSelectedAudioDevice = signal<string>('default');
+  /** The latest attempt to open a device per type. Older or cancelled attempts are not shared once they finish */
+  private opening: Partial<Record<TrackType, symbol>> = {};
 
   /**
    * Switches the state of a track
@@ -73,9 +74,48 @@ export class MediaService {
       return;
     }
 
+    await this.share(type, type === TrackType.Screen ? null : this.selectedDevices.state[type]);
+  }
 
+  /**
+   * Saves the device and switches to it if the type is currently shared
+   * @param type the track type
+   * @param deviceId the device, null for the default device
+   */
+  public async selectDevice(type: DeviceTrackType, deviceId: string | null) {
+    this.selectedDevices.state[type] = deviceId;
+    await this.selectedDevices.save();
+    if (this.sharedStreams[type])
+      await this.share(type, deviceId);
+  }
+
+  /**
+   * Lets the user choose a screen or window and shares it instead of the current one
+   */
+  public async selectScreen() {
+    await this.share(TrackType.Screen, null);
+  }
+
+  /**
+   * Opens a device and shares it. What is already shared keeps running until the new device is open.
+   */
+  private async share(type: TrackType, deviceId: string | null) {
+    if (type === TrackType.Screen && this.opening[type])
+      return; // the user is already choosing a screen
+
+    const attempt = Symbol();
+    this.opening[type] = attempt;
     try {
-      const stream = await getMediaTracker().openTrack(type);
+      const stream = type === TrackType.Screen ? await this.openScreen() : await getMediaTracker().openTrack(type, deviceId);
+      if (!stream)
+        return;
+      if (this.opening[type] !== attempt) {
+        console.log("peer: track: " + type + " was stopped or changed while opening, not sharing it");
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      if (this.sharedStreams[type])
+        await this.stopTrack(type);
 
       this.sharedStreams[type] = stream;
       console.log("peer: activated track, adding to locals and " + this.getPeerConnectionService().connectedClients.length + " peers")
@@ -88,17 +128,65 @@ export class MediaService {
           // once every track of this stream is gone
           if (this.sharedStreams[type] === stream && stream.getTracks().every(t => t.readyState === 'ended')) {
             this.sharedStreams[type] = undefined;
+            if (type === TrackType.Microphone)
+              this.onMicrophoneLost();
           }
         };
       })
     } catch (e: any) {
+      // cancelled in the system picker: browsers report NotAllowedError, Electron AbortError
+      if (type === TrackType.Screen && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+        console.log("peer: track: screen selection was cancelled");
+        return;
+      }
       console.error("Could not open device", e);
       this.toastService.create({
         title: "Could not open device",
         message: ('message' in e) ? JSON.stringify(e.message) : "Unknown error",
         type: ToastType.Error,
       })
+    } finally {
+      if (this.opening[type] === attempt)
+        this.opening[type] = undefined;
     }
+  }
+
+  /**
+   * Browsers and Wayland show their own screen picker. Electron has none on Windows and X11, so we show ours.
+   * @returns undefined if the user cancelled our picker
+   */
+  private async openScreen(): Promise<MediaStream | undefined> {
+    const sources = await window.electronAPI?.getScreenSources();
+    if (sources) {
+      const source = await this.pickScreen(sources);
+      if (!source)
+        return undefined;
+      await window.electronAPI!.selectScreenSource(source.id);
+    }
+    return getMediaTracker().openTrack(TrackType.Screen, null);
+  }
+
+  private pickScreen(sources: ScreenSource[]): Promise<ScreenSource | undefined> {
+    return new Promise(resolve => {
+      const {menu} = this.injector.get(ContextMenuService).openPopup(ScreenPicker, {
+        sources: sources,
+        onSelect: resolve
+      }, {
+        closeButton: true,
+        fullHeight: false
+      });
+      menu.detachments().subscribe(() => resolve(undefined)); // closed without a selection
+    });
+  }
+
+  /** e.g. a headset was unplugged: stay audible with the default microphone */
+  private onMicrophoneLost() {
+    this.toastService.create({
+      title: 'Microphone disconnected',
+      message: 'Switching to the default microphone',
+      type: ToastType.Info,
+    });
+    this.share(TrackType.Microphone, null);
   }
 
   private onLocalTrackAdd(track: MediaStreamTrack, type: TrackType) {
@@ -166,6 +254,7 @@ export class MediaService {
    */
   public async stopTrack(type: TrackType) {
     console.log("peer: track: deactivating stream " + type)
+    this.opening[type] = undefined;
     const stream = this.sharedStreams[type];
     if (!stream) {
       console.warn("peer: track: user tried to stop the track " + type + " although it's already stopped / not yet started")
@@ -186,6 +275,7 @@ export class MediaService {
    * Stops everything we share, e.g. when leaving a channel or the server
    */
   public async stopAll() {
+    this.opening = {};
     for (const type of Object.values(TrackType))
       if (this.sharedStreams[type])
         await this.stopTrack(type);
