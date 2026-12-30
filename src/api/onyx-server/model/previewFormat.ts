@@ -12,7 +12,10 @@
 export const PreviewFormat = {
     J64: 'J64',
     J256: 'J256',
-    J1024: 'J1024'
+    J1024: 'J1024',
+    Jxl64: 'JXL64',
+    Jxl256: 'JXL256',
+    Jxl1024: 'JXL1024'
 } as const;
 export type PreviewFormat = typeof PreviewFormat[keyof typeof PreviewFormat];
 

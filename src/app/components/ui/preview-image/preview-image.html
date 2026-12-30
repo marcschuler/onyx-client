@@ -1,4 +1,14 @@
 <picture class="block w-full h-full">
+  <!-- the browser takes the first format it supports -->
+  <source
+    type="image/jxl"
+    [srcset]="
+      (file | storageFileURL: connection:basePath:'JXL64') + ' 64w, ' +
+      (file | storageFileURL: connection:basePath:'JXL256') + ' 256w, ' +
+      (file | storageFileURL: connection:basePath:'JXL1024') + ' 1024w'
+    "
+    [sizes]="sizes"
+  />
   <source
     type="image/jpeg"
     [srcset]="

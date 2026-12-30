@@ -1,5 +1,8 @@
-@if (webSocketService.connection) {
-  <app-server [connection]="webSocketService.connection"></app-server>
-} @else {
-  <app-welcome></app-welcome>
-}
+<div class="h-screen flex bg-neutral-950">
+  <!-- always shown, so the server list can collapse to the icons when we connect -->
+  <app-welcome class="block" [class.flex-1]="!webSocketService.connection"
+               [connection]="webSocketService.connection"></app-welcome>
+  @if (webSocketService.connection) {
+    <app-server class="block flex-1 min-w-0" [connection]="webSocketService.connection"></app-server>
+  }
+</div>

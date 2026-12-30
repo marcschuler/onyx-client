@@ -115,10 +115,10 @@ export class StorageControllerService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024', token?: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<string>;
-    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024', token?: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<string>>;
-    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024', token?: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<string>>;
-    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024', token?: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024' | 'JXL64' | 'JXL256' | 'JXL1024', token?: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<string>;
+    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024' | 'JXL64' | 'JXL256' | 'JXL1024', token?: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<string>>;
+    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024' | 'JXL64' | 'JXL256' | 'JXL1024', token?: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<string>>;
+    public filePreview(fileId: string, format: 'J64' | 'J256' | 'J1024' | 'JXL64' | 'JXL256' | 'JXL1024', token?: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (fileId === null || fileId === undefined) {
             throw new Error('Required parameter fileId was null or undefined when calling filePreview.');
         }
@@ -165,7 +165,7 @@ export class StorageControllerService extends BaseService {
             }
         }
 
-        let localVarPath = `/v0/storage/${this.configuration.encodeParam({name: "fileId", value: fileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/preview/${this.configuration.encodeParam({name: "format", value: format, in: "path", style: "simple", explode: false, dataType: "'J64' | 'J256' | 'J1024'", dataFormat: undefined})}`;
+        let localVarPath = `/v0/storage/${this.configuration.encodeParam({name: "fileId", value: fileId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/preview/${this.configuration.encodeParam({name: "format", value: format, in: "path", style: "simple", explode: false, dataType: "'J64' | 'J256' | 'J1024' | 'JXL64' | 'JXL256' | 'JXL1024'", dataFormat: undefined})}`;
         const { basePath, withCredentials } = this.configuration;
         return this.httpClient.request<string>('get', `${basePath}${localVarPath}`,
             {

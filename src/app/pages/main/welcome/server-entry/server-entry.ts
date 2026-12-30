@@ -1,4 +1,5 @@
 import {Component, EventEmitter, inject, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {NgClass} from '@angular/common';
 import {LucideDynamicIcon, LucideServerOff} from "@lucide/angular";
 import {Icons} from '../../../../icons';
 import {PreviewImage} from "../../../../components/ui/preview-image/preview-image";
@@ -12,6 +13,7 @@ import {ServerDTO} from '../../../../../api/onyx-server';
   imports: [
     LucideDynamicIcon,
     LucideServerOff,
+    NgClass,
     PreviewImage,
     Spinner
   ],
@@ -24,7 +26,12 @@ export class ServerEntry implements OnInit, OnDestroy {
   private restService = inject(RestService);
 
   @Input() server!: ServerDetails;
+  /** we are connected to this server */
+  @Input() connected = false;
+  /** the server we are connecting to right now */
   @Input() selectedServer: ServerDetails | undefined;
+  /** false: only the icon is visible */
+  @Input() full: boolean = true;
   @Output() onSelection = new EventEmitter<ServerJoinDetails>();
 
   state: ServerInfoState = ServerInfoState.CONNECTING;

@@ -258,6 +258,8 @@ export class WebSocketService {
   private async onAuthSuccessEvent(event: AuthSuccessMessage, connection: WebSocketServerConnection) {
     console.log("ws: onAuthSuccess: server did welcome us - auth successfully")
     connection.state = ConnectionState.CONNECTED;
+    if (this.connection)
+      this.closeConnection(this.connection); // switching servers: leave the old one only now that the login worked
     this.connection = connection;
     connection.me = {
       id: event.me.id as KeyId,

@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, Input, inject } from '@angular/core';
 import {ServerTree} from '../../../components/server/server-tree/server-tree';
 import {UserPanel} from '../../../components/server/user-panel/user-panel';
 import {TalkView} from '../../../components/server/talk-view/talk-view';
@@ -32,6 +32,7 @@ export class Server {
   protected webSocketService = inject(WebSocketService);
   protected interfaceService = inject(StorageService);
   protected contextMenuService = inject(ContextMenuService);
+  private element = inject<ElementRef<HTMLElement>>(ElementRef);
 
 
   @Input() connection!: WebSocketServerConnection;
@@ -52,7 +53,7 @@ export class Server {
   @HostListener('document:mousemove', ['$event'])
   onMouseMove(event: MouseEvent) {
     if (!this.resizing) return;
-    const newWidth = event.clientX;
+    const newWidth = event.clientX - this.element.nativeElement.getBoundingClientRect().left; // the server list is left of us
     if (newWidth >= this.minWidth && newWidth <= this.maxWidth) {
       this.interfaceService.interface.state.sidebarWidth = newWidth;
     }
