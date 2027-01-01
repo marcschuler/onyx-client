@@ -1,0 +1,65 @@
+import {Component, inject, Input} from '@angular/core';
+import {FormsModule} from "@angular/forms";
+import {LucideCalendarChevronsRight, LucideCalendarClock, LucideDynamicIcon, LucideEye} from "@lucide/angular";
+import {Icons} from '@shared/icons';
+import {InviteDTO} from '@api';
+import {WebSocketServerConnection} from '@core/connection/web-socket-server-connection';
+import {ToastService, ToastType} from '@core/notification/toast-service';
+import {removeItemFromList} from '@core/util/list-util';
+import {DatePipe} from '@angular/common';
+import {MultiSelect} from '@shared/ui/multi-select/multi-select';
+import {SelectItem} from '@shared/ui/multi-select/select-item/select-item';
+
+@Component({
+  selector: 'app-invite-panel',
+  imports: [
+    FormsModule,
+    LucideDynamicIcon,
+    LucideEye,
+    LucideCalendarChevronsRight,
+    DatePipe,
+    LucideCalendarClock,
+    MultiSelect
+  ],
+  templateUrl: './invite-panel.html',
+  styleUrl: './invite-panel.css',
+})
+export class InvitePanel {
+
+  private toastService = inject(ToastService);
+
+  @Input() invite!: InviteDTO;
+  @Input() invites!: InviteDTO[];
+
+  @Input() connection!: WebSocketServerConnection;
+
+  protected open: boolean = false;
+  protected showCode: boolean = false;
+
+
+  protected save() {
+    this.connection.rest.inviteController.edit(
+      this.connection.server.info.id,
+      this.invite.code,
+      this.invite
+    ).subscribe(() => {
+    });
+  }
+
+  protected delete() {
+    this.connection.rest.inviteController._delete(
+      this.connection.server.info.id,
+      this.invite.code,
+    ).subscribe(() => {
+      this.toastService.create({
+        title: 'Invite deleted',
+        type: ToastType.Success
+      })
+      removeItemFromList(this.invites, this.invite);
+    });
+  }
+
+
+  protected readonly Icons = Icons;
+  protected readonly Math = Math;
+}

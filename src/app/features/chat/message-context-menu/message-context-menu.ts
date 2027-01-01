@@ -1,0 +1,120 @@
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Output,
+  SimpleChanges
+} from '@angular/core';
+import {ContextMenu} from "@shared/popup/context-menu/context-menu";
+import {ContextMenuButton} from "@shared/popup/context-menu-button/context-menu-button";
+import {LucideDownload} from '@lucide/angular';
+import {Icons} from '@shared/icons';
+import {WebSocketServerConnection} from '@core/connection/web-socket-server-connection';
+import {FileDTO, FileMessageContentDTO, MessageDeleteEvent, MessageDTO} from '@api';
+import {POPUP_CONTEXT} from '@shared/popup/context-menu-service';
+import {ToastService, ToastType} from '@core/notification/toast-service';
+import {WebSocketService} from '@core/connection/web-socket-service';
+import {SplitPanelDivider} from '@shared/ui/split-panel/split-panel-divider/split-panel-divider';
+import {FileSizePipe} from '@shared/pipes/file-size-pipe';
+import {JsonPipe} from '@angular/common';
+import {StorageFileURLPipe} from '@shared/pipes/avatar-pipe';
+import {ToggleButton} from '@shared/ui/toggle-button/toggle-button';
+
+@Component({
+  selector: 'app-message-context-menu',
+  imports: [
+    ContextMenu,
+    ContextMenuButton,
+    SplitPanelDivider,
+    FileSizePipe,
+    JsonPipe,
+    StorageFileURLPipe,
+    ToggleButton
+  ],
+  templateUrl: './message-context-menu.html',
+  styleUrl: './message-context-menu.css',
+})
+export class MessageContextMenu implements OnInit, OnDestroy, OnChanges {
+
+
+  private popupContext = inject(POPUP_CONTEXT);
+  private toastService = inject(ToastService);
+  private webSocketService = inject(WebSocketService);
+
+  @Input() connection!: WebSocketServerConnection;
+  @Input() message!: MessageDTO;
+  @Output() onReply: EventEmitter<MessageDTO> = new EventEmitter<MessageDTO>();
+  @Output() onDelete: EventEmitter<MessageDTO> = new EventEmitter<MessageDTO>();
+
+  private handler: any;
+  protected attachments: FileDTO[] = [];
+
+  ngOnInit(): void {
+    this.handler = this.webSocketService.addHandler(MessageDeleteEvent.TypeEnum.MessageDeleteEvent, (event: MessageDeleteEvent) => {
+      if (this.message.id === event.id) {
+        console.log("closing message context menu");
+        this.popupContext.close();
+      }
+    })
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    this.attachments = this.message.content
+      .filter(c => c.type == 'FILE')
+      .map(c => (c as FileMessageContentDTO))
+      .map(c => c.file);
+  }
+
+  ngOnDestroy(): void {
+    this.webSocketService.removeHandler(this.handler);
+  }
+
+
+  protected reply() {
+    this.onReply.emit(this.message);
+    this.popupContext.close();
+  }
+
+  protected delete() {
+    this.connection.rest.chatController.deleteMessage(this.message.chatId, this.message.id)
+      .subscribe(() => {
+        this.onDelete.emit(this.message);
+        this.toastService.create({
+          type: ToastType.Success,
+          message: "Message deleted"
+        })
+      })
+  }
+
+  protected isEmojiActive(emoji: string) {
+    return this.message.reactions.filter(reaction => reaction.emoji == emoji)
+      .find(reaction => reaction.user.id == this.connection.me.id)
+      != undefined;
+  }
+
+
+  protected readonly Icons = Icons;
+  protected readonly LucideDownload = LucideDownload;
+
+  protected react(emoji: string, active: boolean) {
+    if (!active) {
+      this.connection.rest.chatController.addReaction(this.message.chatId, this.message.id, emoji)
+        .subscribe(value => {
+          console.log("reacted with " + emoji + " to message " + this.message.id);
+          this.popupContext.close();
+        });
+    }else {
+      this.connection.rest.chatController.removeReaction(this.message.chatId, this.message.id, emoji)
+        .subscribe(value => {
+          console.log("removed reaction " + emoji + " to message " + this.message.id);
+          this.popupContext.close();
+        });
+    }
+  }
+
+
+}

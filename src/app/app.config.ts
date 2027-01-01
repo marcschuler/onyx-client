@@ -3,8 +3,8 @@ import { provideRouter, withHashLocation } from '@angular/router';
 
 import { routes } from './app.routes';
 import {provideHttpClient} from '@angular/common/http';
-import {StorageService} from './services/storage.service';
-import {provideDefaultRestErrorHandler} from './services/rest/rest-service';
+import {StorageService} from '@core/storage/storage-service';
+import {provideDefaultRestErrorHandler} from '@core/connection/rest-service';
 
 export const appConfig: ApplicationConfig = {
   providers: [

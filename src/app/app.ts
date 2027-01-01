@@ -1,7 +1,7 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {Toast} from './components/ui/toast/toast';
-import {MenuService} from './services/ui/menu-service';
+import {Toast} from '@shared/ui/toast/toast';
+import {MenuService} from './shell/menu-service';
 
 @Component({
   selector: 'app-root',

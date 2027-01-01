@@ -1,0 +1,49 @@
+import {Component, ErrorHandler, inject, Input, OnInit} from '@angular/core';
+import {InviteControllerService, InviteDTO, InviteResponseDto} from '@api';
+import {WebSocketServerConnection} from '@core/connection/web-socket-server-connection';
+import {Spinner} from '@shared/ui/spinner/spinner';
+import {FormsModule} from '@angular/forms';
+import {InvitePanel} from './invite-panel/invite-panel';
+
+@Component({
+  selector: 'app-invite-administration',
+  imports: [
+    Spinner,
+    FormsModule,
+    InvitePanel
+  ],
+  templateUrl: './invite-administration.html',
+  styleUrl: './invite-administration.css',
+})
+export class InviteAdministration implements OnInit {
+
+  inviteControllerService = inject(InviteControllerService);
+
+  @Input() connection!: WebSocketServerConnection;
+
+  invites: InviteDTO[] | undefined;
+
+  code = "";
+  title = "";
+
+
+  ngOnInit(): void {
+    this.inviteControllerService.all(this.connection.server.info.id).subscribe(invites => {
+      this.invites = invites;
+    });
+  }
+
+
+  protected create() {
+    this.connection.rest.inviteController.create(this.connection.server.info.id, {
+      code: this.code,
+      title: this.title,
+      usages: 0
+    }).subscribe((invite) => {
+      this.code = "";
+      this.title = "";
+      this.invites!.push(invite);
+    });
+  }
+
+}

@@ -4,16 +4,16 @@ import {Routes} from '@angular/router';
 // production builds (where the CLI defines ngDevMode as false) drop the route and its chunk completely
 const devRoutes: Routes = (typeof ngDevMode === 'undefined' || ngDevMode) ? [{
   path: 'test/ui',
-  loadComponent: () => import('./pages/test/ui-test/ui-test').then(x => x.UiTest)
+  loadComponent: () => import('@features/ui-test/ui-test').then(x => x.UiTest)
 }] : [];
 
 export const routes: Routes = [...devRoutes, {
   path: 'settings',
-  loadComponent: () => import('./pages/settings/settings').then(s => s.Settings),
+  loadComponent: () => import('@features/settings/settings').then(s => s.Settings),
 }, {
   path: 'welcome',
-  loadComponent: () => import('./pages/intro/welcome/welcome').then(x => x.Welcome)
+  loadComponent: () => import('@features/onboarding/welcome').then(x => x.Welcome)
 },{
   path: '',
-  loadComponent: () => import('./pages/main/main').then(x => x.Main)
+  loadComponent: () => import('./shell/main/main').then(x => x.Main)
 }];

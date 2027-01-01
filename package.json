@@ -4,20 +4,19 @@
   "author": "Marc",
   "description": "onyx client",
   "license": "GPL-3.0",
-  "main": "src/electron/main.js",
+  "main": "electron/main.js",
   "scripts": {
     "ng": "ng",
-    "start": "electron-forge start",
+    "start": "ng serve",
+    "start:network": "ng serve --host 0.0.0.0",
     "build": "ng build",
-    "serve": "ng serve",
-    "serve:network": "ng serve --host 0.0.0.0",
-    "electron:serve": "cross-env NODE_ENV=development concurrently \"npm start\" \"wait-on http://localhost:4200 && electron .\"",
-    "electron:package": "ng build --configuration production && cross-env NODE_ENV=production npm run package && npm run make",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "package": "electron-forge package",
-    "make": "npm run build && electron-forge make",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "electron:serve": "concurrently -k -s first -n ng,electron \"npm start\" \"wait-on http://localhost:4200 && cross-env NODE_ENV=development electron .\"",
+    "electron:start": "npm run build && electron-forge start",
+    "electron:package": "npm run build && electron-forge package",
+    "electron:make": "npm run build && electron-forge make"
   },
   "prettier": {
     "printWidth": 100,
