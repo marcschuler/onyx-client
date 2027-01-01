@@ -34,10 +34,10 @@
 
         <!-- new server -->
         <div class="container">
-          <h4>Connect to</h4>
+          <h4>Add Server</h4>
           <div class="grid grid-cols-4">
             <input [(ngModel)]="customUrl" class="col-span-3 !bg-neutral-900 !rounded-r-none !border-none"
-                   placeholder="server url..."/>
+                   placeholder="server url..." type="url"/>
             <button (click)="addAndConnectToCustomUrl()" class="!rounded-l-none button-dark"
                     [disabled]="selectedServer || customUrl.length<7">connect
             </button>

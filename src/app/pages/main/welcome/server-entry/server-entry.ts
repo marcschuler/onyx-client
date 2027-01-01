@@ -66,13 +66,20 @@ export class ServerEntry implements OnInit, OnDestroy {
         }
         this.state = ServerInfoState.SUCCESS;
         this.error = undefined;
-        this.success = serverDetail[0]
+        // a new object would reload the icon, as its URL contains the access token
+        if (this.toComparable(this.success) !== this.toComparable(serverDetail[0]))
+          this.success = serverDetail[0];
       })
       .catch(error => {
         this.state = ServerInfoState.ERROR;
         this.success = undefined;
         this.error = this.restService.buildErrorMessage(error)
       })
+  }
+
+  /** JSON without the file tokens, the server signs new ones for every request */
+  private toComparable(server: ServerDTO | undefined) {
+    return JSON.stringify(server, (key, value) => key === 'accessJwt' ? undefined : value);
   }
 
   protected readonly Icons = Icons;
