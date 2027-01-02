@@ -8,12 +8,16 @@ import {MultiSelect} from '@shared/ui/multi-select/multi-select';
 import {SelectItem} from '@shared/ui/multi-select/select-item/select-item';
 import {ContextMenuService} from '@shared/popup/context-menu-service';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
+import {Setting} from '@shared/ui/setting/setting';
 
 @Component({
   selector: 'app-group-administration-panel',
   imports: [
     FormsModule,
-    Toggle
+    Toggle,
+    SettingGroup,
+    Setting
   ],
   templateUrl: './group-administration-panel.html',
   styleUrl: './group-administration-panel.css',

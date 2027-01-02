@@ -36,7 +36,7 @@ export class MenuService {
         id: 'settings',
         label: 'Settings',
         click: () => {
-          this.contextMenuService.openSettingsMenu(undefined);
+          this.contextMenuService.openSettingsMenu(this.webSocketService.connection);
         }
       }, this.MENU_SEPARATOR,
         this.MENU_SEPARATOR,

@@ -19,7 +19,7 @@
   --color-onyx-800: #2d2ca7;
   --color-onyx-900: #2b2c84;
   --color-onyx-950: #1a194d;
-  
+
 
   --color-error-400: #f00;
 
@@ -284,36 +284,6 @@ GENERAL
     @apply bg-transparent transition-colors duration-500;
   }
 }
-
-
-/**
-UI Stuff
- */
-
-.settings-grid {
-  @apply grid grid-cols-12 gap-2
-}
-
-.settings-grid-label {
-  @apply col-span-3
-}
-
-.settings-grid-label-no-desc {
-  @apply col-span-9
-}
-
-.settings-grid-desc {
-  @apply col-span-6 text-neutral-400 text-sm
-}
-
-.settings-grid-option {
-  @apply col-span-3
-}
-
-.settings-grid-full {
-  @apply col-span-12
-}
-
 
 /**
  HOVER

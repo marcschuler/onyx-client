@@ -1,14 +1,16 @@
-import {Component, inject, Input} from '@angular/core';
+import {Component, inject, Input, OnInit} from '@angular/core';
 import {FormsModule} from "@angular/forms";
 import {LucideCalendarChevronsRight, LucideCalendarClock, LucideDynamicIcon, LucideEye} from "@lucide/angular";
 import {Icons} from '@shared/icons';
-import {InviteDTO} from '@api';
+import {GroupDTO, InviteDTO} from '@api';
 import {WebSocketServerConnection} from '@core/connection/web-socket-server-connection';
 import {ToastService, ToastType} from '@core/notification/toast-service';
 import {removeItemFromList} from '@core/util/list-util';
 import {DatePipe} from '@angular/common';
 import {MultiSelect} from '@shared/ui/multi-select/multi-select';
 import {SelectItem} from '@shared/ui/multi-select/select-item/select-item';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
+import {Setting} from '@shared/ui/setting/setting';
 
 @Component({
   selector: 'app-invite-panel',
@@ -19,12 +21,15 @@ import {SelectItem} from '@shared/ui/multi-select/select-item/select-item';
     LucideCalendarChevronsRight,
     DatePipe,
     LucideCalendarClock,
-    MultiSelect
+    MultiSelect,
+    SelectItem,
+    SettingGroup,
+    Setting
   ],
   templateUrl: './invite-panel.html',
   styleUrl: './invite-panel.css',
 })
-export class InvitePanel {
+export class InvitePanel implements OnInit {
 
   private toastService = inject(ToastService);
 
@@ -32,10 +37,23 @@ export class InvitePanel {
   @Input() invites!: InviteDTO[];
 
   @Input() connection!: WebSocketServerConnection;
+  @Input() groups: GroupDTO[] | undefined;
 
   protected open: boolean = false;
   protected showCode: boolean = false;
+  /** ids, as the select compares its values by reference */
+  protected groupIds: string[] = [];
 
+  ngOnInit(): void {
+    this.groupIds = (this.invite.groups ?? []).map(group => group.id);
+  }
+
+  protected setGroups(groupIds: string[]) {
+    this.groupIds = groupIds;
+    this.invite.groups = this.groups!
+      .filter(group => groupIds.includes(group.id))
+      .map(group => ({id: group.id, name: group.name}));
+  }
 
   protected save() {
     this.connection.rest.inviteController.edit(

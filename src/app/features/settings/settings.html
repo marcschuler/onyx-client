@@ -1,18 +1,20 @@
 <ui-split-panel class="min-h-[90%]" [default]="default">
   <ui-split-panel-bar>
+    <ui-split-panel-header>General</ui-split-panel-header>
     <ui-split-panel-button value="General" [icon]="LucideSettings">
     </ui-split-panel-button>
     <ui-split-panel-button value="Identities" [icon]="LucideFingerprintPattern">
     </ui-split-panel-button>
     <ui-split-panel-button value="Game Integration" [icon]="Icons.gameIcon">
-
     </ui-split-panel-button>
+
+
+    <ui-split-panel-header>Server</ui-split-panel-header>
     @if (connection) {
       <ui-split-panel-button value="Your Account" [name]="'Account on \'' + connection.server.info.name + '\''"
                              [icon]="Icons.accountIcon">
       </ui-split-panel-button>
     }
-    <ui-split-panel-divider></ui-split-panel-divider>
 
     @for (connection of serverLoaderService.connections.state; track connection) {
       <ui-split-panel-button [value]="'server-connection-' + connection.id"
@@ -23,6 +25,7 @@
       <ui-split-panel-divider></ui-split-panel-divider>
     }
 
+    <ui-split-panel-header>etc.</ui-split-panel-header>
     <ui-split-panel-button value="License" name="Contributors & Licences" [icon]="LucideScale">
     </ui-split-panel-button>
     <ui-split-panel-button value="Debug" [icon]="LucideBug">

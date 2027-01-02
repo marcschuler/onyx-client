@@ -6,13 +6,17 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
   PermissionOverwritePanel
 } from '../permission-overwrite-panel/permission-overwrite-panel';
+import {Setting} from '@shared/ui/setting/setting';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
 
 @Component({
   selector: 'app-section-editor',
   imports: [
     ReactiveFormsModule,
     FormsModule,
-    PermissionOverwritePanel
+    PermissionOverwritePanel,
+    Setting,
+    SettingGroup
   ],
   templateUrl: './section-editor.html',
   styleUrl: './section-editor.css',

@@ -1,4 +1,4 @@
-import {Component, ContentChildren, EventEmitter, Input, Output, QueryList} from '@angular/core';
+import {Component, ContentChildren, EventEmitter, inject, Input, Output, QueryList} from '@angular/core';
 import {LucideDynamicIcon, LucideIcon} from '@lucide/angular';
 
 @Component({
@@ -18,7 +18,8 @@ export class SplitPanelButton {
 
   @Input() selected = false;
   @Input() childSelected = false;
-  isChild: boolean = false;
+  /** true if this button is nested in another button */
+  protected readonly isChild: boolean = inject(SplitPanelButton, {optional: true, skipSelf: true}) !== null;
 
   @Output() onClick = new EventEmitter<SplitPanelButtonEvent>();
 
@@ -32,10 +33,6 @@ export class SplitPanelButton {
         this.subscribe(btn);
       });
     });
-
-    setTimeout(() => {
-      this.buttons.forEach(button => button.isChild = true);
-    })
   }
 
   private subscribe(button: SplitPanelButton) {

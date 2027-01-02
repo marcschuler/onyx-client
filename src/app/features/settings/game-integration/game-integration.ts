@@ -5,12 +5,16 @@ import {Icons} from '@shared/icons';
 import {FormsModule} from '@angular/forms';
 import {WebSocketService} from '@core/connection/web-socket-service';
 import {GameIntegrationRequest} from '@api';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
+import {Setting} from '@shared/ui/setting/setting';
 
 @Component({
   selector: 'app-game-integration',
   imports: [
     FormsModule,
-    LucideDynamicIcon
+    LucideDynamicIcon,
+    SettingGroup,
+    Setting
   ],
   templateUrl: './game-integration.html',
   styleUrl: './game-integration.css',

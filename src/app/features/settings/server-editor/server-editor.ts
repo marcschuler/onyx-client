@@ -7,12 +7,16 @@ import {ContextMenuService} from '@shared/popup/context-menu-service';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
 import {LucideDynamicIcon} from '@lucide/angular';
 import {Icons} from '@shared/icons';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
+import {Setting} from '@shared/ui/setting/setting';
 
 @Component({
   selector: 'app-server-editor',
   imports: [
     FormsModule,
-    LucideDynamicIcon
+    LucideDynamicIcon,
+    SettingGroup,
+    Setting
   ],
   templateUrl: './server-editor.html',
   styleUrl: './server-editor.css',

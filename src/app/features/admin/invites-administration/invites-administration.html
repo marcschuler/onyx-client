@@ -1,0 +1,55 @@
+@if (invites) {
+  <ui-setting-group heading="List of Invites">
+    @for (invite of invites; track invite.code) {
+      <ui-setting>
+        <div class="flex gap-2 flex-wrap">
+          <div class="flex items-center gap-2 w-64">
+            <svg [lucideIcon]="Icons.inviteIcon" class="inline size-4"></svg>
+            <h3>{{ invite.title }}</h3>
+          </div>
+
+          <p class="w-48">
+            @if (invite.startDate) {
+              <span class="detail">
+          <svg lucideCalendarClock></svg>
+          <span>{{ invite.startDate | date:'medium' }}</span>
+     </span>
+            }
+            @if (invite.endDate) {
+              <span class="detail">
+          <svg lucideCalendarChevronsRight></svg>
+          <span>{{ invite.endDate | date:'medium' }}</span>
+      </span>
+            }
+          </p>
+
+
+          <div class="w-32 flex-1">
+            @if (invite.maxUsages) {
+              <div class="rounded-xl relative">
+                <div class="h-2   rounded-xl absolute bg-neutral-700 w-full"></div>
+                <div class="h-2 rounded-xl absolute bg-sky-200"
+                     [style.width.%]="Math.min(invite.usages / invite.maxUsages * 100,100)"></div>
+                <p class="text-center pt-3 subtitle">{{ invite.usages }} / {{ invite.maxUsages }} used</p>
+              </div>
+            } @else {
+              <p class="subtitle">{{ invite.usages }} used</p>
+            }
+          </div>
+        </div>
+      </ui-setting>
+    }
+  </ui-setting-group>
+
+  <ui-setting-group heading="New Invite">
+    <ui-setting label="Create a new invite">
+      <div class="flex">
+        <input [(ngModel)]="code" placeholder="code">
+        <input [(ngModel)]="title" placeholder="title">
+        <button class="min-w-8" (click)="create()">+</button>
+      </div>
+    </ui-setting>
+  </ui-setting-group>
+} @else {
+  <app-spinner></app-spinner>
+}

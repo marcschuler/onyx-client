@@ -1,50 +1,35 @@
-<div class="flex flex-col gap-2">
-    <div class="px-2 w-full  p-2 rounded-xl">
+<ui-setting-group heading="General">
+  <ui-setting label="Name">
+    <input [(ngModel)]="group.name">
+  </ui-setting>
+  <ui-setting label="Description">
+    <textarea [(ngModel)]="group.description"></textarea>
+  </ui-setting>
+</ui-setting-group>
 
-      <div class="settings-grid p-4">
-        <p class="settings-grid-label-no-desc">Name</p>
-        <input class="settings-grid-option" [(ngModel)]="group.name">
-
-        <p class="settings-grid-label-no-desc">Description</p>
-        <textarea class="settings-grid-option" [(ngModel)]="group.description"></textarea>
-
-
-        <p class="settings-grid-label">Label</p>
-        <p class="settings-grid-desc">The group name right beside the username</p>
-        <div class="settings-grid-option segmented">
-          <button class="segmented-item" [attr.aria-pressed]="!group.labeled" (click)="group.labeled=false">Hide</button>
-          <button class="segmented-item" [attr.aria-pressed]="group.labeled" (click)="group.labeled=true">Show</button>
-        </div>
-
-        <p class="settings-grid-label">Default Group</p>
-        <p class="settings-grid-desc">New users get this group when joining</p>
-        <div class="settings-grid-option segmented">
-          <button class="segmented-item" [attr.aria-pressed]="!group.defaultForNewUsers" (click)="group.defaultForNewUsers=false">No</button>
-          <button class="segmented-item" [attr.aria-pressed]="group.defaultForNewUsers" (click)="group.defaultForNewUsers=true">Yes</button>
-        </div>
-
-        <p class="settings-grid-label">Priority</p>
-        <p class="settings-grid-desc">Group ordering if a user has multiple groups. Higher is first.</p>
-        <input [(ngModel)]="group.priority" type="number" min="0" max="9999">
-      </div>
-
-      <div class="">
-        <p class="ml-2">
-          <!--Inherits from
-          <select class="ml-2" [(ngModel)]="selectedGroup.parentId">
-            <option [value]="undefined"></option>
-            @for (g of groups; track g.id) {
-              @if (g != selectedGroup) {
-                <option [value]="g.id">{{ g.name }}</option>
-              }
-            }
-          </select>-->
-        </p>
-        <br>
-        <div class="text-right pt-4">
-          <button class="button-line" (click)="updateGroup()">Save</button>
-          <button class="button-red" (click)="deleteGroup()">Delete</button>
-        </div>
-      </div>
+<ui-setting-group heading="Defaults">
+  <ui-setting label="Label" description="The group name right beside the username">
+    <div class="segmented">
+      <button class="segmented-item" [attr.aria-pressed]="!group.labeled" (click)="group.labeled=false">Hide</button>
+      <button class="segmented-item" [attr.aria-pressed]="group.labeled" (click)="group.labeled=true">Show</button>
     </div>
+  </ui-setting>
+  <ui-setting label="Default Group" description="New users get this group when joining">
+    <div class="segmented">
+      <button class="segmented-item" [attr.aria-pressed]="!group.defaultForNewUsers"
+              (click)="group.defaultForNewUsers=false">No
+      </button>
+      <button class="segmented-item" [attr.aria-pressed]="group.defaultForNewUsers"
+              (click)="group.defaultForNewUsers=true">Yes
+      </button>
+    </div>
+  </ui-setting>
+  <ui-setting label="Priority" description="Group ordering if a user has multiple groups. Higher is first">
+    <input [(ngModel)]="group.priority" type="number" min="0" max="9999">
+  </ui-setting>
+</ui-setting-group>
+
+<div class="text-right pt-4">
+  <button class="button-line" (click)="updateGroup()">Save</button>
+  <button class="button-red" (click)="deleteGroup()">Delete</button>
 </div>

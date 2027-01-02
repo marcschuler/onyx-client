@@ -17,6 +17,7 @@ import {ServerLoaderService} from '@core/connection/server-loader-service';
 import {ServerEditor} from './server-editor/server-editor';
 import {GameIntegration} from './game-integration/game-integration';
 import {SingletonPopup} from '@shared/popup/singleton-popup';
+import {SplitPanelHeader} from '@shared/ui/split-panel/split-panel-header/split-panel-header';
 
 @SingletonPopup()
 @Component({
@@ -36,7 +37,8 @@ import {SingletonPopup} from '@shared/popup/singleton-popup';
     ServerUser,
     SplitPanelDivider,
     ServerEditor,
-    GameIntegration
+    GameIntegration,
+    SplitPanelHeader
   ],
   templateUrl: './settings.html',
   styleUrl: './settings.css'

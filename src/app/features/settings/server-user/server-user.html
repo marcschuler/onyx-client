@@ -1,30 +1,37 @@
-<h3>Avatar</h3>
-<div class="w-32">
-  <div class="w-32">
-    <div class="relative w-32 h-32 rounded-t-xl object-cover bg-neutral-800 hover:bg-neutral-700" (click)="uploadAvatar()"
-         (drop)="uploadAvatar($event)">
-      @if (connection.me.details.avatar) {
-        <app-preview-image class="block min-w-32 min-h-32 w-32 h-32 rounded-t-xl overflow-hidden"
-                           [file]="connection.me.details.avatar"
-                           [connection]="connection">
-        </app-preview-image>
-      } @else {
-        <svg [lucideIcon]="Icons.noImageIcon" class="size-32 text-neutral-500"></svg>
-      }
-      @if (avatarUpload) {
-        <p class="absolute w-full p-1 top-0 bg-onyx-800 rounded-t-xl">Uploading... {{avatarUpload.progressNice}}</p>
-      }
-    </div>
-    <div class="flex">
-      <button class="w-full button-red" [disabled]="connection.me.details.avatar==undefined" (click)="deleteIcon()">
-        <svg [lucideIcon]="Icons.deleteIcon" class="size-4"></svg>
-      </button>
-    </div>
-  </div>
+<div class="relative mx-auto mb-4 w-24 h-24">
+  <button class="relative w-24! h-24! p-0! rounded-full! overflow-hidden items-center justify-center"
+          title="Upload server icon"
+          (click)="uploadAvatar()"
+          (drop)="uploadAvatar($event)">
+    @if (connection.me.details.avatar) {
+      <app-preview-image class="block w-full h-full"
+                         [file]="connection.me.details.avatar"
+                         [connection]="connection">
+      </app-preview-image>
+    } @else {
+      <svg [lucideIcon]="Icons.noImageIcon" class="size-10 text-neutral-500"></svg>
+    }
+    @if (avatarUpload) {
+      <span class="absolute inset-0 flex items-center justify-center bg-black/60 text-xs">
+          {{ avatarUpload.progressNice }}
+        </span>
+    }
+  </button>
+  @if (connection.server.info.icon) {
+    <button class="button-red absolute! bottom-0 right-0 w-auto! p-1.5! rounded-full!"
+            title="Delete server icon"
+            (click)="deleteIcon()">
+      <svg [lucideIcon]="Icons.deleteIcon" class="size-4"></svg>
+    </button>
+  }
 </div>
 
-<h3 class="pt-8">Invite Codes</h3>
-<div class="flex">
-  <input class="!rounded-r-none input-" placeholder="Enter your invite code..." [(ngModel)]="inviteCode">
-  <button class="!rounded-l-none" (click)="sendInviteCode()">Send</button>
-</div>
+
+<ui-setting-group heading="Account">
+  <ui-setting label="Invite Code" description="Enter your invite code">
+    <div class="flex">
+      <input class="!rounded-r-none input-" [(ngModel)]="inviteCode">
+      <button class="!rounded-l-none" (click)="sendInviteCode()">Send</button>
+    </div>
+  </ui-setting>
+</ui-setting-group>

@@ -27,72 +27,68 @@
     }
   </div>
 
+  <ui-setting-group heading="Server Details">
+    <ui-setting label="Name">
+      <input [(ngModel)]="server.name">
+    </ui-setting>
+  </ui-setting-group>
 
-  <div class="">
-    <label>Name</label>
-    <input [(ngModel)]="server.name">
-  </div>
 
-
-  <h3 class="pt-8">Description</h3>
-  <div class="container-list container" cdkDropList (cdkDropListDropped)="dropDescription($event)">
+  <ui-setting-group heading="Description" cdkDropList (cdkDropListDropped)="dropDescription($event)">
     @for (description of server.description; track description.id) {
-      <div class="w-full" cdkDrag>
-        <div class="flex">
-          <svg [lucideIcon]="Icons.dragIcon" cdkDragHandle class="inline size-4 shrink-0"></svg>
-          @switch (description.type) {
-            @case ("MARKDOWN") {
-              @let markdown = asTypeMarkdown(description);
-              <textarea class="min-h-32" [(ngModel)]="markdown.text"></textarea> <!-- TODO -->
+      <ui-setting>
+        <div class="w-full" cdkDrag>
+          <div class="flex">
+            <svg [lucideIcon]="Icons.dragIcon" cdkDragHandle class="inline size-4 shrink-0"></svg>
+            @switch (description.type) {
+              @case ("MARKDOWN") {
+                @let markdown = asTypeMarkdown(description);
+                <textarea class="min-h-32" [(ngModel)]="markdown.text"></textarea> <!-- TODO -->
+              }
+              @default {
+                <p class="text-red-400">Your client does not unterstand this message. Please update your client or check
+                  your server logs.</p>
+              }
             }
-            @default {
-              <p class="text-red-400">Your client does not unterstand this message. Please update your client or check
-                your server logs.</p>
-            }
-          }
-          <div>
-            <button class="button-dark" (click)="moveDescriptionUp(description)" [disabled]="$first">
-              <svg [lucideIcon]="Icons.moveUpIcon" class="size-4"></svg>
-            </button>
-            <button class="button-dark" (click)="moveDescriptionDown(description)" [disabled]="$last">
-              <svg [lucideIcon]="Icons.moveDownIcon" class="size-4"></svg>
-            </button>
-            <button class="button-text-red" (click)="deleteDescription(description)">
-              <svg [lucideIcon]="Icons.deleteIcon" class="size-4"></svg>
-            </button>
+            <div>
+              <button class="button-dark" (click)="moveDescriptionUp(description)" [disabled]="$first">
+                <svg [lucideIcon]="Icons.moveUpIcon" class="size-4"></svg>
+              </button>
+              <button class="button-dark" (click)="moveDescriptionDown(description)" [disabled]="$last">
+                <svg [lucideIcon]="Icons.moveDownIcon" class="size-4"></svg>
+              </button>
+              <button class="button-text-red" (click)="deleteDescription(description)">
+                <svg [lucideIcon]="Icons.deleteIcon" class="size-4"></svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </ui-setting>
     }
-    <div class="grid grid-cols-2 gap-4 p-2">
-      <button class="button-text" (click)="addMarkdown()">
+    <ui-setting label="Add Element">
+      <button (click)="addMarkdown()">
         <svg lucideTextInitial class="size-4 mr-1"></svg>
-        Add Markdown text
+        Markdown
       </button>
-      <!--<button class="">
-        +
-        <app-file-upload></app-file-upload>
-      </button>-->
-    </div>
-  </div>
+    </ui-setting>
+  </ui-setting-group>
 
-  <h3>Emojis</h3>
-  <p class="subtitle">A list of server-wide emojis a user can use to react to a message</p>
-  <div class="container">
-    <div class="mx-auto w-32 grid grid-cols-2 gap-x-4 gap-y-2">
-      @for (emoji of server.settings.reactionEmojis; track emoji) {
-        <div class="flex border rounded-xl p-2 border-neutral-600 w-16">
-          {{ emoji }}
-          <button class="ml-auto" (click)="server.settings.reactionEmojis?.splice($index,1)">x</button>
-        </div>
-      }
-      @if (!server.settings.reactionEmojis?.length){
-        <p>No emojis selected</p>
-      }
-    </div>
-    <app-emoji-picker (emojiSelected)="server.settings.reactionEmojis?.push($event)"></app-emoji-picker>
-  </div>
-
+  <ui-setting-group heading="Messages">
+    <ui-setting label="Reaction Emojis" description="Server-wide emojis a user can use to react to a message">
+      <div class="flex flex-wrap gap-y-2 max-w-128">
+        @for (emoji of server.settings.reactionEmojis; track emoji) {
+          <div class="flex p-2 w-16">
+            {{ emoji }}
+            <button class="ml-auto" (click)="removeEmoji($index)">x</button>
+          </div>
+        }
+        @if (!server.settings.reactionEmojis?.length) {
+          <p>No emojis selected</p>
+        }
+      </div>
+      <button class="ml-auto" (click)="openEmojiPicker()">add emoji</button>
+    </ui-setting>
+  </ui-setting-group>
   <button (click)="saveServerInfo()" class="button-main">Save</button>
 } @else {
   <app-spinner></app-spinner>

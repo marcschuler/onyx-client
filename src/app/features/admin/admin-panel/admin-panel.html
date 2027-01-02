@@ -1,13 +1,28 @@
 <ui-split-panel>
   <ui-split-panel-bar>
-    <ui-split-panel-button [icon]="LucideServerCog" value="Server Administration">
-      <ui-split-panel-button [icon]="connection.server.info.settings.password? Icons.passwordIcon: LucideLock"
-                             value="Security">
-      </ui-split-panel-button>
-      <ui-split-panel-button [icon]="Icons.inviteIcon" value="Invites">
-      </ui-split-panel-button>
+    <ui-split-panel-header>Server</ui-split-panel-header>
+    <ui-split-panel-button [icon]="LucideServerCog" value="General">
     </ui-split-panel-button>
-    <ui-split-panel-button [icon]="Icons.channelIcon" value="Sections & Channel">
+    <ui-split-panel-button [icon]="connection.server.info.settings.password? Icons.passwordIcon: LucideLock"
+                           value="Security">
+    </ui-split-panel-button>
+    <ui-split-panel-button [icon]="Icons.inviteIcon" value="Invites">
+      @for (invite of invites; track invite.code){
+        <ui-split-panel-button [icon]="Icons.inviteIcon" [value]="invite" [name]="invite.title"></ui-split-panel-button>
+      }
+    </ui-split-panel-button>
+
+    <ui-split-panel-header>Groups</ui-split-panel-header>
+    <ui-split-panel-button [icon]="Icons.groupIcon" value="Groups">
+      @for (group of groups; track group.id) {
+        <ui-split-panel-button [icon]="Icons.groupIcon" [value]="group" [name]="group.name"></ui-split-panel-button>
+      }
+    </ui-split-panel-button>
+    <ui-split-panel-button [icon]="LucideUserShield" value="Permissions">
+    </ui-split-panel-button>
+
+    <ui-split-panel-header>Structure</ui-split-panel-header>
+    <ui-split-panel-button [icon]="Icons.channelIcon" value="Sections & Channel" name="Sections & Channels">
       @for (section of connection.server.sections; track section.id) {
         <ui-split-panel-button [icon]="Icons.sectionIcon" [value]="section.id" [name]="section.name">
         </ui-split-panel-button>
@@ -17,19 +32,17 @@
         }
       }
     </ui-split-panel-button>
-    <ui-split-panel-button [icon]="Icons.groupIcon" value="Groups">
-      @for (group of groups; track group.id) {
-        <ui-split-panel-button [value]="group" [name]="group.name"></ui-split-panel-button>
-      }
-    </ui-split-panel-button>
-    <ui-split-panel-button [icon]="LucideUserShield" value="Permissions">
-    </ui-split-panel-button>
   </ui-split-panel-bar>
 
   <app-server-administration-panel [connection]="connection"
-                                   splitPanel="Server Administration">
+                                   splitPanel="General">
   </app-server-administration-panel>
-  <app-invite-administration [connection]="connection" splitPanel="Invites"></app-invite-administration>
+  <app-invites-administration [groups]="groups" [invites]="invites" [connection]="connection"
+                             splitPanel="Invites">
+  </app-invites-administration>
+  @for (invite of invites; track invite.code){
+    <app-invite-administration [splitPanel]="invite" [groups]="groups" [invites]="invites" [invite]="invite"></app-invite-administration>
+  }
   <app-security-panel [connection]="connection" splitPanel="Security"></app-security-panel>
 
 

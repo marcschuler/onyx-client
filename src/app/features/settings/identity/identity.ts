@@ -7,6 +7,8 @@ import {ContextMenuService} from '@shared/popup/context-menu-service';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
 import {Identity as Ident} from '@core/identity/identity-service'
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {Setting} from '@shared/ui/setting/setting';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
 
 @Component({
   selector: 'app-identity',
@@ -14,6 +16,8 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
     IdentityEditor,
     ReactiveFormsModule,
     FormsModule,
+    Setting,
+    SettingGroup,
   ],
   templateUrl: './identity.html',
   styleUrl: './identity.css'

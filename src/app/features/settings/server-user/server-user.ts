@@ -8,13 +8,17 @@ import {WebSocketService} from '@core/connection/web-socket-service';
 import {FileDTO} from '@api';
 import {PreviewImage} from '@shared/ui/preview-image/preview-image';
 import {FileUploadService, UploadState, UploadType} from '@core/connection/file-upload-service';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
+import {Setting} from '@shared/ui/setting/setting';
 
 @Component({
   selector: 'app-server-user',
   imports: [
     FormsModule,
     LucideDynamicIcon,
-    PreviewImage
+    PreviewImage,
+    SettingGroup,
+    Setting
   ],
   templateUrl: './server-user.html',
   styleUrl: './server-user.css',

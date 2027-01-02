@@ -14,10 +14,14 @@ import {CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList} from '@angular/cdk/dra
 import {LucideDynamicIcon, LucideTextInitial} from '@lucide/angular';
 import {Icons} from '@shared/icons';
 import {deleteInList, reorderListItem} from '@core/util/app-util';
+import {moveDownInList, moveUpInList} from '@core/util/list-util';
 import {PreviewImage} from '@shared/ui/preview-image/preview-image';
 import {FileUploadService, UploadState, UploadType} from '@core/connection/file-upload-service';
+import {ContextMenuService} from '@shared/popup/context-menu-service';
 import {EmojiPicker} from '@shared/ui/emoji-picker/emoji-picker';
 import {SplitPanelDivider} from '@shared/ui/split-panel/split-panel-divider/split-panel-divider';
+import {Setting} from '@shared/ui/setting/setting';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
 
 @Component({
   selector: 'app-server-administration-panel',
@@ -31,7 +35,9 @@ import {SplitPanelDivider} from '@shared/ui/split-panel/split-panel-divider/spli
     CdkDrag,
     CdkDropList,
     PreviewImage,
-    EmojiPicker
+    EmojiPicker,
+    Setting,
+    SettingGroup
   ],
   templateUrl: './server-administration-panel.html',
   styleUrl: './server-administration-panel.css'
@@ -39,11 +45,11 @@ import {SplitPanelDivider} from '@shared/ui/split-panel/split-panel-divider/spli
 class ServerAdministrationPanel implements OnChanges, OnInit {
   private toastService = inject(ToastService);
   private fileUploadService = inject(FileUploadService);
+  private contextMenuService = inject(ContextMenuService);
   protected readonly Icons = Icons;
 
   @Input() connection!: WebSocketServerConnection;
 
-  //TODO remove and access via connection.server.info? Is this here an advantage?
   server: ServerDTO | undefined;
 
   serverIconUpload: UploadState | undefined;
@@ -104,6 +110,17 @@ class ServerAdministrationPanel implements OnChanges, OnInit {
     )
   }
 
+  protected openEmojiPicker() {
+    const {menu, componentRef} = this.contextMenuService.openPopup(EmojiPicker);
+    const picker: EmojiPicker = componentRef.instance.childRef!.instance;
+    picker.emojiSelected.subscribe(emoji => {
+      if (this.server!.settings.reactionEmojis && this.server!.settings.reactionEmojis.includes(emoji))
+        return;
+      (this.server!.settings.reactionEmojis ??= []).push(emoji);
+      this.contextMenuService.closeContextMenu(menu);
+    });
+  }
+
   protected addMarkdown() {
     this.server!.description.push({
       text: "",
@@ -144,13 +161,17 @@ class ServerAdministrationPanel implements OnChanges, OnInit {
   }
 
   protected moveDescriptionUp(description: MessageContentDTO) {
-    const index = this.server!.description.indexOf(description);
-    this.server!.description[index] = this.server!.description[index + 1];
-    this.server!.description[index + 1] = description;
+    const descriptions = this.server!.description;
+    moveUpInList(descriptions, descriptions.indexOf(description));
   }
 
   protected moveDescriptionDown(description: MessageContentDTO) {
+    const descriptions = this.server!.description;
+    moveDownInList(descriptions, descriptions.indexOf(description));
+  }
 
+  protected removeEmoji($index: number) {
+    this.server!.settings.reactionEmojis!.splice($index, 1)
   }
 }
 

@@ -7,6 +7,8 @@ import {Spinner} from '@shared/ui/spinner/spinner';
 import {
   PermissionOverwritePanel
 } from '../permission-overwrite-panel/permission-overwrite-panel';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
+import {Setting} from '@shared/ui/setting/setting';
 
 @Component({
   selector: 'app-channel-editor',
@@ -14,6 +16,8 @@ import {
     FormsModule,
     Spinner,
     PermissionOverwritePanel,
+    SettingGroup,
+    Setting,
   ],
   templateUrl: './channel-editor.html',
   styleUrl: './channel-editor.css',

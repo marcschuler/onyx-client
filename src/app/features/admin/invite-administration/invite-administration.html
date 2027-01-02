@@ -1,18 +1,74 @@
-@if (invites) {
-  <div class="container-list">
-    @for (invite of invites; track invite.code) {
-      <app-invite-panel [invite]="invite" [invites]="invites" [connection]="connection"></app-invite-panel>
-    }
-    @if (invites.length==0){
-      <h3 class="text-text-faded">No invites there</h3>
-    }
-  </div>
-  <h3 class="pt-4">Create Invite</h3>
-  <div class="flex">
-    <input [(ngModel)]="code" placeholder="code">
-    <input [(ngModel)]="title" placeholder="title">
-    <button class="min-w-8" (click)="create()">+</button>
-  </div>
-} @else {
-  <app-spinner></app-spinner>
-}
+<div class="basis-full">
+  <ui-setting-group heading="General">
+    <ui-setting label="Name">
+      <input [(ngModel)]="invite.title">
+    </ui-setting>
+    <ui-setting label="Description" [stacked]="true">
+      <textarea [(ngModel)]="invite.description" placeholder="description..."></textarea>
+    </ui-setting>
+    <ui-setting label="Code">
+      <div class="flex">
+        <input [type]="showCode?'':'password'" [(ngModel)]="invite.code" min="3" max="32">
+        <button class="button-circle" (click)="showCode=!showCode">
+          <svg lucideEye class="size-4"></svg>
+        </button>
+      </div>
+    </ui-setting>
+    <ui-setting label="Groups" description="When entering the code, users will get this group(s)">
+      <ui-multi-select [multi]="true" placeholder="No groups"
+                       [selectedList]="groupIds" (selectedListChange)="setGroups($event)">
+        @for (group of groups; track group.id) {
+          <ui-select-item [label]="group.name" [value]="group.id"></ui-select-item>
+        }
+      </ui-multi-select>
+    </ui-setting>
+  </ui-setting-group>
+
+  <ui-setting-group heading="Validity">
+    <ui-setting label="Start Date" description="Invite not valid before">
+      <div class="flex">
+        <input type="datetime-local" [(ngModel)]="invite.startDate">
+        <button class="button-circle" (click)="invite.startDate = undefined">
+          <svg [lucideIcon]="Icons.clearIcon" class="size-4"></svg>
+        </button>
+      </div>
+    </ui-setting>
+    <ui-setting label="End Date" description="Invite not valid after">
+      <div class="flex">
+        <input type="datetime-local" [(ngModel)]="invite.endDate">
+        <button class="button-circle" (click)="invite.endDate = undefined">
+          <svg [lucideIcon]="Icons.clearIcon" class="size-4"></svg>
+        </button>
+      </div>
+    </ui-setting>
+  </ui-setting-group>
+  <ui-setting-group heading="Usages">
+    <ui-setting label="Usages" description="Maximum number of usages, empty for unlimited">
+      <div class="flex">
+        <input type="number" [(ngModel)]="invite.maxUsages">
+        <button class="button-circle" (click)="invite.maxUsages = undefined">
+          <svg [lucideIcon]="Icons.clearIcon" class="size-4"></svg>
+        </button>
+      </div>
+    </ui-setting>
+    <ui-setting label="Statistics">
+      <div class="w-54">
+        @if (invite.maxUsages) {
+          <div class="rounded-xl relative">
+            <div class="h-2   rounded-xl absolute bg-neutral-700 w-full"></div>
+            <div class="h-2 rounded-xl absolute bg-sky-200"
+                 [style.width.%]="Math.min(invite.usages / invite.maxUsages * 100,100)"></div>
+            <p class="text-center pt-3 subtitle">{{ invite.usages }} / {{ invite.maxUsages }} used</p>
+          </div>
+        } @else {
+          <p class="subtitle">{{ invite.usages }} used</p>
+        }
+      </div>
+    </ui-setting>
+  </ui-setting-group>
+</div>
+
+<div class="item-row-right">
+  <button class="button-border-onyx" (click)="save()">save</button>
+  <button class="button-border-red" (click)="delete()">delete</button>
+</div>

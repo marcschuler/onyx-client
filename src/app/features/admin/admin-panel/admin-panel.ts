@@ -11,7 +11,7 @@ import {GroupAdministrationPanel} from '../group-administration-panel/group-admi
 import {SplitPanelBar} from '@shared/ui/split-panel/split-panel-bar/split-panel-bar';
 import {SplitPanelButton} from '@shared/ui/split-panel/split-panel-button/split-panel-button';
 import {SplitPanelSelector} from '@shared/ui/split-panel/split-panel-selector';
-import {GroupDTO, PermissionOverwriteDTO} from '@api';
+import {GroupDTO, InviteDTO, PermissionOverwriteDTO} from '@api';
 import {ChannelEditor} from '../channel-editor/channel-editor';
 import {SectionEditor} from '../section-editor/section-editor';
 import {GroupsAdministrationPanel} from '../groups-administration-panel/groups-administration-panel';
@@ -20,11 +20,13 @@ import {SecurityPanel} from '../security-panel/security-panel';
 import {PermissionDTO} from '@api/model/permissionDTO';
 import {PermissionOverwritePanel} from '../permission-overwrite-panel/permission-overwrite-panel';
 import {SingletonPopup} from '@shared/popup/singleton-popup';
+import {SplitPanelHeader} from '@shared/ui/split-panel/split-panel-header/split-panel-header';
+import {InvitesAdministration} from '@features/admin/invites-administration/invites-administration';
 
 @SingletonPopup()
 @Component({
   selector: 'app-admin-panel',
-  imports: [SplitPanel, FormsModule, ServerAdministrationPanel, ChannelAdministrationPanel, GroupAdministrationPanel, SplitPanelBar, SplitPanelButton, SplitPanelSelector, ChannelEditor, SectionEditor, GroupsAdministrationPanel, InviteAdministration, SecurityPanel, PermissionOverwritePanel],
+  imports: [SplitPanel, FormsModule, ServerAdministrationPanel, ChannelAdministrationPanel, GroupAdministrationPanel, SplitPanelBar, SplitPanelButton, SplitPanelSelector, ChannelEditor, SectionEditor, GroupsAdministrationPanel, InviteAdministration, SecurityPanel, PermissionOverwritePanel, SplitPanelHeader, InvitesAdministration],
   templateUrl: './admin-panel.html',
   standalone: true,
   styleUrl: './admin-panel.css'
@@ -34,11 +36,13 @@ export class AdminPanel implements OnInit {
   @Input() connection!: WebSocketServerConnection;
 
   groups: GroupDTO[] | undefined;
+  invites: InviteDTO[] | undefined;
 
 
 
   ngOnInit(): void {
    this.updateGroups();
+   this.updateInvites();
   }
 
   protected updateGroups() {
@@ -46,6 +50,12 @@ export class AdminPanel implements OnInit {
       .subscribe(value => {
         this.groups = value;
       });
+  }
+
+  protected updateInvites(){
+    this.connection.rest.inviteController.all(this.connection.server.info.id).subscribe(invites => {
+      this.invites = invites;
+    });
   }
 
 

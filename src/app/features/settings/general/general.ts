@@ -2,13 +2,17 @@ import { Component, inject } from '@angular/core';
 import {StorageService} from '@core/storage/storage-service';
 import {FormsModule} from '@angular/forms';
 import {Toggle} from '@shared/ui/toggle/toggle';
+import {Setting} from "@shared/ui/setting/setting";
+import {SettingGroup} from "@shared/ui/setting/setting-group/setting-group";
 
 @Component({
   selector: 'app-general',
-  imports: [
-    FormsModule,
-    Toggle
-  ],
+    imports: [
+        FormsModule,
+        Toggle,
+        Setting,
+        SettingGroup
+    ],
   templateUrl: './general.html',
   styleUrl: './general.css',
 })

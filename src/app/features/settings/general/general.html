@@ -1,34 +1,23 @@
-<h3>UI</h3>
-<div class="settings-grid">
-  <p class="settings-grid-label">
-    Element Spacing
-  </p>
-  <p class="settings-grid-desc">
-    Shows more or less spacing between elements
-  </p>
-  <div class="settings-grid-option segmented">
-    <button class="segmented-item" [attr.aria-pressed]="!interfaceState.compactMode" (click)="setCompactSpacing(false)">
-      Expanded
-    </button>
-    <button class="segmented-item" [attr.aria-pressed]="interfaceState.compactMode" (click)="setCompactSpacing(true)">
-      Compact
-    </button>
-  </div>
 
-
-  <p class="settings-grid-label">
-    Legacy Chat
-  </p>
-  <p class="settings-grid-desc">
-    Shows an IRC like UI instead of the chat mode
-  </p>
-  <div class="settings-grid-option segmented">
-    <button class="segmented-item" [attr.aria-pressed]="interfaceState.legacyChat" (click)="setLegacyChat(true)">
-      Legacy
-    </button>
-    <button class="segmented-item" [attr.aria-pressed]="!interfaceState.legacyChat" (click)="setLegacyChat(false)">
-      Modern
-    </button>
-  </div>
-
-</div>
+<ui-setting-group heading="Interface">
+  <ui-setting label="Element Spacing" description="Shows more or less spacing between elements">
+    <div class="flex segmented">
+      <button class="segmented-item" [attr.aria-pressed]="!interfaceState.compactMode" (click)="setCompactSpacing(false)">
+        Expanded
+      </button>
+      <button class="segmented-item" [attr.aria-pressed]="interfaceState.compactMode" (click)="setCompactSpacing(true)">
+        Compact
+      </button>
+    </div>
+  </ui-setting>
+  <ui-setting label="Legacy Chat" description="Shows an IRC like UI instead of the chat mode">
+    <div class="flex segmented">
+      <button class="segmented-item" [attr.aria-pressed]="interfaceState.legacyChat" (click)="setLegacyChat(true)">
+        Legacy
+      </button>
+      <button class="segmented-item" [attr.aria-pressed]="!interfaceState.legacyChat" (click)="setLegacyChat(false)">
+        Modern
+      </button>
+    </div>
+  </ui-setting>
+</ui-setting-group>

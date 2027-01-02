@@ -1,0 +1,19 @@
+@let fullWidth = stacked || !label;
+<div class="flex flex-col gap-x-8 gap-y-2 px-4 py-3"
+     [class]="fullWidth ? '' : '@md:min-h-16 @md:flex-row @md:items-center'">
+  @if (label || description) {
+    <div class="min-w-0" [class.flex-1]="!fullWidth">
+      @if (label) {
+        <label class="block mb-0! text-base! font-medium text-neutral-100" [id]="id" [attr.for]="fieldId()">{{ label }}</label>
+      }
+      @if (description) {
+        <p class="text-sm text-neutral-400" [id]="id + '-description'">{{ description }}</p>
+      }
+    </div>
+  }
+  <div #control [class]="fullWidth ? '' : 'shrink-0'" [attr.role]="label ? 'group' : null"
+       [attr.aria-labelledby]="label ? id : null"
+       [attr.aria-describedby]="label && description ? id + '-description' : null">
+    <ng-content></ng-content>
+  </div>
+</div>

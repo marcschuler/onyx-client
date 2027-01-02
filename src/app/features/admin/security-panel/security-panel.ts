@@ -2,11 +2,15 @@ import {Component, inject, Input} from '@angular/core';
 import {WebSocketServerConnection} from "@core/connection/web-socket-server-connection";
 import {FormsModule} from '@angular/forms';
 import {ToastService, ToastType} from '@core/notification/toast-service';
+import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
+import {Setting} from '@shared/ui/setting/setting';
 
 @Component({
   selector: 'app-security-panel',
   imports: [
-    FormsModule
+    FormsModule,
+    SettingGroup,
+    Setting
   ],
   templateUrl: './security-panel.html',
   styleUrl: './security-panel.css',
