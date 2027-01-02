@@ -51,9 +51,9 @@ export class Button {
   }
 }
 
-export const BUTTON_CANCEL: Button = new Button('Cancel', undefined, undefined)
+export const BUTTON_CANCEL: Button = new Button('Cancel', 'button-cancel', undefined)
 export const BUTTON_SKIP: Button = new Button('Skip', undefined, undefined);
-export const BUTTON_DELETE: Button = new Button('Delete', 'button-red', undefined)
+export const BUTTON_DELETE: Button = new Button('Delete', 'button-delete', undefined)
 export const BUTTON_EDIT: Button = new Button('Edit', 'button', undefined)
 
 export interface DialogData {

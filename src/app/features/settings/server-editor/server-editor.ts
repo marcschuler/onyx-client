@@ -5,8 +5,6 @@ import {ServerDetails, ServerLoaderService} from '@core/connection/server-loader
 import {ToastService, ToastType} from '@core/notification/toast-service';
 import {ContextMenuService} from '@shared/popup/context-menu-service';
 import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
-import {LucideDynamicIcon} from '@lucide/angular';
-import {Icons} from '@shared/icons';
 import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
 import {Setting} from '@shared/ui/setting/setting';
 
@@ -14,7 +12,6 @@ import {Setting} from '@shared/ui/setting/setting';
   selector: 'app-server-editor',
   imports: [
     FormsModule,
-    LucideDynamicIcon,
     SettingGroup,
     Setting
   ],
@@ -25,7 +22,6 @@ export class ServerEditor implements OnInit {
   private serverLoaderService = inject(ServerLoaderService);
   private toastService = inject(ToastService);
   private contextMenuService = inject(ContextMenuService);
-  protected readonly Icons = Icons;
 
   @Input() serverConnection!: ServerDetails;
 

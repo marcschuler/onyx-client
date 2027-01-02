@@ -26,8 +26,8 @@
     <textarea id="ban-reason" rows="3" [(ngModel)]="reason" placeholder="optional"></textarea>
   </div>
 
-  <div class="flex justify-end gap-2">
-    <button class="button-dark w-auto!" (click)="cancel()">Cancel</button>
-    <button class="button-red w-auto!" [disabled]="banning" (click)="ban()">Ban</button>
+  <div class="button-row">
+    <button class="button-cancel" (click)="cancel()">Cancel</button>
+    <button class="button-delete" [disabled]="banning" (click)="ban()">Ban</button>
   </div>
 </div>

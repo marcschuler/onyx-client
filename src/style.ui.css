@@ -46,6 +46,24 @@
   }
 
 
+  /* footer of an editor or dialog: first .button-cancel or .button-delete, then .button-save */
+  .button-row {
+    @apply flex justify-end gap-2;
+  }
+
+  .button-cancel {
+    @apply bg-neutral-900 hover:bg-neutral-700 disabled:bg-neutral-900;
+  }
+
+  .button-delete {
+    @apply bg-neutral-900 hover:bg-red-900/30 hover:text-red-400
+    disabled:bg-neutral-900 disabled:text-neutral-500 disabled:opacity-30;
+  }
+
+  .button-save {
+    @apply px-4 bg-onyx-600 hover:bg-onyx-400 disabled:bg-onyx-600;
+  }
+
   .grip{
     @apply text-onyx-200 hover:text-onyx-400
   }

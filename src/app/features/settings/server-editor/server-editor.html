@@ -13,11 +13,7 @@
   </ui-setting>
 </ui-setting-group>
 
-<div>
-  <button (click)="save()" class="button-main">
-    Save
-  </button>
-  <button class="button-red" (click)="openDeletePopup()">
-    <svg [lucideIcon]="Icons.deleteIcon" class="size-4"></svg>
-  </button>
+<div class="button-row pt-4">
+  <button class="button-delete" (click)="openDeletePopup()">Delete</button>
+  <button class="button-save" (click)="save()">Save</button>
 </div>

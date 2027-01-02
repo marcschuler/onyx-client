@@ -5,6 +5,8 @@ import {Icons} from '@shared/icons';
 import {GroupDTO, InviteDTO} from '@api';
 import {WebSocketServerConnection} from '@core/connection/web-socket-server-connection';
 import {ToastService, ToastType} from '@core/notification/toast-service';
+import {ContextMenuService} from '@shared/popup/context-menu-service';
+import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
 import {removeItemFromList} from '@core/util/list-util';
 import {DatePipe} from '@angular/common';
 import {MultiSelect} from '@shared/ui/multi-select/multi-select';
@@ -32,6 +34,7 @@ import {Setting} from '@shared/ui/setting/setting';
 export class InvitePanel implements OnInit {
 
   private toastService = inject(ToastService);
+  private contextMenuService = inject(ContextMenuService);
 
   @Input() invite!: InviteDTO;
   @Input() invites!: InviteDTO[];
@@ -65,15 +68,24 @@ export class InvitePanel implements OnInit {
   }
 
   protected delete() {
-    this.connection.rest.inviteController._delete(
-      this.connection.server.info.id,
-      this.invite.code,
-    ).subscribe(() => {
-      this.toastService.create({
-        title: 'Invite deleted',
-        type: ToastType.Success
-      })
-      removeItemFromList(this.invites, this.invite);
+    this.contextMenuService.openDialog({
+      title: 'Delete this invite?',
+      content: 'The invite "' + this.invite.title + '" will be deleted.',
+      buttons: [
+        BUTTON_CANCEL,
+        BUTTON_DELETE.asCallback(() => {
+          this.connection.rest.inviteController._delete(
+            this.connection.server.info.id,
+            this.invite.code,
+          ).subscribe(() => {
+            this.toastService.create({
+              title: 'Invite deleted',
+              type: ToastType.Success
+            })
+            removeItemFromList(this.invites, this.invite);
+          });
+        })
+      ]
     });
   }
 

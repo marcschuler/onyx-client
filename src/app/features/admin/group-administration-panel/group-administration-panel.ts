@@ -36,7 +36,7 @@ export class GroupAdministrationPanel {
     this.contextMenuService.openDialog({
       title: "Delete Group?",
       content: "The group will be deleted and all users removed from the group?",
-      buttons: [BUTTON_DELETE.asCallback(() => {
+      buttons: [BUTTON_CANCEL, BUTTON_DELETE.asCallback(() => {
         this.connection.rest.groupController._delete(this.group.id).subscribe(value => {
           this.toastService.create({
             type: ToastType.Success,
@@ -44,7 +44,7 @@ export class GroupAdministrationPanel {
           })
           this.groups?.splice(this.groups.indexOf(this.group), 1);
         });
-      }), BUTTON_CANCEL]
+      })]
     })
   }
 

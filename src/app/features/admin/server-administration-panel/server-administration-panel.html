@@ -89,7 +89,9 @@
       <button class="ml-auto" (click)="openEmojiPicker()">add emoji</button>
     </ui-setting>
   </ui-setting-group>
-  <button (click)="saveServerInfo()" class="button-main">Save</button>
+  <div class="button-row pt-4">
+    <button class="button-save" (click)="saveServerInfo()">Save</button>
+  </div>
 } @else {
   <app-spinner></app-spinner>
 }

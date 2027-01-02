@@ -7,6 +7,8 @@ import {Spinner} from '@shared/ui/spinner/spinner';
 import {
   PermissionOverwritePanel
 } from '../permission-overwrite-panel/permission-overwrite-panel';
+import {ContextMenuService} from '@shared/popup/context-menu-service';
+import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
 import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
 import {Setting} from '@shared/ui/setting/setting';
 
@@ -24,6 +26,7 @@ import {Setting} from '@shared/ui/setting/setting';
 })
 export class ChannelEditor implements OnInit {
   private toastService = inject(ToastService);
+  private contextMenuService = inject(ContextMenuService);
 
 
   @Input() connection!: WebSocketServerConnection;
@@ -49,13 +52,22 @@ export class ChannelEditor implements OnInit {
   }
 
   protected delete() {
-    this.connection.rest.channelController._delete(this.channelId)
-      .subscribe(() => {
-        this.toastService.create({
-          title: "Channel deleted",
-          type: ToastType.Success
+    this.contextMenuService.openDialog({
+      title: 'Delete this channel?',
+      content: 'The channel "' + this.channel!.name + '" will be deleted.',
+      buttons: [
+        BUTTON_CANCEL,
+        BUTTON_DELETE.asCallback(() => {
+          this.connection.rest.channelController._delete(this.channelId)
+            .subscribe(() => {
+              this.toastService.create({
+                title: "Channel deleted",
+                type: ToastType.Success
+              })
+            });
         })
-      });
+      ]
+    });
   }
 
   protected voiceModes = Object.values(ChannelDTO.VoiceModeEnum) as ChannelDTO.VoiceModeEnum[];

@@ -116,9 +116,9 @@
     </div>
   </div>
 
-  <div class="flex justify-end gap-2">
-    <button class="button-dark w-auto!" (click)="cancel()">Cancel</button>
-    <button class="button-main w-auto! px-4!" [disabled]="!valid || saving" (click)="save()">
+  <div class="button-row">
+    <button class="button-cancel" (click)="cancel()">Cancel</button>
+    <button class="button-save"[disabled]="!valid || saving" (click)="save()">
       {{ isNew ? 'Create' : 'Save' }}
     </button>
   </div>

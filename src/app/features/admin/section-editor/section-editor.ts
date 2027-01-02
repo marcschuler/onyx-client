@@ -6,6 +6,8 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
   PermissionOverwritePanel
 } from '../permission-overwrite-panel/permission-overwrite-panel';
+import {ContextMenuService} from '@shared/popup/context-menu-service';
+import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
 import {Setting} from '@shared/ui/setting/setting';
 import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
 
@@ -23,6 +25,7 @@ import {SettingGroup} from '@shared/ui/setting/setting-group/setting-group';
 })
 export class SectionEditor {
   private toastService = inject(ToastService);
+  private contextMenuService = inject(ContextMenuService);
 
 
   @Input() connection!: WebSocketServerConnection;
@@ -47,13 +50,22 @@ export class SectionEditor {
   }
 
   protected delete() {
-    this.connection.rest.sectionController._delete(this.sectionId)
-      .subscribe(() => {
-        this.toastService.create({
-          title: "Section deleted",
-          type: ToastType.Success
+    this.contextMenuService.openDialog({
+      title: 'Delete this section?',
+      content: 'The section "' + this.section!.name + '" will be deleted.',
+      buttons: [
+        BUTTON_CANCEL,
+        BUTTON_DELETE.asCallback(() => {
+          this.connection.rest.sectionController._delete(this.sectionId)
+            .subscribe(() => {
+              this.toastService.create({
+                title: "Section deleted",
+                type: ToastType.Success
+              })
+            });
         })
-      });
+      ]
+    });
   }
 
 

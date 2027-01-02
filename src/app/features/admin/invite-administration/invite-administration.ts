@@ -12,6 +12,8 @@ import {MultiSelect} from '@shared/ui/multi-select/multi-select';
 import {SelectItem} from '@shared/ui/multi-select/select-item/select-item';
 import {Icons} from '@shared/icons';
 import {ToastService, ToastType} from '@core/notification/toast-service';
+import {ContextMenuService} from '@shared/popup/context-menu-service';
+import {BUTTON_CANCEL, BUTTON_DELETE} from '@shared/popup/dialog/dialog';
 import {removeItemFromList} from '@core/util/list-util';
 
 @Component({
@@ -36,6 +38,7 @@ import {removeItemFromList} from '@core/util/list-util';
 export class InviteAdministration {
 
   private toastService = inject(ToastService);
+  private contextMenuService = inject(ContextMenuService);
 
   @Input() connection!: WebSocketServerConnection;
   @Input() groups: GroupDTO[] | undefined;
@@ -67,15 +70,24 @@ export class InviteAdministration {
   }
 
   protected delete() {
-    this.connection.rest.inviteController._delete(
-      this.connection.server.info.id,
-      this.invite.code,
-    ).subscribe(() => {
-      this.toastService.create({
-        title: 'Invite deleted',
-        type: ToastType.Success
-      })
-      removeItemFromList(this.invites!, this.invite);
+    this.contextMenuService.openDialog({
+      title: 'Delete this invite?',
+      content: 'The invite "' + this.invite.title + '" will be deleted.',
+      buttons: [
+        BUTTON_CANCEL,
+        BUTTON_DELETE.asCallback(() => {
+          this.connection.rest.inviteController._delete(
+            this.connection.server.info.id,
+            this.invite.code,
+          ).subscribe(() => {
+            this.toastService.create({
+              title: 'Invite deleted',
+              type: ToastType.Success
+            })
+            removeItemFromList(this.invites!, this.invite);
+          });
+        })
+      ]
     });
   }
 

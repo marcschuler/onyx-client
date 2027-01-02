@@ -307,7 +307,3 @@ GENERAL
   @apply divide-y divide-neutral-800 *:py-1
 }
 
-.item-row-right {
-  @apply flex gap-2   justify-end;
-}
-
